@@ -924,18 +924,19 @@
           return readLabel(crop.img, function () {})
             .then(function (t2) {
               srStatus("");
-              return cleanText(clean + "\n" + t2);
+              /* القراية المعروضة تفضل قراية الجزء اللي اختاره، والكل بيساعد المطابقة بس */
+              return { match: cleanText(clean + "\n" + t2), show: clean };
             })
             .catch(function () {
               srStatus("");
-              return clean;
+              return { match: clean, show: clean };
             });
         }
         srStatus("");
-        return clean;
+        return { match: clean, show: clean };
       })
-      .then(function (clean) {
-        finish(clean, usedCrop);
+      .then(function (r) {
+        finish(r.match, usedCrop, r.show);
       })
       .catch(function () {
         srStatus("");
@@ -943,7 +944,8 @@
       });
   }
 
-  function finish(clean, usedCrop) {
+  function finish(clean, usedCrop, showText) {
+    var shown = showText || clean;
     var letters = clean.replace(/[^\p{L}\p{N}]/gu, "").length;
     var again = usedCrop
       ? '<div class="psr-actions"><button type="button" class="psr-link" data-psr-whole>جرّب الصورة كلها</button></div>'
@@ -954,7 +956,7 @@
       wireAgain(usedCrop);
       return;
     }
-    var snippet = clean.split("\n").slice(0, 3).join(" · ").slice(0, 140);
+    var snippet = shown.split("\n").slice(0, 3).join(" · ").slice(0, 140);
     var matches = matchCatalog(clean);
     var best = matches[0];
 
@@ -986,7 +988,7 @@
       return;
     }
 
-    var guess = nameGuess(clean);
+    var guess = nameGuess(shown);
     srResult(
       '<p class="psr-read">قرينا: ' + esc(snippet) + "</p>" +
         '<p class="psr-hit">مفيش عطر في الكتالوج بالاسم ده. جرّب صورة أوضح، أو دوّر بالاسم:</p>' +
