@@ -1,18 +1,16 @@
 # الحساب والمزامنة (Firebase)
 
-الموقع بقى فيه تسجيل دخول بالإيميل وكلمة السر، ومفضلتك بتتزامن مع حسابك على كل الأجهزة.
+الموقع بقى فيه تسجيل دخول بالإيميل وكلمة السر، وكل حاجة شخصية بتتزامن مع الحساب على كل الأجهزة:
+المفضلة، الرفوف (عندي / جربته / عايزه)، وتقييمك وملاحظتك على كل عطر.
 
-- الكود كله في `account.js` — `index.html` بيحمّله بسطر واحد، و`styles.css` و`app.js` زي ما هما.
+- الكود في `account.js` و `perfume-extras.js` — `index.html` بيحمّلهم بس، و`styles.css` و`app.js` زي ما هما.
 - الدخول بيتحفظ في المتصفح، فمش محتاج تسجّل كل مرة.
 - اللي مش عامل حساب بيكمل زي الأول بالظبط: مفضلته بتتحفظ على المتصفح بتاعه بس.
 
-## خطوة لازمة مرة واحدة: صلاحيات قاعدة البيانات
+## صلاحيات قاعدة البيانات (Firestore Rules)
 
-مزامنة المفضلة محتاجة قاعدة بيانات Firestore مسموح لها بقراءة وكتابة بيانات كل مستخدم لوحده.
-
-1. افتح [Firebase Console](https://console.firebase.google.com/) واختار مشروع `perfume-46fd5`.
-2. من القايمة: **Firestore Database** ← تاب **Rules**.
-3. امسح اللي مكتوب وحط ده مكانه:
+من [Firebase Console](https://console.firebase.google.com/) ← مشروع `perfume-46fd5` ←
+**Firestore Database** ← تاب **Rules**، امسح اللي في الصندوق وحط ده، وبعدين **Publish**:
 
 ```
 rules_version = '2';
@@ -21,27 +19,55 @@ service cloud.firestore {
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+    match /perfumes/{perfumeId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null
+        && request.auth.token.email == 'ahmedragaey889@gmail.com';
+    }
   }
 }
 ```
 
-4. دوس **Publish**.
+- `users/{uid}`: كل مستخدم بيقرا ويكتب ملفه هو بس.
+- `perfumes`: العطور اللي بتتضاف من الموقع — الكل يقراها، وإنت بس (بإيميل الأدمن) تكتبها.
 
-القواعد دي بتخلي كل مستخدم يقرا ويكتب مستنده هو بس (`users/{uid}`)، والباقي كله مقفول.
-مش بتنتهي بعد فترة زي وضع التجربة.
+لو غيّرت إيميل الأدمن، غيّره في مكانين: هنا وفي `perfume-extras.js` (المتغير `ADMIN_EMAIL`)
+وفي `account.js` (نفس المتغير).
+
+## إضافة عطر من الموقع
+
+1. سجّل دخول بحساب الأدمن.
+2. **حسابي** ← **＋ إضافة عطر جديد**.
+3. املا البيانات واختار صورة من الموبايل (بتتصغّر تلقائي قبل الرفع).
+4. **إضافة العطر** — الصفحة بتتحدث والعطر بيظهر في الكتالوج للناس كلها.
+
+تعديل أو حذف عطر ضفته: افتح العطر ← **تعديل العطر** / **حذف**.
+
+## شكل البيانات
+
+```
+users/{uid} = {
+  email, updatedAt,
+  favorites: ["id1", "id2"],
+  shelves: { have: [], tried: [], want: [] },
+  notes: [ { id, text, rating, at } ]
+}
+
+perfumes/{perfumeId} = {
+  name, brand, category, family, concentration, image (JPEG مصغّر),
+  price, sizeMl, year, seasons, notes, pyramid {top, heart, base},
+  inEgypt, isEgyptian, description, createdAt, createdBy
+}
+```
+
+## تطبيق على الشاشة الرئيسية
+
+`manifest.json` + `sw.js` + `icons/`. من الموبايل: افتح الموقع ← قايمة المتصفح ←
+**إضافة إلى الشاشة الرئيسية**. بيفتح من غير شريط المتصفح، وبيشتغل لو النت قطع.
+لو حدّثت الملفات، غيّر رقم `VERSION` في `sw.js` عشان المتصفح ينزّل النسخة الجديدة.
 
 ## اختياري: الدومين
 
 لو عايز تفعّل دخول بجوجل بعدين، ضيف `el-rebel.github.io` في
 **Authentication** ← **Settings** ← **Authorized domains**.
 تسجيل الإيميل وكلمة السر شغال من غير الخطوة دي.
-
-## شكل البيانات
-
-```
-users/{uid} = {
-  favorites: ["id1", "id2", ...],
-  email: "name@example.com",
-  updatedAt: <server timestamp>
-}
-```
