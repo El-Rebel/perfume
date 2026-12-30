@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كتالوج العطور — أشهر العطور الأصلية في مصر والعالم</title>
+  <meta name="description" content="كتالوج عطور تفاعلي بالعربي: دوّر باسم العطر أو البراند أو النوتة، قارن بين العطور، احفظ مفضلتك، وخد ترشيحات على حسب ذوقك وميزانيتك بالجنيه المصري." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b2d26'/%3E%3Crect x='12' y='6' width='8' height='5' rx='1.5' fill='%23e8dfd6'/%3E%3Crect x='9' y='12' width='14' height='14' rx='3' fill='%23c89d54'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="wordmark" aria-label="كتالوج العطور — الصفحة الرئيسية">EL-Rebel</a>
+      <div class="topbar-actions">
+        <button type="button" id="topbarCompareBtn" class="topbar-link">
+          المقارنة <span id="topbarCompareCount" class="count-dot" hidden>0</span>
+        </button>
+        <span class="topbar-sep" aria-hidden="true">•</span>
+        <button type="button" id="topbarFavBtn" class="topbar-link">
+          المفضلة <span id="topbarFavCount" class="count-dot" hidden>0</span>
+        </button>
+        <span class="topbar-sep" aria-hidden="true">•</span>
+        <button type="button" id="aboutModalBtn" class="topbar-link">عن الكتالوج</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="catalog-container">
+    <section class="hero">
+      <h1 class="hero-title">كتالوج العطور</h1>
+      <p class="hero-count"><span id="totalCount">0</span> عطر</p>
+      <p class="hero-intro">
+        أشهر العطور الأصلية اللي بتتباع في مصر وبره، بمكوناتها وتفاصيلها الكاملة. دوّر باسم العطر أو البراند،
+        دوس على أي نوتة تشوف كل العطور اللي فيها، واعمل مفضلة أو قارن بين عطرين بسهولة.
+      </p>
+    </section>
+
+    <section class="controls" aria-label="البحث والفلاتر">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.6-3.6" stroke-linecap="round"></path>
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          class="search-input"
+          placeholder="دوّر على عطر أو براند أو نوتة..."
+          autocomplete="off"
+        />
+        <button type="button" id="clearSearchBtn" class="search-clear" aria-label="مسح البحث" hidden>×</button>
+      </div>
+
+      <!-- Row 1: Categories + Egypt + Compare -->
+      <div class="pill-row" role="group" aria-label="التصنيفات الأساسية">
+        <button type="button" class="pill active" data-category="all">الكل</button>
+        <button type="button" class="pill" data-category="men">رجالي</button>
+        <button type="button" class="pill" data-category="unisex">للجنسين</button>
+        <button type="button" class="pill" data-category="women">حريمي</button>
+        <button type="button" class="pill pill-gold" id="toggleEgyptBtn" aria-pressed="false">موجود في مصر</button>
+        <button type="button" class="pill" id="openCompareBtn">
+          مقارنة <span id="comparePillBadge" class="inline-badge" hidden>0</span>
+        </button>
+      </div>
+
+      <!-- Row 2: Favorites + Like Mine + Egyptian Brands + Advanced Filters -->
+      <div class="pill-row" role="group" aria-label="فلاتر سريعة">
+        <button type="button" class="pill" id="toggleFavBtn" aria-pressed="false">
+          <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.7-9.5-9.2C1.1 7.9 3.2 4.5 6.8 4.5c2 0 3.6 1 5.2 2.9 1.6-1.9 3.2-2.9 5.2-2.9 3.6 0 5.7 3.4 4.3 6.8-2 4.5-9.5 9.2-9.5 9.2z"/>
+          </svg>
+          المفضلة
+        </button>
+        <button type="button" class="pill" id="toggleLikeMineBtn" aria-pressed="false">زي اللي عندي</button>
+        <button type="button" class="pill" id="toggleEgyptianBtn" aria-pressed="false">براندات مصرية</button>
+        <button type="button" class="pill pill-filters" id="toggleAdvFiltersBtn" aria-expanded="false" aria-controls="advFiltersPanel">
+          فلاتر
+        </button>
+      </div>
+
+      <!-- Row 3: Seasons -->
+      <div class="pill-row pill-row-compact" role="group" aria-label="الموسم">
+        <button type="button" class="pill pill-sm" data-season="شتوي">شتوي</button>
+        <button type="button" class="pill pill-sm" data-season="صيفي">صيفي</button>
+        <button type="button" class="pill pill-sm" data-season="خريفي">خريفي</button>
+        <button type="button" class="pill pill-sm" data-season="ربيعي">ربيعي</button>
+        <button type="button" class="pill pill-sm" data-season="طول السنة">طول السنة</button>
+      </div>
+
+      <!-- Expandable Advanced Filters -->
+      <div id="advFiltersPanel" class="adv-panel" hidden>
+        <div class="adv-grid">
+          <label class="adv-field">
+            <span>التركيز</span>
+            <select id="concentrationSelect">
+              <option value="all">الكل</option>
+              <option value="Elixir">Elixir</option>
+              <option value="Parfum">Parfum</option>
+              <option value="EDP">EDP</option>
+              <option value="EDT">EDT</option>
+              <option value="Cologne">Cologne</option>
+            </select>
+          </label>
+          <label class="adv-field">
+            <span>البراند</span>
+            <select id="brandSelect">
+              <option value="all">كل البراندات</option>
+            </select>
+          </label>
+          <label class="adv-field">
+            <span>حالة السعر</span>
+            <select id="verifiedSelect">
+              <option value="all">الكل (مرجعي + تقدير)</option>
+              <option value="verified">متأكد فقط</option>
+              <option value="estimate">تقدير فقط</option>
+            </select>
+          </label>
+          <label class="adv-field">
+            <span>العائلة العطرية</span>
+            <select id="familySelect">
+              <option value="all">كل العائلات</option>
+              <option value="عنبر وفانيلا">عنبر وفانيلا</option>
+              <option value="عود وتبغ">عود وتبغ</option>
+              <option value="منعش وأزرق">منعش وأزرق</option>
+              <option value="أخضر وحمضيات">أخضر وحمضيات</option>
+              <option value="زهور وأنثوي">زهور وأنثوي</option>
+            </select>
+          </label>
+        </div>
+        <div class="adv-footer">
+          <button type="button" id="resetAllBtn" class="text-btn">إعادة ضبط كل الفلاتر</button>
+        </div>
+      </div>
+
+      <!-- Active note / quick filter chips -->
+      <div id="activeChipsBar" class="active-chips" hidden></div>
+
+      <p class="visible-count"><span id="visibleCount">0</span> عطر ظاهر</p>
+
+      <!-- Sort row -->
+      <div class="control-inline-row">
+        <span class="control-label">الترتيب</span>
+        <div class="pill-row-inline" role="group" aria-label="الترتيب">
+          <button type="button" class="pill pill-sm active" data-sort="default">الافتراضي</button>
+          <button type="button" class="pill pill-sm" data-sort="price-asc">الأرخص الأول</button>
+          <button type="button" class="pill pill-sm" data-sort="price-desc">الأغلى الأول</button>
+          <button type="button" class="pill pill-sm" data-sort="ml-asc">الأرخص للملي</button>
+          <button type="button" class="pill pill-cta" id="openRecommenderBtn">رشحلي</button>
+        </div>
+      </div>
+
+      <!-- Budget row -->
+      <div class="control-inline-row">
+        <span class="control-label">الميزانية</span>
+        <div class="budget-inputs">
+          <input id="budgetMin" type="number" min="0" step="100" inputmode="numeric" placeholder="من" aria-label="الحد الأدنى للميزانية بالجنيه" />
+          <input id="budgetMax" type="number" min="0" step="100" inputmode="numeric" placeholder="لـ" aria-label="الحد الأقصى للميزانية بالجنيه" />
+          <span class="budget-unit">ج.م</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic catalog sections -->
+    <div id="catalogRoot" class="catalog-root" aria-live="polite"></div>
+
+    <!-- Empty state -->
+    <section id="emptyState" class="empty-state" hidden>
+      <h2>مفيش عطور مطابقة لاختياراتك</h2>
+      <p>جرّب توسّع الميزانية أو تشيل بعض الفلاتر عشان تشوف نتايج أكتر.</p>
+      <button type="button" id="emptyResetBtn" class="pill pill-cta">عرض كل العطور</button>
+    </section>
+
+    <!-- Footer methodology & disclaimer -->
+    <footer class="catalog-footer">
+      <p>
+        القلب بيحفظ المفضلة محلياً على جهازك (عبر <code>localStorage</code>) من غير حساب.
+        قسم «زي اللي عندي» بيرتّب العطور الأقرب لنوتات العود، التبغ، الدخان، والبخور (أو العطور اللي ضفتها لمفضلتك).
+        العلامة الدهبي وفلتر «موجود في مصر» بيوضحوا العطور المتوفرة غالباً في المتاجر المصرية، والأسعار اللي جنبها
+        «متأكد» هي أسعار مرجعية لعينات العرض مقابل «تقدير» للنطاقات التقريبية.
+      </p>
+      <p>
+        النوتات والصور الاستوديو التوضيحية معمولة خصيصاً للعرض في النموذج البرمجي ده — كل الأسعار بالجنيه المصري
+        لأغراض التجربة فقط ومفيش بيع مباشر من الصفحة. تقدر تضيف أو تعدّل أي عدد من العطور بسهولة من ملف
+        <code>data.js</code>.
+      </p>
+    </footer>
+  </main>
+
+  <!-- Floating Compare Tray -->
+  <div id="compareTray" class="compare-tray" hidden>
+    <div class="compare-tray-info">
+      <strong>المقارنة:</strong>
+      <span id="compareTrayNames">اختر عطرين للمقارنة</span>
+    </div>
+    <div class="compare-tray-actions">
+      <button type="button" id="trayClearBtn" class="text-btn">مسح</button>
+      <button type="button" id="trayOpenBtn" class="pill pill-cta">قارن الآن</button>
+    </div>
+  </div>
+
+  <!-- Fragrance Detail Modal -->
+  <dialog id="detailDialog" class="modal" aria-labelledby="detailTitle">
+    <div class="modal-card modal-detail">
+      <button type="button" class="modal-close" data-close-dialog="detailDialog" aria-label="إغلاق">×</button>
+      <div id="detailContent"></div>
+    </div>
+  </dialog>
+
+  <!-- Compare Modal -->
+  <dialog id="compareDialog" class="modal" aria-labelledby="compareTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="compareTitle" class="modal-title">مقارنة بين العطور</h2>
+          <p class="modal-subtitle">قارن السعر للملي، النوتات المشتركة، الأداء والموسم جنب بعض</p>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog="compareDialog" aria-label="إغلاق">×</button>
+      </div>
+      <div id="compareContent"></div>
+    </div>
+  </dialog>
+
+  <!-- Recommender Modal (رشحلي) -->
+  <dialog id="recommenderDialog" class="modal" aria-labelledby="recommenderTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="recommenderTitle" class="modal-title">رشحلي عطر مناسب</h2>
+          <p class="modal-subtitle">اختار تفضيلاتك السريعة وهنرتّبلك أقرب عطور لذوقك وميزانيتك</p>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog="recommenderDialog" aria-label="إغلاق">×</button>
+      </div>
+      <form id="recommenderForm" class="rec-form">
+        <div class="rec-group">
+          <span class="rec-label">لمين العطر؟</span>
+          <div class="rec-options">
+            <label><input type="radio" name="recCat" value="all" checked /><span>أي فئة</span></label>
+            <label><input type="radio" name="recCat" value="men" /><span>رجالي</span></label>
+            <label><input type="radio" name="recCat" value="unisex" /><span>للجنسين</span></label>
+            <label><input type="radio" name="recCat" value="women" /><span>حريمي</span></label>
+          </div>
+        </div>
+        <div class="rec-group">
+          <span class="rec-label">هتستخدمه إمتى؟</span>
+          <div class="rec-options">
+            <label><input type="radio" name="recSeason" value="all" checked /><span>طول السنة</span></label>
+            <label><input type="radio" name="recSeason" value="شتوي" /><span>شتوي / سهرة</span></label>
+            <label><input type="radio" name="recSeason" value="صيفي" /><span>صيفي / نهار</span></label>
+            <label><input type="radio" name="recSeason" value="خريفي" /><span>خريفي</span></label>
+          </div>
+        </div>
+        <div class="rec-group">
+          <span class="rec-label">الطابع اللي بتحبه</span>
+          <div class="rec-options">
+            <label><input type="radio" name="recVibe" value="all" checked /><span>مفاجأة</span></label>
+            <label><input type="radio" name="recVibe" value="عنبر وفانيلا" /><span>دافي وحلو</span></label>
+            <label><input type="radio" name="recVibe" value="عود وتبغ" /><span>عود وتبغ ودخان</span></label>
+            <label><input type="radio" name="recVibe" value="منعش وأزرق" /><span>منعش ونظيف</span></label>
+            <label><input type="radio" name="recVibe" value="أخضر وحمضيات" /><span>حمضيات وأخشاب</span></label>
+            <label><input type="radio" name="recVibe" value="زهور وأنثوي" /><span>زهور ناعمة</span></label>
+          </div>
+        </div>
+        <label class="rec-budget">
+          <span class="rec-label">أقصى ميزانية تقريبية: <strong id="recBudgetLabel">10,000 ج.م</strong></span>
+          <input type="range" id="recBudget" min="1000" max="25000" step="500" value="10000" />
+        </label>
+        <div class="rec-actions">
+          <button type="submit" class="pill pill-cta">اعرضلي الترشيحات</button>
+        </div>
+      </form>
+      <div id="recommenderResults" class="rec-results" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- About Modal -->
+  <dialog id="aboutDialog" class="modal" aria-labelledby="aboutTitle">
+    <div class="modal-card modal-narrow">
+      <div class="modal-head">
+        <h2 id="aboutTitle" class="modal-title">عن الكتالوج</h2>
+        <button type="button" class="modal-close" data-close-dialog="aboutDialog" aria-label="إغلاق">×</button>
+      </div>
+      <div class="about-body">
+        <p><strong>أشهر العطور الأصلية في مصر والعالم</strong> — نسخة ويب كاملة مبنية بـ HTML و CSS و Vanilla JavaScript.</p>
+        <ul class="about-list">
+          <li><strong>البيانات:</strong> مفصولة بالكامل في <code>data.js</code> عشان تضيف مئات العطور بسهولة.</li>
+          <li><strong>المفضلة:</strong> محفوظة محلياً في المتصفح (<code>localStorage</code>).</li>
+          <li><strong>الخدمات الخارجية:</strong> مفيش — يعمل محلياً بسرعة ومن غير أي سيرفر أو قاعدة بيانات.</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

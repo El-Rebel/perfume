@@ -1,0 +1,969 @@
+(() => {
+  "use strict";
+
+  const STORAGE_FAVS = "perfume_catalog_favorites_v1";
+  const PERFUMES = window.PERFUMES || [];
+  const CATEGORY_META = window.CATEGORY_META || {
+    men: { label: "رجالي", order: 1 },
+    unisex: { label: "للجنسين", order: 2 },
+    women: { label: "حريمي", order: 3 }
+  };
+
+  // Notes used for "زي اللي عندي" when user has no favorites yet
+  const DEFAULT_TASTE_NOTES = ["عود", "تبغ", "بخور", "دخان", "عنبر", "فانيلا"];
+
+  const state = {
+    search: "",
+    category: "all",
+    inEgyptOnly: false,
+    favoritesOnly: false,
+    likeMine: false,
+    egyptianBrandsOnly: false,
+    season: null,
+    noteFilter: null,
+    concentration: "all",
+    brand: "all",
+    verified: "all",
+    family: "all",
+    sort: "default",
+    budgetMin: null,
+    budgetMax: null,
+    favorites: loadFavorites(),
+    compareIds: []
+  };
+
+  // DOM refs
+  const el = {
+    totalCount: document.getElementById("totalCount"),
+    visibleCount: document.getElementById("visibleCount"),
+    searchInput: document.getElementById("searchInput"),
+    clearSearchBtn: document.getElementById("clearSearchBtn"),
+    toggleEgyptBtn: document.getElementById("toggleEgyptBtn"),
+    toggleFavBtn: document.getElementById("toggleFavBtn"),
+    toggleLikeMineBtn: document.getElementById("toggleLikeMineBtn"),
+    toggleEgyptianBtn: document.getElementById("toggleEgyptianBtn"),
+    toggleAdvFiltersBtn: document.getElementById("toggleAdvFiltersBtn"),
+    advFiltersPanel: document.getElementById("advFiltersPanel"),
+    concentrationSelect: document.getElementById("concentrationSelect"),
+    brandSelect: document.getElementById("brandSelect"),
+    verifiedSelect: document.getElementById("verifiedSelect"),
+    familySelect: document.getElementById("familySelect"),
+    resetAllBtn: document.getElementById("resetAllBtn"),
+    emptyResetBtn: document.getElementById("emptyResetBtn"),
+    activeChipsBar: document.getElementById("activeChipsBar"),
+    budgetMin: document.getElementById("budgetMin"),
+    budgetMax: document.getElementById("budgetMax"),
+    catalogRoot: document.getElementById("catalogRoot"),
+    emptyState: document.getElementById("emptyState"),
+    openCompareBtn: document.getElementById("openCompareBtn"),
+    comparePillBadge: document.getElementById("comparePillBadge"),
+    topbarCompareBtn: document.getElementById("topbarCompareBtn"),
+    topbarCompareCount: document.getElementById("topbarCompareCount"),
+    topbarFavBtn: document.getElementById("topbarFavBtn"),
+    topbarFavCount: document.getElementById("topbarFavCount"),
+    aboutModalBtn: document.getElementById("aboutModalBtn"),
+    compareTray: document.getElementById("compareTray"),
+    compareTrayNames: document.getElementById("compareTrayNames"),
+    trayClearBtn: document.getElementById("trayClearBtn"),
+    trayOpenBtn: document.getElementById("trayOpenBtn"),
+    openRecommenderBtn: document.getElementById("openRecommenderBtn"),
+    detailDialog: document.getElementById("detailDialog"),
+    detailContent: document.getElementById("detailContent"),
+    compareDialog: document.getElementById("compareDialog"),
+    compareContent: document.getElementById("compareContent"),
+    recommenderDialog: document.getElementById("recommenderDialog"),
+    recommenderForm: document.getElementById("recommenderForm"),
+    recBudget: document.getElementById("recBudget"),
+    recBudgetLabel: document.getElementById("recBudgetLabel"),
+    recommenderResults: document.getElementById("recommenderResults"),
+    aboutDialog: document.getElementById("aboutDialog"),
+    toast: document.getElementById("toast")
+  };
+
+  let toastTimer = null;
+
+  function loadFavorites() {
+    try {
+      const raw = localStorage.getItem(STORAGE_FAVS);
+      const arr = JSON.parse(raw || "[]");
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveFavorites() {
+    try {
+      localStorage.setItem(STORAGE_FAVS, JSON.stringify([...state.favorites]));
+    } catch {
+      // Ignore storage quota / privacy mode issues
+    }
+  }
+
+  function formatEGP(num) {
+    return Number(num).toLocaleString("en-US");
+  }
+
+  function getPricePerMl(p) {
+    if (!p.sizeMl || !p.price) return null;
+    return p.price / p.sizeMl;
+  }
+
+  function getAllNotes(p) {
+    const set = new Set(p.notes || []);
+    if (p.pyramid) {
+      ["top", "heart", "base"].forEach((k) => {
+        (p.pyramid[k] || []).forEach((n) => set.add(n));
+      });
+    }
+    return [...set];
+  }
+
+  function getUserTasteNotes() {
+    if (state.favorites.size === 0) return DEFAULT_TASTE_NOTES;
+    const freq = new Map();
+    PERFUMES.filter((p) => state.favorites.has(p.id)).forEach((p) => {
+      getAllNotes(p).forEach((n) => {
+        freq.set(n, (freq.get(n) || 0) + 1);
+      });
+    });
+    const sorted = [...freq.entries()].sort((a, b) => b[1] - a[1]).map(([n]) => n);
+    return sorted.length ? sorted.slice(0, 8) : DEFAULT_TASTE_NOTES;
+  }
+
+  function getTasteMatchScore(p, tasteNotes) {
+    const notes = getAllNotes(p);
+    let score = 0;
+    tasteNotes.forEach((tn) => {
+      if (notes.some((n) => n.includes(tn) || tn.includes(n))) score += 1;
+    });
+    return score;
+  }
+
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.toast.hidden = true;
+    }, 2200);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function populateBrands() {
+    const brands = [...new Set(PERFUMES.map((p) => p.brand))].sort((a, b) =>
+      a.localeCompare(b, "ar")
+    );
+    brands.forEach((brand) => {
+      const opt = document.createElement("option");
+      opt.value = brand;
+      opt.textContent = brand;
+      el.brandSelect.appendChild(opt);
+    });
+  }
+
+  function getFilteredPerfumes() {
+    const q = state.search.trim().toLowerCase();
+    const tasteNotes = state.likeMine ? getUserTasteNotes() : [];
+
+    let list = PERFUMES.filter((p) => {
+      if (state.category !== "all" && p.category !== state.category) return false;
+      if (state.inEgyptOnly && !p.inEgypt) return false;
+      if (state.favoritesOnly && !state.favorites.has(p.id)) return false;
+      if (state.egyptianBrandsOnly && !p.isEgyptian) return false;
+      if (state.season && !(p.seasons || []).includes(state.season)) return false;
+      if (state.concentration !== "all" && p.concentration !== state.concentration) return false;
+      if (state.brand !== "all" && p.brand !== state.brand) return false;
+      if (state.verified === "verified" && !p.priceVerified) return false;
+      if (state.verified === "estimate" && p.priceVerified) return false;
+      if (state.family !== "all" && p.family !== state.family) return false;
+
+      if (state.noteFilter) {
+        const allNotes = getAllNotes(p);
+        if (!allNotes.some((n) => n === state.noteFilter || n.includes(state.noteFilter))) {
+          return false;
+        }
+      }
+
+      if (state.budgetMin !== null && p.price < state.budgetMin) return false;
+      if (state.budgetMax !== null && p.price > state.budgetMax) return false;
+
+      if (state.likeMine) {
+        if (getTasteMatchScore(p, tasteNotes) < 1) return false;
+      }
+
+      if (q) {
+        const haystack = [
+          p.name,
+          p.brand,
+          p.brandEn,
+          p.familyLine,
+          p.family,
+          p.concentration,
+          p.perfumer,
+          ...(p.seasons || []),
+          ...getAllNotes(p)
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+
+      return true;
+    });
+
+    if (state.sort === "price-asc") {
+      list = [...list].sort((a, b) => a.price - b.price);
+    } else if (state.sort === "price-desc") {
+      list = [...list].sort((a, b) => b.price - a.price);
+    } else if (state.sort === "ml-asc") {
+      list = [...list].sort((a, b) => {
+        const am = getPricePerMl(a) ?? Infinity;
+        const bm = getPricePerMl(b) ?? Infinity;
+        return am - bm;
+      });
+    } else if (state.likeMine) {
+      list = [...list].sort(
+        (a, b) => getTasteMatchScore(b, tasteNotes) - getTasteMatchScore(a, tasteNotes)
+      );
+    }
+
+    return list;
+  }
+
+  function renderCard(p) {
+    const isFav = state.favorites.has(p.id);
+    const isCmp = state.compareIds.includes(p.id);
+    const ppm = getPricePerMl(p);
+    const priceText = p.priceRange
+      ? escapeHtml(p.priceRange)
+      : `${formatEGP(p.price)} ج.م${p.sizeMl ? ` · ${p.sizeMl} مل` : ""}`;
+    const badgeClass = p.priceVerified ? "verified" : "estimate";
+    const badgeLabel = p.priceVerified ? "متأكد" : "تقدير";
+    const notesHtml = (p.notes || [])
+      .slice(0, 4)
+      .map(
+        (n) =>
+          `<button type="button" class="note-link" data-note="${escapeHtml(n)}">${escapeHtml(n)}</button>`
+      )
+      .join('<span class="note-sep" aria-hidden="true">·</span>');
+
+    const catLabel = CATEGORY_META[p.category]?.label || "";
+    const seasonExtra = (p.seasons || []).includes("طول السنة") ? " · كل سنة" : "";
+
+    return `
+      <article class="perfume-card" data-id="${escapeHtml(p.id)}" tabindex="0" role="button" aria-label="${escapeHtml(p.name)} من ${escapeHtml(p.brand)}">
+        <div class="card-media">
+          <img src="${escapeHtml(p.image)}" alt="زجاجة عطر ${escapeHtml(p.name)}" />
+          <button
+            type="button"
+            class="card-icon-btn btn-fav ${isFav ? "is-active" : ""}"
+            data-action="fav"
+            data-id="${escapeHtml(p.id)}"
+            aria-label="${isFav ? "شيل من المفضلة" : "ضيف للمفضلة"}"
+            aria-pressed="${isFav}"
+            title="المفضلة"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M12 20.5s-7.5-4.7-9.5-9.2C1.1 7.9 3.2 4.5 6.8 4.5c2 0 3.6 1 5.2 2.9 1.6-1.9 3.2-2.9 5.2-2.9 3.6 0 5.7 3.4 4.3 6.8-2 4.5-9.5 9.2-9.5 9.2z"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="card-icon-btn btn-compare ${isCmp ? "is-active" : ""}"
+            data-action="compare"
+            data-id="${escapeHtml(p.id)}"
+            aria-label="${isCmp ? "شيل من المقارنة" : "ضيف للمقارنة"}"
+            aria-pressed="${isCmp}"
+            title="أضف للمقارنة"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+            </svg>
+          </button>
+          ${p.inEgypt ? '<span class="card-egypt-star" title="موجود في مصر">★</span>' : ""}
+          <span class="card-conc-badge">${escapeHtml(p.concentration)}</span>
+        </div>
+        <div class="card-body">
+          <p class="card-brand">${escapeHtml(p.brand)}</p>
+          <h3 class="card-name">${escapeHtml(p.name)}</h3>
+          ${p.familyLine ? `<p class="card-family">${escapeHtml(p.familyLine)}</p>` : ""}
+          <div class="card-notes">${notesHtml}</div>
+          <div class="card-price-row">
+            <span class="card-price">${priceText}</span>
+            <span class="price-badge ${badgeClass}">${badgeLabel}</span>
+          </div>
+          <p class="card-per-ml">${ppm ? `${Math.round(ppm)} ج.م/مل` : "مش معروف"}</p>
+          <div class="card-footer">
+            <span>${catLabel}${seasonExtra}</span>
+            <span class="card-year">${p.year}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderActiveChips() {
+    const chips = [];
+    if (state.noteFilter) {
+      chips.push({ label: `نوتة: ${state.noteFilter}`, key: "noteFilter" });
+    }
+    if (state.likeMine) {
+      const taste = getUserTasteNotes().slice(0, 4).join("، ");
+      chips.push({
+        label: `زي اللي عندي (${state.favorites.size ? "حسب مفضلتك" : taste})`,
+        key: "likeMine"
+      });
+    }
+    if (state.concentration !== "all") {
+      chips.push({ label: `التركيز: ${state.concentration}`, key: "concentration" });
+    }
+    if (state.brand !== "all") {
+      chips.push({ label: `البراند: ${state.brand}`, key: "brand" });
+    }
+    if (state.verified !== "all") {
+      chips.push({
+        label: state.verified === "verified" ? "متأكد فقط" : "تقدير فقط",
+        key: "verified"
+      });
+    }
+    if (state.family !== "all") {
+      chips.push({ label: `العائلة: ${state.family}`, key: "family" });
+    }
+
+    if (!chips.length) {
+      el.activeChipsBar.hidden = true;
+      el.activeChipsBar.innerHTML = "";
+      return;
+    }
+
+    el.activeChipsBar.hidden = false;
+    el.activeChipsBar.innerHTML = chips
+      .map(
+        (c) =>
+          `<span class="active-chip">${escapeHtml(c.label)}<button type="button" data-clear-chip="${c.key}" aria-label="حذف الفلتر">×</button></span>`
+      )
+      .join("") + `<button type="button" class="text-btn" id="inlineClearAllBtn">مسح الكل</button>`;
+
+    const inlineClear = document.getElementById("inlineClearAllBtn");
+    if (inlineClear) inlineClear.addEventListener("click", resetAllFilters);
+  }
+
+  function updateCountersAndTray() {
+    const favCount = state.favorites.size;
+    const cmpCount = state.compareIds.length;
+
+    el.topbarFavCount.textContent = favCount;
+    el.topbarFavCount.hidden = favCount === 0;
+
+    el.topbarCompareCount.textContent = cmpCount;
+    el.topbarCompareCount.hidden = cmpCount === 0;
+    el.comparePillBadge.textContent = cmpCount;
+    el.comparePillBadge.hidden = cmpCount === 0;
+
+    if (cmpCount === 0) {
+      el.compareTray.hidden = true;
+    } else {
+      el.compareTray.hidden = false;
+      const names = state.compareIds
+        .map((id) => PERFUMES.find((p) => p.id === id)?.name)
+        .filter(Boolean)
+        .join("  ×  ");
+      el.compareTrayNames.textContent = names;
+      el.trayOpenBtn.textContent = cmpCount >= 2 ? `قارن الآن (${cmpCount})` : "أضف عطر آخر";
+    }
+  }
+
+  function syncControlStates() {
+    document.querySelectorAll("[data-category]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.category === state.category);
+    });
+    document.querySelectorAll("[data-season]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.season === state.season);
+    });
+    document.querySelectorAll("[data-sort]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.sort === state.sort);
+    });
+    el.toggleEgyptBtn.setAttribute("aria-pressed", String(state.inEgyptOnly));
+    el.toggleFavBtn.setAttribute("aria-pressed", String(state.favoritesOnly));
+    el.toggleLikeMineBtn.setAttribute("aria-pressed", String(state.likeMine));
+    el.toggleEgyptianBtn.setAttribute("aria-pressed", String(state.egyptianBrandsOnly));
+    el.clearSearchBtn.hidden = !state.search.trim();
+  }
+
+  function render() {
+    el.totalCount.textContent = PERFUMES.length;
+    const filtered = getFilteredPerfumes();
+    el.visibleCount.textContent = filtered.length;
+
+    syncControlStates();
+    renderActiveChips();
+    updateCountersAndTray();
+
+    if (!filtered.length) {
+      el.catalogRoot.innerHTML = "";
+      el.emptyState.hidden = false;
+      return;
+    }
+    el.emptyState.hidden = true;
+
+    // When sorted by price or price/ml, show unified sorted grid so ranking reads clearly
+    if (state.sort !== "default" || state.likeMine) {
+      const heading =
+        state.sort === "price-asc"
+          ? "مرتّب من الأرخص للأغلى"
+          : state.sort === "price-desc"
+            ? "مرتّب من الأغلى للأرخص"
+            : state.sort === "ml-asc"
+              ? "أفضل قيمة لكل مل"
+              : "الأقرب لذوقك";
+      el.catalogRoot.innerHTML = `
+        <section class="category-section">
+          <div class="section-header">
+            <p class="section-count">${filtered.length} عطر</p>
+            <h2 class="section-title">${heading}</h2>
+          </div>
+          <div class="perfume-grid">
+            ${filtered.map(renderCard).join("")}
+          </div>
+        </section>
+      `;
+      return;
+    }
+
+    // Default grouped editorial sections: رجالي / للجنسين / حريمي
+    const order = ["men", "unisex", "women"];
+    const sections = order
+      .map((cat) => {
+        const items = filtered.filter((p) => p.category === cat);
+        if (!items.length) return "";
+        return `
+          <section class="category-section" id="sec-${cat}">
+            <div class="section-header">
+              <p class="section-count">${items.length} عطر</p>
+              <h2 class="section-title">${CATEGORY_META[cat].label}</h2>
+            </div>
+            <div class="perfume-grid">
+              ${items.map(renderCard).join("")}
+            </div>
+          </section>
+        `;
+      })
+      .join("");
+
+    el.catalogRoot.innerHTML = sections;
+  }
+
+  function resetAllFilters() {
+    state.search = "";
+    state.category = "all";
+    state.inEgyptOnly = false;
+    state.favoritesOnly = false;
+    state.likeMine = false;
+    state.egyptianBrandsOnly = false;
+    state.season = null;
+    state.noteFilter = null;
+    state.concentration = "all";
+    state.brand = "all";
+    state.verified = "all";
+    state.family = "all";
+    state.sort = "default";
+    state.budgetMin = null;
+    state.budgetMax = null;
+
+    el.searchInput.value = "";
+    el.budgetMin.value = "";
+    el.budgetMax.value = "";
+    el.concentrationSelect.value = "all";
+    el.brandSelect.value = "all";
+    el.verifiedSelect.value = "all";
+    el.familySelect.value = "all";
+
+    render();
+  }
+
+  function toggleFavorite(id) {
+    if (state.favorites.has(id)) {
+      state.favorites.delete(id);
+      showToast("اتشال من المفضلة");
+    } else {
+      state.favorites.add(id);
+      showToast("اتضاف للمفضلة ♥");
+    }
+    saveFavorites();
+    render();
+  }
+
+  function toggleCompare(id) {
+    const idx = state.compareIds.indexOf(id);
+    if (idx !== -1) {
+      state.compareIds.splice(idx, 1);
+      showToast("اتشال من المقارنة");
+    } else {
+      if (state.compareIds.length >= 3) {
+        state.compareIds.shift();
+        showToast("المقارنة بحد أقصى 3 عطور — اتبدّل الأقدم");
+      } else {
+        showToast("اتضاف للمقارنة");
+      }
+      state.compareIds.push(id);
+    }
+    render();
+  }
+
+  function openDetail(id) {
+    const p = PERFUMES.find((x) => x.id === id);
+    if (!p) return;
+    const isFav = state.favorites.has(p.id);
+    const isCmp = state.compareIds.includes(p.id);
+    const ppm = getPricePerMl(p);
+    const priceText = p.priceRange
+      ? escapeHtml(p.priceRange)
+      : `${formatEGP(p.price)} ج.م${p.sizeMl ? ` · ${p.sizeMl} مل` : ""}`;
+
+    const renderTagBtns = (arr) =>
+      (arr || [])
+        .map(
+          (n) =>
+            `<button type="button" class="tag-btn" data-detail-note="${escapeHtml(n)}">${escapeHtml(n)}</button>`
+        )
+        .join("");
+
+    el.detailContent.innerHTML = `
+      <div class="detail-grid">
+        <div class="detail-photo">
+          <img src="${escapeHtml(p.image)}" alt="عطر ${escapeHtml(p.name)}" />
+        </div>
+        <div class="detail-body">
+          <div>
+            <div class="detail-meta-row">
+              <span class="price-badge ${p.priceVerified ? "verified" : "estimate"}">${p.priceVerified ? "متأكد" : "تقدير"}</span>
+              <span class="card-conc-badge" style="position:static">${escapeHtml(p.concentration)}</span>
+              ${p.inEgypt ? '<span class="shared-note" style="margin:0">★ موجود في مصر</span>' : ""}
+              ${p.isEgyptian ? '<span class="unique-note" style="margin:0">براند مصري</span>' : ""}
+            </div>
+            <h2 id="detailTitle" class="detail-title">${escapeHtml(p.name)}</h2>
+            <p class="detail-brand">${escapeHtml(p.brand)} · ${CATEGORY_META[p.category].label} · ${p.year}</p>
+          </div>
+
+          <div class="detail-price-box">
+            <div>
+              <div class="detail-price-main">${priceText}</div>
+              <div class="detail-price-sub">${ppm ? `${Math.round(ppm)} ج.م لكل مل` : "سعر الملي غير محدد"}</div>
+            </div>
+            <div class="detail-price-sub">الموسم: ${(p.seasons || []).join(" · ")}</div>
+          </div>
+
+          <p class="detail-desc">${escapeHtml(p.description)}</p>
+
+          <div class="pyramid-box">
+            <div class="pyramid-row">
+              <span class="pyramid-label">الافتتاحية</span>
+              <div class="pyramid-tags">${renderTagBtns(p.pyramid?.top)}</div>
+            </div>
+            <div class="pyramid-row">
+              <span class="pyramid-label">القلب</span>
+              <div class="pyramid-tags">${renderTagBtns(p.pyramid?.heart)}</div>
+            </div>
+            <div class="pyramid-row">
+              <span class="pyramid-label">القاعدة</span>
+              <div class="pyramid-tags">${renderTagBtns(p.pyramid?.base)}</div>
+            </div>
+          </div>
+
+          <div class="meters">
+            <div>
+              <div class="meter-label"><span>الثبات (تقديري)</span><strong>${p.longevity}%</strong></div>
+              <div class="meter-track"><div class="meter-fill" style="width:${p.longevity}%"></div></div>
+            </div>
+            <div>
+              <div class="meter-label"><span>الفوحان (تقديري)</span><strong>${p.projection}%</strong></div>
+              <div class="meter-track"><div class="meter-fill" style="width:${p.projection}%"></div></div>
+            </div>
+          </div>
+
+          <div class="detail-price-sub">العطّار: <strong>${escapeHtml(p.perfumer)}</strong> · العائلة: <strong>${escapeHtml(p.family)}</strong></div>
+
+          <div class="detail-actions">
+            <button type="button" class="pill ${isFav ? "active" : ""}" id="detailFavBtn">
+              ${isFav ? "♥ في المفضلة" : "♡ أضف للمفضلة"}
+            </button>
+            <button type="button" class="pill ${isCmp ? "active" : ""}" id="detailCmpBtn">
+              ${isCmp ? "✓ في المقارنة" : "أضف للمقارنة"}
+            </button>
+            <button type="button" class="pill" id="detailShareBtn">نسخ الاسم والمكونات</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    el.detailContent.querySelector("#detailFavBtn").addEventListener("click", () => {
+      toggleFavorite(p.id);
+      openDetail(p.id);
+    });
+    el.detailContent.querySelector("#detailCmpBtn").addEventListener("click", () => {
+      toggleCompare(p.id);
+      openDetail(p.id);
+    });
+    el.detailContent.querySelector("#detailShareBtn").addEventListener("click", () => {
+      const txt = `${p.name} — ${p.brand} (${priceText}) | النوتات: ${p.notes.join(" · ")}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      showToast("اتنسخ ملخص العطر للحافظة");
+    });
+    el.detailContent.querySelectorAll("[data-detail-note]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.noteFilter = btn.dataset.detailNote;
+        el.detailDialog.close();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    if (!el.detailDialog.open) el.detailDialog.showModal();
+  }
+
+  function openCompare() {
+    const items = state.compareIds
+      .map((id) => PERFUMES.find((p) => p.id === id))
+      .filter(Boolean);
+
+    if (items.length < 2) {
+      el.compareContent.innerHTML = `
+        <div class="empty-state" style="padding:36px 20px">
+          <h3 style="margin:0 0 8px">اختر عطرين على الأقل للمقارنة</h3>
+          <p style="margin:0">اضغط على أيقونة المقارنة أعلى يسار أي كارت عشان تضيفه هنا.</p>
+        </div>
+      `;
+      el.compareDialog.showModal();
+      return;
+    }
+
+    const noteCounts = new Map();
+    items.forEach((p) => {
+      getAllNotes(p).forEach((n) => noteCounts.set(n, (noteCounts.get(n) || 0) + 1));
+    });
+
+    const cols = items
+      .map(
+        (p) => `
+          <td>
+            <div class="compare-col-head">
+              <img class="compare-thumb" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />
+              <div>
+                <div style="font-size:12.5px;color:var(--muted)">${escapeHtml(p.brand)}</div>
+                <strong style="font-family:var(--font-en);font-size:16px">${escapeHtml(p.name)}</strong>
+              </div>
+              <button type="button" class="text-btn" style="align-self:flex-start;padding:0" data-rm-compare="${escapeHtml(p.id)}">إزالة</button>
+            </div>
+          </td>
+        `
+      )
+      .join("");
+
+    const row = (label, fn) => `<tr><th>${label}</th>${items.map((p) => `<td>${fn(p)}</td>`).join("")}</tr>`;
+
+    el.compareContent.innerHTML = `
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr><th>العطر</th>${cols}</tr>
+          </thead>
+          <tbody>
+            ${row("السعر", (p) => `<strong>${p.priceRange ? escapeHtml(p.priceRange) : `${formatEGP(p.price)} ج.م`}</strong>`)}
+            ${row("الحجم / للملي", (p) => {
+              const ppm = getPricePerMl(p);
+              return `${p.sizeMl ? `${p.sizeMl} مل` : "—"} · ${ppm ? `${Math.round(ppm)} ج.م/مل` : "مش معروف"}`;
+            })}
+            ${row("التركيز", (p) => escapeHtml(p.concentration))}
+            ${row("الفئة / السنة", (p) => `${CATEGORY_META[p.category].label} · ${p.year}`)}
+            ${row("موجود في مصر", (p) => (p.inEgypt ? "★ متوفر" : "غير مؤكد"))}
+            ${row("الموسم", (p) => (p.seasons || []).join(" · "))}
+            ${row("الثبات / الفوحان", (p) => `ثبات ${p.longevity}% · فوحان ${p.projection}%`)}
+            ${row("النوتات (الذهبي مشترك)", (p) =>
+              getAllNotes(p)
+                .map((n) =>
+                  noteCounts.get(n) >= 2
+                    ? `<span class="shared-note">${escapeHtml(n)}</span>`
+                    : `<span class="unique-note">${escapeHtml(n)}</span>`
+                )
+                .join("")
+            )}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    el.compareContent.querySelectorAll("[data-rm-compare]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.compareIds = state.compareIds.filter((id) => id !== btn.dataset.rmCompare);
+        render();
+        openCompare();
+      });
+    });
+
+    if (!el.compareDialog.open) el.compareDialog.showModal();
+  }
+
+  function runRecommender(e) {
+    e.preventDefault();
+    const form = new FormData(el.recommenderForm);
+    const cat = form.get("recCat");
+    const season = form.get("recSeason");
+    const vibe = form.get("recVibe");
+    const maxBudget = Number(el.recBudget.value);
+
+    const scored = PERFUMES.map((p) => {
+      let score = 50;
+      if (cat === "all" || p.category === cat) score += 18;
+      else score -= 35;
+
+      if (season === "all" || (p.seasons || []).includes(season) || (p.seasons || []).includes("طول السنة")) {
+        score += 14;
+      } else {
+        score -= 10;
+      }
+
+      if (vibe === "all" || p.family === vibe) score += 18;
+      else score -= 12;
+
+      if (p.price <= maxBudget) score += 12;
+      else score -= Math.min(40, Math.round((p.price - maxBudget) / 400));
+
+      if (p.inEgypt) score += 4;
+      return { p, pct: Math.max(25, Math.min(99, score)) };
+    })
+      .sort((a, b) => b.pct - a.pct)
+      .slice(0, 4);
+
+    el.recommenderResults.hidden = false;
+    el.recommenderResults.innerHTML =
+      `<strong style="font-size:14.5px">أقرب ${scored.length} ترشيحات ليك:</strong>` +
+      scored
+        .map(
+          ({ p, pct }) => `
+            <div class="rec-item" data-rec-open="${escapeHtml(p.id)}">
+              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />
+              <div>
+                <div style="font-size:12.5px;color:var(--muted)">${escapeHtml(p.brand)} · ${CATEGORY_META[p.category].label}</div>
+                <strong style="font-family:var(--font-en);font-size:16px">${escapeHtml(p.name)}</strong>
+                <div style="font-size:12.5px;color:var(--muted)">${formatEGP(p.price)} ج.م · ${(p.notes || []).slice(0, 3).join(" · ")}</div>
+              </div>
+              <span class="rec-score">توافق ${pct}%</span>
+            </div>
+          `
+        )
+        .join("");
+
+    el.recommenderResults.querySelectorAll("[data-rec-open]").forEach((row) => {
+      row.addEventListener("click", () => {
+        el.recommenderDialog.close();
+        openDetail(row.dataset.recOpen);
+      });
+    });
+  }
+
+  // Event Wiring
+  function bindEvents() {
+    el.searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      render();
+    });
+
+    el.clearSearchBtn.addEventListener("click", () => {
+      state.search = "";
+      el.searchInput.value = "";
+      el.searchInput.focus();
+      render();
+    });
+
+    document.querySelectorAll("[data-category]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.category = btn.dataset.category;
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-season]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const s = btn.dataset.season;
+        state.season = state.season === s ? null : s;
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-sort]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.sort = btn.dataset.sort;
+        render();
+      });
+    });
+
+    el.toggleEgyptBtn.addEventListener("click", () => {
+      state.inEgyptOnly = !state.inEgyptOnly;
+      render();
+    });
+
+    el.toggleFavBtn.addEventListener("click", () => {
+      state.favoritesOnly = !state.favoritesOnly;
+      render();
+    });
+
+    el.toggleLikeMineBtn.addEventListener("click", () => {
+      state.likeMine = !state.likeMine;
+      render();
+    });
+
+    el.toggleEgyptianBtn.addEventListener("click", () => {
+      state.egyptianBrandsOnly = !state.egyptianBrandsOnly;
+      render();
+    });
+
+    el.toggleAdvFiltersBtn.addEventListener("click", () => {
+      const open = el.advFiltersPanel.hidden;
+      el.advFiltersPanel.hidden = !open;
+      el.toggleAdvFiltersBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    el.concentrationSelect.addEventListener("change", (e) => {
+      state.concentration = e.target.value;
+      render();
+    });
+    el.brandSelect.addEventListener("change", (e) => {
+      state.brand = e.target.value;
+      render();
+    });
+    el.verifiedSelect.addEventListener("change", (e) => {
+      state.verified = e.target.value;
+      render();
+    });
+    el.familySelect.addEventListener("change", (e) => {
+      state.family = e.target.value;
+      render();
+    });
+
+    el.budgetMin.addEventListener("input", (e) => {
+      state.budgetMin = e.target.value === "" ? null : Math.max(0, Number(e.target.value));
+      render();
+    });
+    el.budgetMax.addEventListener("input", (e) => {
+      state.budgetMax = e.target.value === "" ? null : Math.max(0, Number(e.target.value));
+      render();
+    });
+
+    el.resetAllBtn.addEventListener("click", resetAllFilters);
+    el.emptyResetBtn.addEventListener("click", resetAllFilters);
+
+    el.activeChipsBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-clear-chip]");
+      if (!btn) return;
+      const key = btn.dataset.clearChip;
+      if (key === "noteFilter") state.noteFilter = null;
+      if (key === "likeMine") state.likeMine = false;
+      if (key === "concentration") {
+        state.concentration = "all";
+        el.concentrationSelect.value = "all";
+      }
+      if (key === "brand") {
+        state.brand = "all";
+        el.brandSelect.value = "all";
+      }
+      if (key === "verified") {
+        state.verified = "all";
+        el.verifiedSelect.value = "all";
+      }
+      if (key === "family") {
+        state.family = "all";
+        el.familySelect.value = "all";
+      }
+      render();
+    });
+
+    // Delegated card clicks
+    el.catalogRoot.addEventListener("click", (e) => {
+      const noteBtn = e.target.closest("[data-note]");
+      if (noteBtn) {
+        e.stopPropagation();
+        state.noteFilter = noteBtn.dataset.note;
+        render();
+        return;
+      }
+
+      const actionBtn = e.target.closest("[data-action]");
+      if (actionBtn) {
+        e.stopPropagation();
+        const id = actionBtn.dataset.id;
+        if (actionBtn.dataset.action === "fav") toggleFavorite(id);
+        if (actionBtn.dataset.action === "compare") toggleCompare(id);
+        return;
+      }
+
+      const card = e.target.closest(".perfume-card");
+      if (card) {
+        openDetail(card.dataset.id);
+      }
+    });
+
+    el.catalogRoot.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const card = e.target.closest(".perfume-card");
+        if (card && e.target === card) {
+          e.preventDefault();
+          openDetail(card.dataset.id);
+        }
+      }
+    });
+
+    // Compare & Topbar actions
+    el.openCompareBtn.addEventListener("click", openCompare);
+    el.topbarCompareBtn.addEventListener("click", openCompare);
+    el.trayOpenBtn.addEventListener("click", openCompare);
+    el.trayClearBtn.addEventListener("click", () => {
+      state.compareIds = [];
+      render();
+    });
+
+    el.topbarFavBtn.addEventListener("click", () => {
+      state.favoritesOnly = !state.favoritesOnly;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    el.aboutModalBtn.addEventListener("click", () => el.aboutDialog.showModal());
+
+    // Recommender
+    el.openRecommenderBtn.addEventListener("click", () => {
+      el.recommenderDialog.showModal();
+    });
+    el.recBudget.addEventListener("input", (e) => {
+      el.recBudgetLabel.textContent = `${formatEGP(e.target.value)} ج.م`;
+    });
+    el.recommenderForm.addEventListener("submit", runRecommender);
+
+    // Close dialogs
+    document.querySelectorAll("[data-close-dialog]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById(btn.dataset.closeDialog)?.close();
+      });
+    });
+
+    [el.detailDialog, el.compareDialog, el.recommenderDialog, el.aboutDialog].forEach((dlg) => {
+      dlg.addEventListener("click", (e) => {
+        if (e.target === dlg) dlg.close();
+      });
+    });
+  }
+
+  populateBrands();
+  bindEvents();
+  render();
+})();
