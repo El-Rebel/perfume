@@ -238,3 +238,19 @@
     line-height: 1.9;
   }
 }
+
+/* ---------- صور الزجاجات تبان كاملة من غير قص ---------- */
+/* صفحة العطر: العمود طويل، فالصورة كانت بتتقص بشدة. contain بيخلي الزجاجة كلها تبان */
+.detail-photo img {
+  object-fit: contain;
+  object-position: center;
+  padding: 14px;
+  background: var(--surface);
+}
+
+/* الكروت: نفس القاعدة عشان أي صورة مش 3:4 تبان كاملة */
+.card-media img {
+  object-fit: contain;
+  object-position: center;
+  padding: 10px;
+}
