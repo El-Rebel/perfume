@@ -244,6 +244,14 @@
     return c;
   }
 
+  /* بنتأكد إن اللي قارينه كلام حقيقي مش خطوط وخربشة، عشان مانعرضش كلام فاضي */
+  function plausible(t) {
+    var t2 = String(t || "");
+    var latin = t2.match(/[A-Za-z]{4,}/g) || [];
+    for (var i = 0; i < latin.length; i++) if (/[aeiouy]/i.test(latin[i])) return true;
+    return (t2.match(/[\u0600-\u06FF]{3,}/g) || []).length > 0;
+  }
+
   function latinCount(t) {
     return (String(t || "").match(/[a-z]/gi) || []).length;
   }
@@ -516,7 +524,7 @@
       readLabel(img, status)
         .then(function (text) {
           var clean = String(text || "").replace(/\n{2,}/g, "\n").trim();
-          if (clean.replace(/[^\p{L}\p{N}]/gu, "").length < 3) {
+          if (clean.replace(/[^\p{L}\p{N}]/gu, "").length < 3 || !plausible(clean)) {
             status("");
             resultBox(
               '<p class="ocr-read">مقدرناش نقرا كلام واضح من الصورة. جرّب صورة أقرب وأوضح، والنور مش مسلّط على الزجاجة.</p>'
@@ -741,7 +749,7 @@
           var clean = String(text || "").replace(/\n{2,}/g, "\n").trim();
           var letters = clean.replace(/[^\p{L}\p{N}]/gu, "").length;
           srStatus("");
-          if (letters < 3) {
+          if (letters < 3 || !plausible(clean)) {
             srResult('<p class="psr-read">مقدرناش نقرا كلام واضح من الصورة. جرّب صورة أقرب للنص، وفي نور كويس.</p>');
             return;
           }
