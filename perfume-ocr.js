@@ -118,16 +118,33 @@
       var tokenScore = 0.75 * (nameHit / nameT.length) + (brandT.length ? 0.25 * (brandHit / brandT.length) : 0);
       if (nameHit === 0) tokenScore = 0;
 
-      /* الاسم كامل جوّه سطر (بيغطي الكلام الملزوق زي KHAMRAHEAUDEPARFUM) */
+      /* الاسم كامل في سطر: إما كلمات متتالية، أو السطر كله هو الاسم بالظبط.
+         (مش substring، عشان "Lion" ميتطابقش جوه "Million") */
       var lineScore = 0;
-      var fullName = normText(p.name);
-      var compact = fullName.replace(/\s+/g, "");
+      var compact = normText(p.name).replace(/\s+/g, "");
       for (var l = 0; l < lines.length; l++) {
         var line = lines[l];
         if (!line) continue;
-        if (compact.length >= 4 && line.replace(/[^a-z0-9\u0600-\u06FF]+/gi, "").indexOf(compact) !== -1) {
-          lineScore = Math.max(lineScore, 0.85);
+        var lt = toks(line);
+        if (nameT.length && lt.length >= nameT.length) {
+          for (var st = 0; st + nameT.length <= lt.length; st++) {
+            var same = true;
+            for (var q = 0; q < nameT.length; q++) {
+              if (lt[st + q] !== nameT[q]) {
+                same = false;
+                break;
+              }
+            }
+            if (same) {
+              lineScore = 0.85;
+              break;
+            }
+          }
         }
+        if (!lineScore && compact.length >= 5 && line.replace(/[^a-z0-9\u0600-\u06FF]+/gi, "") === compact) {
+          lineScore = 0.85;
+        }
+        if (lineScore) break;
       }
 
       if (nameHit === 0 && lineScore === 0) continue;
@@ -281,6 +298,167 @@
     return c;
   }
 
+  /* منطقة محددة من الصورة، بتكبير وتباين أو عكس ألوان */
+  function regionCanvas(img, fx, fy, fw, fh, maxSide, contrast, invert) {
+    var cw = Math.max(8, Math.round(img.width * fw));
+    var ch = Math.max(8, Math.round(img.height * fh));
+    var sx = Math.max(0, Math.round(img.width * fx));
+    var sy = Math.max(0, Math.round(img.height * fy));
+    if (sx + cw > img.width) cw = Math.max(8, img.width - sx);
+    if (sy + ch > img.height) ch = Math.max(8, img.height - sy);
+    var scale = Math.min(10, maxSide / Math.max(cw, ch));
+    var w = Math.max(1, Math.round(cw * scale));
+    var h = Math.max(1, Math.round(ch * scale));
+    var c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    var ctx = c.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, sx, sy, cw, ch, 0, 0, w, h);
+    if (contrast || invert) {
+      try {
+        var d = ctx.getImageData(0, 0, w, h);
+        var px = d.data;
+        for (var i = 0; i < px.length; i += 4) {
+          var g = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+          if (contrast) g = (g - 128) * 1.45 + 128;
+          g = g < 0 ? 0 : g > 255 ? 255 : g;
+          if (invert) g = 255 - g;
+          px[i] = px[i + 1] = px[i + 2] = g;
+        }
+        ctx.putImageData(d, 0, 0);
+      } catch (e) {
+        /* ignore */
+      }
+    }
+    return c;
+  }
+
+  /* كلمات الكتالوج نفسه: بنقرّب أي كلمة قريبة منها بدل ما نعتمد على المسافة لوحدها */
+  var _vocab = null;
+  function vocabSet() {
+    if (_vocab) return _vocab;
+    _vocab = new Set();
+    var all = window.PERFUMES || [];
+    for (var i = 0; i < all.length; i++) {
+      var nt = toks(all[i].name || "");
+      for (var j = 0; j < nt.length; j++) if (nt[j].length >= 4 && !STOP[nt[j]]) _vocab.add(nt[j]);
+      var bt = toks(all[i].brandEn || "");
+      for (var k = 0; k < bt.length; k++) if (bt[k].length >= 4) _vocab.add(bt[k]);
+    }
+    return _vocab;
+  }
+
+  function snapText(text) {
+    var vocab = vocabSet();
+    return String(text || "")
+      .split(/(\s+)/)
+      .map(function (chunk) {
+        var raw = chunk.replace(/[^A-Za-z]/g, "");
+        if (raw.length < 4) return chunk;
+        var w = raw.toLowerCase();
+        if (vocab.has(w)) return chunk;
+        var limit = w.length <= 5 ? 1 : w.length <= 8 ? 2 : 3;
+        var best = null;
+        var bestD = 99;
+        vocab.forEach(function (v) {
+          if (Math.abs(v.length - w.length) > limit) return;
+          var d = lev(w, v);
+          if (d < bestD) {
+            bestD = d;
+            best = v;
+          }
+        });
+        if (best && bestD <= limit) return chunk.replace(/[A-Za-z]+/, best);
+        return chunk;
+      })
+      .join("");
+  }
+
+  /* بنجرّب كذا قراية (الصورة كلها، الوسط، النص التحتاني، وألوان معكوسة)
+     وبناخد أعلى نتيجة مطابقة مع الكتالوج، وبنقف بدري لو النتيجة واثقة */
+  /* قد إيه الكلام اللي قاريناه فعلاً بيدعم الاسم ده — عشان التقريب للكلمات
+     ميعملش مطابقة وهمية من خربشة */
+  function rawSupport(p, raw) {
+    var rt = toks(raw);
+    var nt = toks(p.name);
+    if (!nt.length) return 0;
+    var hit = 0;
+    for (var i = 0; i < nt.length; i++) {
+      if (nt[i].length < 3) {
+        hit++;
+        continue;
+      }
+      var tol = nt[i].length <= 5 ? 1 : 2;
+      var best = 0;
+      for (var j = 0; j < rt.length; j++) {
+        if (rt[j] === nt[i]) {
+          best = 1;
+          break;
+        }
+        if (Math.abs(rt[j].length - nt[i].length) <= tol && lev(rt[j], nt[i]) <= tol) best = Math.max(best, 0.5);
+      }
+      hit += best;
+    }
+    return hit / nt.length;
+  }
+
+  /* لازم كلمة من اسم العطر تكون مقروءة بالحرف، مش بالتقريب */
+  function exactHit(p, raw) {
+    var rt = new Set(toks(raw));
+    var nt = toks(p.name);
+    var n = 0;
+    for (var i = 0; i < nt.length; i++) if (nt[i].length >= 4 && rt.has(nt[i])) n++;
+    return n;
+  }
+
+  function readBest(img, firstCanvas, progress) {
+    var passes = [];
+    if (firstCanvas) passes.push({ c: firstCanvas, tag: "crop" });
+    passes.push({ c: regionCanvas(img, 0, 0, 1, 1, 1400, true, false), tag: "full" });
+    passes.push({ c: regionCanvas(img, 0.19, 0.19, 0.62, 0.62, 1400, true, false), tag: "center" });
+    passes.push({ c: regionCanvas(img, 0.1, 0.5, 0.8, 0.5, 1400, true, false), tag: "lower" });
+    passes.push({ c: regionCanvas(img, 0, 0, 1, 1, 1400, false, true), tag: "invert" });
+
+    /* الواثق بييجي من القراية الخام بس (مفيش تقريب)، والمقترحات ممكن تساعدها الكلمات */
+    var bestConf = null;
+    var bestCand = null;
+    var bestRaw = "";
+    var i = 0;
+
+    function next() {
+      if (i >= passes.length) return Promise.resolve(bestConf || bestCand || { score: 0, p: null, raw: bestRaw, matches: [] });
+      var ps = passes[i];
+      i++;
+      if (progress) progress("بقرا الصورة… (" + i + "/" + passes.length + ")", 0.08 + 0.8 * (i / passes.length));
+      return recognize(ps.c, "eng", null, 11).then(function (t) {
+        var raw = String(t || "").replace(/\n{2,}/g, "\n").trim();
+        if (!bestRaw && raw) bestRaw = raw;
+        if (!plausible(raw)) return next();
+
+        var rawMs = matchCatalog(raw);
+        var snapMs = matchCatalog(snapText(raw)).filter(function (m) {
+          return exactHit(m.p, raw) >= 1 && rawSupport(m.p, raw) >= 0.6;
+        });
+        var conf = rawMs[0] && rawMs[0].score >= 0.8 ? rawMs[0] : null;
+        if (window.__psrDebug)
+          window.__psrDebug.push({ tag: ps.tag, raw: raw.slice(0, 90), conf: conf ? conf.p.name : "", cscore: conf ? conf.score : 0, cand: snapMs[0] ? snapMs[0].p.name : "", candScore: snapMs[0] ? snapMs[0].score : 0 });
+
+        if (conf && (!bestConf || conf.score > bestConf.score)) {
+          bestConf = { score: conf.score, p: conf.p, raw: raw, matches: rawMs };
+        }
+        var candTop = snapMs[0] || (rawMs[0] && rawMs[0].score >= 0.6 ? rawMs[0] : null);
+        if (candTop && (!bestCand || candTop.score > bestCand.score)) {
+          bestCand = { score: candTop.score, p: candTop.p, raw: raw, matches: snapMs.length ? snapMs : rawMs };
+        }
+        if (bestConf) return bestConf;
+        return next();
+      });
+    }
+    return next();
+  }
+
   /* بنتأكد إن اللي قارينه كلام حقيقي مش خطوط وخربشة، عشان مانعرضش كلام فاضي */
   function plausible(t) {
     var t2 = String(t || "");
@@ -289,12 +467,22 @@
     return (t2.match(/[\u0600-\u06FF]{3,}/g) || []).length > 0;
   }
 
+  /* هل في كلمة مقروءة فعلاً تستاهل تتعرض؟ (عشان مانعرضش خربشة كأنها قراية) */
+  function hasReadableWord(t) {
+    var ws = String(t || "").match(/[A-Za-z\u0600-\u06FF]{5,}/g) || [];
+    if (ws.length) return true;
+    var vocab = vocabSet();
+    var all = toks(t);
+    for (var i = 0; i < all.length; i++) if (all[i].length >= 4 && vocab.has(all[i])) return true;
+    return false;
+  }
+
   function latinCount(t) {
     return (String(t || "").match(/[a-z]/gi) || []).length;
   }
 
   /* سلسلة القراءة: الصورة كاملة → قص الوسط → عربي لو مفيش لاتيني */
-  window.OCR_BUILD = "2026-12-30-psm11";
+  window.OCR_BUILD = "2026-12-30-multipass";
 
   var MIN_SIDE = 450;
 
@@ -948,47 +1136,34 @@
 
   function runRead(source, usedCrop) {
     var side = crop && crop.side ? crop.side : 0;
+    var img = crop ? crop.img : source;
     var box = document.querySelector("#photoSearchDialog .psr-result");
     if (box) box.innerHTML = "";
     srStatus("بحمّل أداة القراءة… (أول مرة بس)", 0.04);
-    readLabel(source, srStatus)
-      .then(function (text) {
-        var clean = cleanText(text);
-        var letters = clean.replace(/[^\p{L}\p{N}]/gu, "").length;
-        /* لو قراية الجزء مش واضحة، بنقرا الصورة كلها كمان ونجمع الاتنين */
-        if (usedCrop && crop && (letters < 3 || !plausible(clean) || !(matchCatalog(clean)[0] || {}).score || matchCatalog(clean)[0].score < 0.8)) {
-          srStatus("بقرا الصورة كلها كمان…", 0.6);
-          return readLabel(crop.img, function () {})
-            .then(function (t2) {
-              srStatus("");
-              /* القراية المعروضة تفضل قراية الجزء اللي اختاره، والكل بيساعد المطابقة بس */
-              return { match: cleanText(clean + "\n" + t2), show: clean };
-            })
-            .catch(function () {
-              srStatus("");
-              return { match: clean, show: clean };
-            });
-        }
+    loadTesseract()
+      .then(function () {
+        return readBest(img, usedCrop ? source : null, srStatus);
+      })
+      .then(function (res) {
         srStatus("");
-        return { match: clean, show: clean };
+        finish(res, usedCrop, side);
       })
-      .then(function (r) {
-        finish(r.match, usedCrop, r.show, side);
-      })
-      .catch(function () {
+      .catch(function (e) {
+        if (window.console) console.error("psr:", e && e.message, e && e.stack);
         srStatus("");
         srResult('<p class="psr-read">مقدرتش أحمّل أداة القراءة. محتاجة نت أول مرة، وبعدها بتشتغل من غير تحميل.</p>');
       });
   }
 
-  function finish(clean, usedCrop, showText, side) {
-    var shown = showText || clean;
-    var letters = clean.replace(/[^\p{L}\p{N}]/gu, "").length;
+  function finish(res, usedCrop, side) {
+    var shown = String(res.raw || "").trim();
+    var matches = res.matches || [];
+    var letters = shown.replace(/[^\p{L}\p{N}]/gu, "").length;
     var again = usedCrop
       ? '<div class="psr-actions"><button type="button" class="psr-link" data-psr-whole>جرّب الصورة كلها</button></div>'
       : '<div class="psr-actions"><button type="button" class="psr-link" data-psr-recrop>اقرأ جزء تاني من الصورة</button></div>';
 
-    if (letters < 3 || !plausible(clean)) {
+    if (letters < 3 || !plausible(shown)) {
       srResult(
         '<p class="psr-read">مقدرناش نقرا كلام واضح من الجزء ده. جرّب تقرّب المربع على الاسم، أو في نور كويس.</p>' +
           (smallHint(side) ? '<p class="psr-read">' + smallHint(side) + "</p>" : "") +
@@ -998,7 +1173,6 @@
       return;
     }
     var snippet = shown.split("\n").slice(0, 3).join(" · ").slice(0, 140);
-    var matches = matchCatalog(clean);
     var best = matches[0];
 
     if (best && best.score >= 0.8) {
@@ -1029,6 +1203,15 @@
       return;
     }
 
+    if (!hasReadableWord(shown)) {
+      srResult(
+        '<p class="psr-read">مقدرناش نقرا كلام واضح من الصورة. جرّب تقرّب المربع على اسم العطر، وفي نور كويس.</p>' +
+          (smallHint(side) ? '<p class="psr-read">' + smallHint(side) + "</p>" : "") +
+          again
+      );
+      wireAgain(usedCrop);
+      return;
+    }
     var guess = nameGuess(shown);
     srResult(
       '<p class="psr-read">قرينا: ' + esc(snippet) + "</p>" +
