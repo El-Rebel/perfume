@@ -441,7 +441,9 @@
         var snapMs = matchCatalog(snapText(raw)).filter(function (m) {
           return exactHit(m.p, raw) >= 1 && rawSupport(m.p, raw) >= 0.6;
         });
-        var conf = rawMs[0] && rawMs[0].score >= 0.8 ? rawMs[0] : null;
+        /* فتح الصفحة بثقة لازم اسم طويل كفاية (٤ حروف على الأقل)، عشان اسم زي "Si"
+           ميتفتحش من خربشة قصيرة */
+        var conf = rawMs[0] && rawMs[0].score >= 0.8 && normText(rawMs[0].p.name).replace(/\s+/g, "").length >= 4 ? rawMs[0] : null;
         if (window.__psrDebug)
           window.__psrDebug.push({ tag: ps.tag, raw: raw.slice(0, 90), conf: conf ? conf.p.name : "", cscore: conf ? conf.score : 0, cand: snapMs[0] ? snapMs[0].p.name : "", candScore: snapMs[0] ? snapMs[0].score : 0 });
 
