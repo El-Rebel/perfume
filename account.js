@@ -754,7 +754,7 @@
     var code = (err && err.code) || "";
     var note = "المزامنة متوقفة دلوقتي — مفضلتك محفوظة على الجهاز ده، وهترجع تتزامن أول ما الاتصال يرجع.";
     if (code === "permission-denied") {
-      note = "المزامنة متوقفة دلوقتي: محتاجة تفعيل صلاحيات قاعدة البيانات في Firebase. جرّب تاني بعد ما تتفعّل.";
+      note = "المزامنة متوقفة دلوقتي — محتاجة تفعيل صلاحيات قاعدة البيانات في إعدادات Firebase";
     } else if (code === "unavailable" || code === "deadline-exceeded") {
       note = "في مشكلة في النت — مفضلتك محفوظة على الجهاز ده وهتتزامن لما الاتصال يرجع.";
     } else if (code === "not-found" || code === "failed-precondition") {
