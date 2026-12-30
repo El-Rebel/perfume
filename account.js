@@ -22,6 +22,8 @@
   var SAVED_KEY = "perfume_catalog_favorites_saved_v1";
   var LINK_KEY = "perfume_catalog_account_link_v1";
   var RELOAD_KEY = "perfume_catalog_account_reloads";
+  var PROFILE_KEY = "perfume_catalog_profile_v1";
+  var ADMIN_EMAIL = "ahmedragaey889@gmail.com";
 
   /* ------------------------------------------------------------------ *
    * localStorage: بنقرا ونكتب من غير ما نلمس سلوك app.js
@@ -95,6 +97,69 @@
     rawSet(LINK_KEY, JSON.stringify({ uid: uid, at: Date.now() }));
   }
 
+  function emptyProfile() {
+    return { shelves: { have: [], tried: [], want: [] }, notes: [] };
+  }
+
+  function normalizeProfile(raw) {
+    var p = emptyProfile();
+    if (!raw || typeof raw !== "object") return p;
+    var sh = raw.shelves || {};
+    p.shelves.have = cleanIds(sh.have);
+    p.shelves.tried = cleanIds(sh.tried);
+    p.shelves.want = cleanIds(sh.want);
+    if (Array.isArray(raw.notes)) {
+      for (var i = 0; i < raw.notes.length; i++) {
+        var n = raw.notes[i];
+        if (!n || typeof n.id !== "string") continue;
+        p.notes.push({
+          id: n.id,
+          text: typeof n.text === "string" ? n.text.slice(0, 600) : "",
+          rating: Math.max(0, Math.min(5, parseInt(n.rating, 10) || 0)),
+          at: parseInt(n.at, 10) || Date.now()
+        });
+      }
+    }
+    return p;
+  }
+
+  function readProfileCache() {
+    try {
+      return normalizeProfile(JSON.parse(rawGet(PROFILE_KEY) || "null"));
+    } catch (e) {
+      return emptyProfile();
+    }
+  }
+
+  function writeProfileCache() {
+    try {
+      rawSet(PROFILE_KEY, JSON.stringify(profile));
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function profileKey(p) {
+    var parts = [
+      p.shelves.have.slice().sort().join(","),
+      p.shelves.tried.slice().sort().join(","),
+      p.shelves.want.slice().sort().join(",")
+    ];
+    var notes = p.notes
+      .slice()
+      .sort(function (a, b) {
+        return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+      })
+      .map(function (n) {
+        return n.id + ":" + n.rating + ":" + n.text;
+      });
+    return parts.join("|") + "|" + notes.join("~");
+  }
+
+  function sameProfile(a, b) {
+    return profileKey(a) === profileKey(b);
+  }
+
   function sameSet(a, b) {
     var A = cleanIds(a);
     var B = cleanIds(b);
@@ -140,6 +205,8 @@
    * الحالة
    * ------------------------------------------------------------------ */
   var mirror = readFavs();
+  var profile = readProfileCache();
+  var listeners = [];
   var mode = "signin";
   var busy = false;
   var sdkFailed = false;
@@ -189,6 +256,21 @@
     ".acct-status.is-busy .acct-dot{background:var(--gold)}",
     ".acct-status.is-error .acct-dot{background:#a9482f}",
     ".acct-note{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:var(--gold-bg);border:1px solid #efe2c4;color:var(--gold-ink);font-size:12px;line-height:1.7}",
+    ".acct-shelves{margin-top:18px;border-top:1px solid var(--border);padding-top:14px}",
+    ".acct-shelves-title{margin:0 0 8px;font-size:12.5px;color:var(--muted)}",
+    ".acct-shelf{border-radius:10px}",
+    ".acct-shelf + .acct-shelf{margin-top:4px}",
+    ".acct-shelf-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:none;padding:8px 2px;font-family:inherit;font-size:13.5px;color:var(--espresso);cursor:pointer}",
+    ".acct-shelf-btn[aria-expanded=true]{color:var(--espresso-deep);font-weight:500}",
+    ".acct-shelf-count{font-family:var(--font-en);font-size:12px;color:var(--muted);background:var(--surface);border-radius:999px;padding:2px 9px}",
+    ".acct-shelf-list{display:flex;flex-direction:column;gap:2px;padding:2px 10px 8px}",
+    ".acct-shelf-item{background:none;border:none;text-align:right;padding:5px 0;font-family:inherit;font-size:12.5px;color:var(--muted);cursor:pointer}",
+    ".acct-shelf-item:hover{color:var(--espresso)}",
+    ".acct-shelf-empty{font-size:12px;color:var(--muted-light);padding:2px 0 6px}",
+    ".acct-verify{margin-top:16px;padding:10px 12px;border-radius:10px;background:var(--gold-bg);border:1px solid #efe2c4;color:var(--gold-ink);font-size:12px;line-height:1.7}",
+    ".acct-verify p{margin:0 0 8px}",
+    ".acct-verify-actions{display:flex;gap:10px;align-items:center}",
+    ".acct-verify-actions button{background:none;border:none;padding:0;font-family:inherit;font-size:12px;font-weight:600;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}",
     ".acct-retry{margin-top:6px;display:inline-block;background:none;border:none;padding:0;font-family:inherit;font-size:12px;font-weight:600;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}",
     ".acct-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px}",
     ".acct-actions .pill{font-family:inherit;font-size:13px;height:36px}",
@@ -408,6 +490,76 @@
     if (forgot) forgot.addEventListener("click", sendReset);
   }
 
+  function shelfRow(key, label) {
+    var ids = profile.shelves[key] || [];
+    var items = [];
+    ids.forEach(function (id) {
+      var p = (window.PERFUMES || []).filter(function (x) {
+        return x.id === id;
+      })[0];
+      if (p) items.push('<button type="button" class="acct-shelf-item" data-open-perfume="' + escapeHtml(id) + '">' + escapeHtml(p.name) + "</button>");
+    });
+    var listHtml = items.length ? items.join("") : '<span class="acct-shelf-empty">لسه فاضي</span>';
+    return (
+      '<div class="acct-shelf">' +
+      '<button type="button" class="acct-shelf-btn" data-shelf-open="' + key + '" aria-expanded="false">' +
+      "<span>" + label + "</span>" +
+      '<span class="acct-shelf-count">' + ids.length + "</span>" +
+      "</button>" +
+      '<div class="acct-shelf-list" hidden>' + listHtml + "</div>" +
+      "</div>"
+    );
+  }
+
+  function verifyBlock() {
+    if (!currentUser) return "";
+    if (currentUser.email === ADMIN_EMAIL && !currentUser.emailVerified) {
+      return (
+        '<div class="acct-verify">' +
+        "<p>الإيميل ده لسه مش متأكد. أكّده عشان تقدر تضيف عطور من الموقع.</p>" +
+        '<div class="acct-verify-actions">' +
+        '<button type="button" id="acctSendVerify">ابعت لينك التأكيد</button>' +
+        '<button type="button" id="acctCheckVerify">تحققت</button>' +
+        "</div>" +
+        "</div>"
+      );
+    }
+    return "";
+  }
+
+  function sendVerification() {
+    if (!currentUser) return;
+    currentUser
+      .sendEmailVerification()
+      .then(function () {
+        showToast("بعتنا لينك على " + currentUser.email + " — افتحه وبعدها دوس تحققت");
+      })
+      .catch(function (err) {
+        showToast(authErrorText(err));
+      });
+  }
+
+  function checkVerification() {
+    if (!currentUser) return;
+    currentUser
+      .reload()
+      .then(function () {
+        return currentUser.getIdToken(true);
+      })
+      .then(function () {
+        if (currentUser.emailVerified) {
+          renderBody();
+          refreshTopbar();
+          showToast("تم تأكيد الإيميل");
+        } else {
+          showToast("لسه مش متأكد — افتح اللينك اللي في الجيميل الأول");
+        }
+      })
+      .catch(function (err) {
+        showToast(authErrorText(err));
+      });
+  }
+
   function renderSignedIn() {
     var sub = document.getElementById("acctSubtitle");
     if (sub) sub.textContent = "مفضلتك محفوظة على حسابك وبتتزامن على أي جهاز";
@@ -434,6 +586,13 @@
           escapeHtml(statusNote) +
           ' <button type="button" class="acct-retry" id="acctRetry">جرّب تاني</button></div>'
         : "") +
+      '<div class="acct-shelves">' +
+      '<p class="acct-shelves-title">رفوفي</p>' +
+      shelfRow("have", "عندي") +
+      shelfRow("tried", "جربته") +
+      shelfRow("want", "عايزه") +
+      "</div>" +
+      verifyBlock() +
       '<div class="acct-actions">' +
       '<button type="button" class="pill" id="acctSignOut">تسجيل الخروج</button>' +
       '<button type="button" class="text-btn" id="acctChangePw">تغيير كلمة السر</button>' +
@@ -441,6 +600,26 @@
 
     var retry = document.getElementById("acctRetry");
     if (retry) retry.addEventListener("click", retrySync);
+    body.querySelectorAll("[data-shelf-open]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var row = btn.parentNode;
+        var list = row.querySelector(".acct-shelf-list");
+        var open = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+        if (list) list.hidden = open;
+      });
+    });
+    body.querySelectorAll("[data-open-perfume]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-open-perfume");
+        closeDialog();
+        document.dispatchEvent(new CustomEvent("perfume-open", { detail: { id: id } }));
+      });
+    });
+    var sendVerify = document.getElementById("acctSendVerify");
+    if (sendVerify) sendVerify.addEventListener("click", sendVerification);
+    var checkVerify = document.getElementById("acctCheckVerify");
+    if (checkVerify) checkVerify.addEventListener("click", checkVerification);
     document.getElementById("acctSignOut").addEventListener("click", signOut);
     document.getElementById("acctChangePw").addEventListener("click", function () {
       sendResetFor(currentUser.email, true);
@@ -583,6 +762,67 @@
       });
   }
 
+  function emitProfile() {
+    for (var i = 0; i < listeners.length; i++) {
+      try {
+        listeners[i](profile);
+      } catch (e) {
+        /* ignore */
+      }
+    }
+  }
+
+  function touchProfile() {
+    writeProfileCache();
+    emitProfile();
+    schedulePush();
+    if (currentUser) renderBody();
+  }
+
+  function setShelf(id, key, on) {
+    if (!id || !profile.shelves[key]) return;
+    var list = profile.shelves[key];
+    var at = list.indexOf(id);
+    if (on && at === -1) list.push(id);
+    if (!on && at !== -1) list.splice(at, 1);
+    touchProfile();
+  }
+
+  function shelfOf(id) {
+    var out = [];
+    ["have", "tried", "want"].forEach(function (k) {
+      if (profile.shelves[k].indexOf(id) !== -1) out.push(k);
+    });
+    return out;
+  }
+
+  function getNote(id) {
+    for (var i = 0; i < profile.notes.length; i++) {
+      if (profile.notes[i].id === id) return profile.notes[i];
+    }
+    return null;
+  }
+
+  function setNote(id, text, rating) {
+    var clean = (text || "").trim().slice(0, 600);
+    var rate = Math.max(0, Math.min(5, parseInt(rating, 10) || 0));
+    var note = getNote(id);
+    if (!clean && !rate) {
+      if (note) profile.notes = profile.notes.filter(function (n) { return n.id !== id; });
+    } else if (note) {
+      note.text = clean;
+      note.rating = rate;
+      note.at = Date.now();
+    } else {
+      profile.notes.push({ id: id, text: clean, rating: rate, at: Date.now() });
+    }
+    touchProfile();
+  }
+
+  function isAdminUser() {
+    return !!(currentUser && currentUser.email === ADMIN_EMAIL && currentUser.emailVerified);
+  }
+
   function retrySync() {
     if (!currentUser) return;
     if (!db) {
@@ -660,6 +900,7 @@
     statusState = "idle";
     statusNote = "";
     renderBody();
+    emitProfile();
   }
 
   function onSignedIn(user) {
@@ -668,6 +909,7 @@
     refreshTopbar();
     statusState = "connecting";
     renderBody();
+    emitProfile();
     if (!db) {
       setStatus("error", "المزامنة محتاجة قاعدة البيانات تتفعّل في إعدادات Firebase.");
       return;
@@ -696,7 +938,9 @@
     docRef
       .get()
       .then(function (snap) {
-        var remote = snap.exists ? cleanIds((snap.data() || {}).favorites) : [];
+        var data = snap.exists ? snap.data() || {} : {};
+        var remote = cleanIds(data.favorites);
+        var remoteProfile = normalizeProfile(data);
         var remoteAt = serverMillis(snap);
         var local = readFavs();
         var localAt = readSavedAt();
@@ -716,11 +960,18 @@
         }
 
         docReady = true;
+        if (snap.exists && !sameProfile(profile, remoteProfile)) {
+          profile = remoteProfile;
+          writeProfileCache();
+          emitProfile();
+        }
         var writeNeeded = !snap.exists || !sameSet(remote, target);
         var step = writeNeeded
           ? docRef.set(
               {
                 favorites: target,
+                shelves: profile.shelves,
+                notes: profile.notes,
                 email: user.email || "",
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp()
               },
@@ -771,8 +1022,18 @@
       function (snap) {
         if (!snap.exists || pushPending) return;
         if (snap.metadata && snap.metadata.hasPendingWrites) return;
-        var remote = cleanIds((snap.data() || {}).favorites);
-        if (sameSet(readFavs(), remote)) return;
+        var data = snap.data() || {};
+        var remoteProfile = normalizeProfile(data);
+        if (!sameProfile(profile, remoteProfile)) {
+          profile = remoteProfile;
+          writeProfileCache();
+          emitProfile();
+        }
+        var remote = cleanIds(data.favorites);
+        if (sameSet(readFavs(), remote)) {
+          setStatus("synced");
+          return;
+        }
         writeFavs(remote, serverMillis(snap) || Date.now());
         mirror = remote;
         setStatus("synced");
@@ -815,6 +1076,8 @@
       .set(
         {
           favorites: ids,
+          shelves: profile.shelves,
+          notes: profile.notes,
           email: currentUser.email || "",
           updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         },
@@ -887,6 +1150,39 @@
     if (document.visibilityState === "hidden") flush();
   });
   window.addEventListener("pagehide", flush);
+
+  window.PerfumeAccount = {
+    ready: function () {
+      return !!currentUser;
+    },
+    email: function () {
+      return currentUser ? currentUser.email : "";
+    },
+    uid: function () {
+      return currentUser ? currentUser.uid : "";
+    },
+    isAdmin: isAdminUser,
+    profile: function () {
+      return profile;
+    },
+    onChange: function (cb) {
+      if (typeof cb !== "function") return function () {};
+      listeners.push(cb);
+      return function () {
+        listeners = listeners.filter(function (f) {
+          return f !== cb;
+        });
+      };
+    },
+    shelfOf: shelfOf,
+    setShelf: setShelf,
+    getNote: getNote,
+    setNote: setNote,
+    open: openDialog,
+    openPerfume: function (id) {
+      document.dispatchEvent(new CustomEvent("perfume-open", { detail: { id: id } }));
+    }
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
