@@ -1417,4 +1417,6 @@ code {
     grid-column: 2;
     justify-self: start;
   }
+  .copyright { margin-top: 18px; font-size: 12px; color: var(--muted-light); letter-spacing: .4px; }
+.copyright-brand { font-family: var(--font-serif); font-weight: 700; font-size: 15px; color: var(--espresso); letter-spacing: 1.2px; }
 }
