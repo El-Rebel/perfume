@@ -611,6 +611,7 @@
 
     if (typeof d.showModal === "function") d.showModal();
     else d.setAttribute("open", "");
+    document.dispatchEvent(new CustomEvent("perfume-form-open", { detail: { edit: !!p, id: p ? p.id : "" } }));
   }
 
   function formMsg(text, ok) {
@@ -691,6 +692,10 @@
     if (!brand) return formMsg("اكتب اسم البراند.");
     if (!isFinite(price) || price <= 0) return formMsg("اكتب سعر صحيح بالجنيه.");
 
+    var previewEl = document.getElementById("pfPreview");
+    var previewSrc = previewEl ? previewEl.src : "";
+    var chosenImage = previewSrc && previewSrc.indexOf("data:image/svg") !== 0 ? previewSrc : "";
+
     var notes = [];
     [top, heart, base].forEach(function (arr) {
       arr.forEach(function (n) {
@@ -706,7 +711,7 @@
       category: document.getElementById("pfCat").value,
       family: document.getElementById("pfFamily").value,
       concentration: document.getElementById("pfConc").value,
-      image: formImage || PLACEHOLDER,
+      image: chosenImage || formImage || PLACEHOLDER,
       price: price,
       sizeMl: isFinite(size) && size > 0 ? size : 0,
       priceVerified: false,

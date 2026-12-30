@@ -1,0 +1,520 @@
+/*!
+ * من صورة الزجاجة — قراءة اسم العطر من صورة وملء فورم الإضافة
+ * كله بيحصل على المتصفح: Tesseract (مفتوح المصدر، من CDN، من غير أي مفتاح API)
+ * + مطابقة مع كتالوج الموقع نفسه. مفيش سيرفر ولا خدمة مدفوعة.
+ */
+(function () {
+  "use strict";
+
+  var TESSERACT_URL = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+  var busy = false;
+
+  /* ------------------------------------------------------------------ *
+   * أدوات
+   * ------------------------------------------------------------------ */
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function toast(msg) {
+    var t = document.getElementById("ocrToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "ocrToast";
+      t.className = "toast";
+      t.style.top = "240px";
+      t.setAttribute("role", "status");
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function () {
+      t.hidden = true;
+    }, 3600);
+  }
+
+  function normText(s) {
+    return String(s || "")
+      .toLowerCase()
+      .replace(/[’'`´]/g, "")
+      .replace(/[^a-z0-9\u0600-\u06FF\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function toks(s) {
+    return normText(s)
+      .split(" ")
+      .filter(function (t) {
+        return t.length > 1;
+      });
+  }
+
+  function lev(a, b) {
+    if (a === b) return 0;
+    var m = a.length;
+    var n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    var prev = new Array(n + 1);
+    var cur = new Array(n + 1);
+    for (var j = 0; j <= n; j++) prev[j] = j;
+    for (var i = 1; i <= m; i++) {
+      cur[0] = i;
+      for (var k = 1; k <= n; k++) {
+        cur[k] = Math.min(prev[k] + 1, cur[k - 1] + 1, prev[k - 1] + (a[i - 1] === b[k - 1] ? 0 : 1));
+      }
+      var tmp = prev;
+      prev = cur;
+      cur = tmp;
+    }
+    return prev[n];
+  }
+
+  function fuzzyHas(tokenSet, word) {
+    if (tokenSet.has(word)) return true;
+    if (word.length < 5) return false;
+    var allow = word.length >= 8 ? 2 : 1;
+    var found = false;
+    tokenSet.forEach(function (t) {
+      if (found) return;
+      if (Math.abs(t.length - word.length) <= allow && lev(t, word) <= allow) found = true;
+    });
+    return found;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * المطابقة مع الكتالوج
+   * ------------------------------------------------------------------ */
+  function matchCatalog(text) {
+    var lines = String(text || "")
+      .split(/[\n\r]+/)
+      .map(normText)
+      .filter(function (l) {
+        return l.length >= 3;
+      });
+    var wordSet = new Set();
+    toks(text).forEach(function (t) {
+      wordSet.add(t);
+    });
+    var all = window.PERFUMES || [];
+    var results = [];
+
+    for (var i = 0; i < all.length; i++) {
+      var p = all[i];
+      var nameT = toks(p.name);
+      if (!nameT.length) continue;
+      var brandT = toks(p.brandEn || "");
+      var nameHit = 0;
+      for (var a = 0; a < nameT.length; a++) if (fuzzyHas(wordSet, nameT[a])) nameHit++;
+      var brandHit = 0;
+      for (var b = 0; b < brandT.length; b++) if (fuzzyHas(wordSet, brandT[b])) brandHit++;
+
+      var tokenScore = 0.75 * (nameHit / nameT.length) + (brandT.length ? 0.25 * (brandHit / brandT.length) : 0);
+      if (nameHit === 0) tokenScore = 0;
+
+      /* الاسم كامل جوّه سطر (بيغطي الكلام الملزوق زي KHAMRAHEAUDEPARFUM) */
+      var lineScore = 0;
+      var fullName = normText(p.name);
+      var compact = fullName.replace(/\s+/g, "");
+      for (var l = 0; l < lines.length; l++) {
+        var line = lines[l];
+        if (!line) continue;
+        if (compact.length >= 4 && line.replace(/\s+/g, "").indexOf(compact) !== -1) {
+          lineScore = Math.max(lineScore, 0.85);
+        }
+      }
+
+      if (nameHit === 0 && lineScore === 0) continue;
+      var score = Math.max(tokenScore, lineScore);
+      if (score >= 0.6) results.push({ p: p, score: score });
+    }
+
+    results.sort(function (x, y) {
+      return y.score - x.score;
+    });
+    return results.slice(0, 4);
+  }
+
+  function brandGuess(text) {
+    var wordSet = new Set(toks(text));
+    var counts = {};
+    var best = { name: "", hits: 0 };
+    var all = window.PERFUMES || [];
+    for (var i = 0; i < all.length; i++) {
+      var be = (all[i].brandEn || "").trim();
+      if (!be) continue;
+      var bt = toks(be);
+      if (!bt.length) continue;
+      var hit = 0;
+      for (var j = 0; j < bt.length; j++) if (fuzzyHas(wordSet, bt[j])) hit++;
+      if (hit === bt.length && bt.length > best.hits) {
+        best = { name: be, hits: bt.length, ar: all[i].brand || "" };
+      }
+      counts[be] = counts[be] || 0;
+    }
+    return best.name ? best : null;
+  }
+
+  function nameGuess(text) {
+    var lines = String(text || "")
+      .split(/[\n\r]+/)
+      .map(function (l) {
+        return l.replace(/\s+/g, " ").trim();
+      })
+      .filter(function (l) {
+        return /[a-z\u0600-\u06FF]{3,}/i.test(l) && l.length >= 3;
+      });
+    if (!lines.length) return "";
+    lines.sort(function (a, b) {
+      return b.replace(/\s/g, "").length - a.replace(/\s/g, "").length;
+    });
+    return lines[0].slice(0, 60);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * الصورة
+   * ------------------------------------------------------------------ */
+  function prepCanvas(img, maxSide, contrast) {
+    var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+    var w = Math.max(1, Math.round(img.width * scale));
+    var h = Math.max(1, Math.round(img.height * scale));
+    var c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    var ctx = c.getContext("2d");
+    ctx.drawImage(img, 0, 0, w, h);
+    if (contrast) {
+      try {
+        var d = ctx.getImageData(0, 0, w, h);
+        var px = d.data;
+        for (var i = 0; i < px.length; i += 4) {
+          var g = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+          g = (g - 128) * 1.35 + 128;
+          g = g < 0 ? 0 : g > 255 ? 255 : g;
+          px[i] = px[i + 1] = px[i + 2] = g;
+        }
+        ctx.putImageData(d, 0, 0);
+      } catch (e) {
+        /* ignore */
+      }
+    }
+    return c;
+  }
+
+  function readImage(file, cb) {
+    if (!file || !/^image\//.test(file.type || "")) {
+      cb(new Error("الملف ده مش صورة."));
+      return;
+    }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      URL.revokeObjectURL(url);
+      cb(null, img);
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      cb(new Error("مش قادر أفتح الصورة دي. جرّب صورة تانية."));
+    };
+    img.src = url;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Tesseract
+   * ------------------------------------------------------------------ */
+  function loadTesseract() {
+    return new Promise(function (resolve, reject) {
+      if (window.Tesseract) return resolve();
+      var s = document.createElement("script");
+      s.src = TESSERACT_URL;
+      s.async = true;
+      s.onload = function () {
+        window.Tesseract ? resolve() : reject(new Error("load"));
+      };
+      s.onerror = function () {
+        reject(new Error("load"));
+      };
+      document.head.appendChild(s);
+    });
+  }
+
+  function recognize(canvas, lang, onProgress) {
+    return window.Tesseract.recognize(canvas, lang, {
+      logger: function (m) {
+        if (m && m.status === "recognizing text" && onProgress) onProgress(m.progress || 0);
+      }
+    }).then(function (res) {
+      return (res && res.data && res.data.text) || "";
+    });
+  }
+
+  /* ------------------------------------------------------------------ *
+   * واجهة داخل الفورم
+   * ------------------------------------------------------------------ */
+  var CSS = [
+    ".ocr-block{border:1px solid #efe2c4;background:var(--brand-accent-soft);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}",
+    ".ocr-head{display:flex;flex-direction:column;gap:3px}",
+    ".ocr-head strong{font-size:13.5px;color:var(--espresso)}",
+    ".ocr-head span{font-size:11.5px;color:var(--muted)}",
+    ".ocr-actions{display:flex;gap:10px;flex-wrap:wrap}",
+    ".ocr-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--brand-accent);background:#fff;color:var(--brand-accent-deep);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer}",
+    ".ocr-btn:hover{background:var(--brand-accent);color:var(--brand-ink)}",
+    ".ocr-btn.is-off{opacity:.55;pointer-events:none}",
+    ".ocr-note{margin:0;font-size:11px;line-height:1.7;color:var(--muted-light)}",
+    ".ocr-status{margin:0;font-size:12.5px;color:var(--muted)}",
+    ".ocr-bar{height:4px;border-radius:999px;background:#efe2c4;overflow:hidden;margin-top:6px}",
+    ".ocr-bar i{display:block;height:100%;width:0;background:var(--brand-accent);transition:width .2s}",
+    ".ocr-result{display:flex;flex-direction:column;gap:8px;border-top:1px solid #efe2c4;padding-top:10px}",
+    ".ocr-read{margin:0;font-size:11.5px;color:var(--muted);line-height:1.7;word-break:break-word}",
+    ".ocr-hit{margin:0;font-size:13px;color:var(--espresso)}",
+    ".ocr-hit strong{font-weight:700}",
+    ".ocr-opts{display:flex;flex-direction:column;gap:6px}",
+    ".ocr-opt{text-align:right;font-family:inherit;font-size:12.5px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--espresso);cursor:pointer}",
+    ".ocr-opt:hover{border-color:var(--brand-accent)}",
+    ".ocr-acts{display:flex;gap:10px;flex-wrap:wrap}",
+    ".ocr-acts button{background:none;border:none;padding:0;font-family:inherit;font-size:12px;font-weight:600;color:var(--brand-accent-deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer}"
+  ].join("\n");
+
+  function injectCss() {
+    if (document.getElementById("ocrStyles")) return;
+    var st = document.createElement("style");
+    st.id = "ocrStyles";
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function blockHtml() {
+    return (
+      '<div class="ocr-head"><strong>من صورة الزجاجة</strong><span>صوّرها وهنقرا الاسم ونملا الفورم — أو نجيبلك العطر لو موجود عندنا</span></div>' +
+      '<div class="ocr-actions">' +
+      '<label class="ocr-btn" data-ocr-pick="camera">📷 صوّر الزجاجة<input type="file" accept="image/*" capture="environment" hidden /></label>' +
+      '<label class="ocr-btn" data-ocr-pick="file">🖼️ اختار صورة<input type="file" accept="image/*" hidden /></label>' +
+      "</div>" +
+      '<p class="ocr-note">بيشتغل على الصور الواضحة اللي فيها اسم البراند واسم العطر. الصورة المهزوزة أو البراند الغريب ممكن متتعرّفش — وقتها بتكتب البيانات بإيدك عادي.</p>' +
+      '<p class="ocr-status" hidden></p>' +
+      '<div class="ocr-bar" hidden><i></i></div>' +
+      '<div class="ocr-result" hidden></div>'
+    );
+  }
+
+  function status(text, progress) {
+    var s = document.querySelector("#ocrBlock .ocr-status");
+    var bar = document.querySelector("#ocrBlock .ocr-bar");
+    var fill = bar ? bar.querySelector("i") : null;
+    if (!s) return;
+    s.hidden = !text;
+    s.textContent = text || "";
+    if (bar) bar.hidden = progress === undefined;
+    if (fill) fill.style.width = Math.round((progress || 0) * 100) + "%";
+  }
+
+  function setBusy(on) {
+    busy = on;
+    document.querySelectorAll("#ocrBlock .ocr-btn").forEach(function (b) {
+      b.classList.toggle("is-off", on);
+    });
+  }
+
+  function resultBox(html) {
+    var box = document.querySelector("#ocrBlock .ocr-result");
+    if (!box) return null;
+    box.hidden = false;
+    box.innerHTML = html;
+    return box;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * ملء الفورم
+   * ------------------------------------------------------------------ */
+  function setVal(id, value) {
+    var el = document.getElementById(id);
+    if (!el || value === undefined || value === null || value === "") return;
+    el.value = value;
+  }
+
+  function fillFromPerfume(p) {
+    setVal("pfName", p.name);
+    setVal("pfBrand", p.brand);
+    var cat = document.getElementById("pfCat");
+    if (cat && p.category) cat.value = p.category;
+    var conc = document.getElementById("pfConc");
+    if (conc && p.concentration) conc.value = p.concentration;
+    setVal("pfPrice", p.price || "");
+    setVal("pfSize", p.sizeMl || "");
+    setVal("pfYear", p.year || "");
+    var fam = document.getElementById("pfFamily");
+    if (fam && p.family) {
+      for (var i = 0; i < fam.options.length; i++) {
+        if (fam.options[i].value === p.family) {
+          fam.value = p.family;
+          break;
+        }
+      }
+    }
+    var py = p.pyramid || {};
+    setVal("pfTop", (py.top || []).join("، "));
+    setVal("pfHeart", (py.heart || []).join("، "));
+    setVal("pfBase", (py.base || []).join("، "));
+    setVal("pfDesc", p.description || "");
+    var seasons = p.seasons || [];
+    document.querySelectorAll('#pfFormCard [id^="pfSeason"]').forEach(function (cb) {
+      cb.checked = seasons.indexOf(cb.value) !== -1;
+    });
+    var inE = document.getElementById("pfInEgypt");
+    if (inE) inE.checked = !!p.inEgypt;
+    var eg = document.getElementById("pfEgyptian");
+    if (eg) eg.checked = !!p.isEgyptian;
+  }
+
+  function fillGuess(name, brand) {
+    setVal("pfName", name);
+    setVal("pfBrand", brand);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * التشغيل
+   * ------------------------------------------------------------------ */
+  function handleFile(file) {
+    if (busy) return;
+    if (!file) return;
+    setBusy(true);
+    status("بجهز الصورة…", 0.02);
+
+    readImage(file, function (err, img) {
+      if (err) {
+        status(err.message);
+        setBusy(false);
+        return;
+      }
+
+      var ocrCanvas = prepCanvas(img, 1400, true);
+      var previewCanvas = prepCanvas(img, 520, false);
+      var preview = previewCanvas.toDataURL("image/jpeg", 0.62);
+      var previewEl = document.getElementById("pfPreview");
+      if (previewEl) previewEl.src = preview;
+
+      status("بحمّل أداة القراءة… (أول مرة بس، بعدها بتتحفظ)", 0.05);
+      loadTesseract()
+        .then(function () {
+          status("بقرا الصورة…", 0.1);
+          return recognize(ocrCanvas, "eng", function (pr) {
+            status("بقرا الصورة… " + Math.round(pr * 100) + "%", 0.1 + pr * 0.8);
+          });
+        })
+        .then(function (text) {
+          var latin = (String(text).match(/[a-z]/gi) || []).length;
+          if (latin >= 4) return text;
+          status("مفيش كلام لاتيني واضح — بجرّب عربي…", 0.9);
+          return recognize(ocrCanvas, "ara", function (pr) {
+            status("بقرا العربي… " + Math.round(pr * 100) + "%", 0.9);
+          });
+        })
+        .then(function (text) {
+          var clean = String(text || "").replace(/\n{2,}/g, "\n").trim();
+          if (clean.replace(/[^\p{L}\p{N}]/gu, "").length < 3) {
+            status("");
+            resultBox(
+              '<p class="ocr-read">مقدرناش نقرا كلام واضح من الصورة. جرّب صورة أقرب وأوضح، والنور مش مسلّط على الزجاجة.</p>'
+            );
+            return;
+          }
+          var matches = matchCatalog(clean);
+          var best = matches[0];
+          var snippet = clean.split("\n").slice(0, 4).join(" · ").slice(0, 160);
+          status("");
+
+          if (best && best.score >= 0.8) {
+            var p = best.p;
+            resultBox(
+              '<p class="ocr-read">قرينا: ' + esc(snippet) + "</p>" +
+                '<p class="ocr-hit">يبدو إنه <strong>' + esc(p.name) + "</strong> — " + esc(p.brand) + "، وده موجود في الكتالوج بالفعل.</p>" +
+                '<div class="ocr-acts">' +
+                '<button type="button" data-ocr-open="' + esc(p.id) + '">افتح صفحته</button>' +
+                '<button type="button" data-ocr-fill="' + esc(p.id) + '">املا الفورم ببياناته (نسخة جديدة)</button>' +
+                "</div>"
+            );
+            return;
+          }
+
+          if (best && best.score >= 0.6) {
+            var opts = matches
+              .map(function (m) {
+                return '<button type="button" class="ocr-opt" data-ocr-fill="' + esc(m.p.id) + '">' + esc(m.p.name) + " — " + esc(m.p.brand) + "</button>";
+              })
+              .join("");
+            resultBox(
+              '<p class="ocr-read">قرينا: ' + esc(snippet) + "</p>" +
+                '<p class="ocr-hit">يمكن يكون واحد من دول؟</p><div class="ocr-opts">' + opts + "</div>"
+            );
+            return;
+          }
+
+          var bg = brandGuess(clean);
+          var nm = nameGuess(clean);
+          fillGuess(nm, bg ? bg.name : "");
+          resultBox(
+            '<p class="ocr-read">قرينا: ' + esc(snippet) + "</p>" +
+              '<p class="ocr-hit">مش لاقيينه في الكتالوج. ملاينا الاسم والبراند من الصورة — كمّل السعر والنوتات واحفظ.</p>'
+          );
+          toast("ملاينا اللي قريناه — كمّل الباقي");
+        })
+        .catch(function () {
+          status("");
+          resultBox('<p class="ocr-read">مقدرتش أحمّل أداة القراءة. محتاجة نت أول مرة، وبعدها بتشتغل من غير تحميل.</p>');
+        })
+        .then(function () {
+          setBusy(false);
+        });
+    });
+  }
+
+  function bindBlock(block) {
+    block.querySelectorAll("[data-ocr-pick]").forEach(function (label) {
+      var input = label.querySelector("input[type=file]");
+      if (!input) return;
+      input.addEventListener("change", function () {
+        var f = input.files && input.files[0];
+        input.value = "";
+        handleFile(f);
+      });
+    });
+
+    block.addEventListener("click", function (e) {
+      var openBtn = e.target.closest ? e.target.closest("[data-ocr-open]") : null;
+      if (openBtn) {
+        var id = openBtn.getAttribute("data-ocr-open");
+        document.getElementById("pfFormDialog").close();
+        document.dispatchEvent(new CustomEvent("perfume-open", { detail: { id: id } }));
+        return;
+      }
+      var fillBtn = e.target.closest ? e.target.closest("[data-ocr-fill]") : null;
+      if (fillBtn) {
+        var p = (window.PERFUMES || []).filter(function (x) {
+          return x.id === fillBtn.getAttribute("data-ocr-fill");
+        })[0];
+        if (p) {
+          fillFromPerfume(p);
+          toast("الفورم اتملا من بيانات " + p.name);
+        }
+      }
+    });
+  }
+
+  document.addEventListener("perfume-form-open", function () {
+    injectCss();
+    var form = document.querySelector("#pfFormCard .pf-form");
+    if (!form || form.querySelector("#ocrBlock")) return;
+    var block = document.createElement("div");
+    block.id = "ocrBlock";
+    block.className = "ocr-block";
+    block.innerHTML = blockHtml();
+    form.insertBefore(block, form.firstChild);
+    bindBlock(block);
+  });
+})();
