@@ -506,6 +506,229 @@
     });
   }
 
+  /* ================================================================== *
+   * بحث بالصورة من الصفحة الرئيسية (لأي زائر، من غير حساب)
+   * ================================================================== */
+  function searchCss() {
+    if (document.getElementById("psrStyles")) return;
+    var st = document.createElement("style");
+    st.id = "psrStyles";
+    st.textContent = [
+      ".search-wrap .search-input{padding-left:78px}",
+      ".search-input::-webkit-search-cancel-button,.search-input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}",
+      ".search-wrap .search-clear{left:46px}",
+      ".photo-btn{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--brand-accent);background:var(--brand-accent-soft);color:var(--brand-accent-deep);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}",
+      ".photo-btn svg{width:18px;height:18px}",
+      ".photo-btn:hover{background:var(--brand-accent);color:var(--brand-ink)}",
+      "#photoSearchDialog .modal-card{width:min(430px,calc(100vw - 28px))}",
+      ".psr-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}",
+      ".psr-note{margin:0 0 12px;font-size:11.5px;line-height:1.7;color:var(--muted-light)}",
+      ".psr-status{margin:0;font-size:12.5px;color:var(--muted)}",
+      ".psr-result{display:flex;flex-direction:column;gap:10px}",
+      ".psr-read{margin:0;font-size:11.5px;line-height:1.7;color:var(--muted);word-break:break-word}",
+      ".psr-hit{margin:0;font-size:13.5px;color:var(--espresso)}",
+      ".psr-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:right;font-family:inherit;font-size:13px;padding:8px 10px;border-radius:12px;border:1px solid var(--border);background:#fff;color:var(--espresso);cursor:pointer}",
+      ".psr-opt:hover{border-color:var(--brand-accent);background:var(--surface)}",
+      ".psr-opt img{width:38px;height:48px;object-fit:cover;border-radius:8px;background:var(--surface);flex-shrink:0}",
+      ".psr-opt span{display:flex;flex-direction:column;gap:2px;min-width:0}",
+      ".psr-opt b{font-weight:600;font-size:13px}",
+      ".psr-opt i{font-style:normal;font-size:11px;color:var(--muted)}",
+      ".psr-actions button.psr-link{background:none;border:none;padding:0;font-family:inherit;font-size:12px;font-weight:600;color:var(--brand-accent-deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer}"
+    ].join("\n");
+    document.head.appendChild(st);
+  }
+
+  function ensureSearchDialog() {
+    var d = document.getElementById("photoSearchDialog");
+    if (d) return d;
+    d = document.createElement("dialog");
+    d.id = "photoSearchDialog";
+    d.className = "modal";
+    d.innerHTML =
+      '<div class="modal-card">' +
+      '<div class="modal-head"><div>' +
+      '<h2 class="modal-title">دوّر بصورة</h2>' +
+      '<p class="modal-subtitle">صوّر زجاجة العطر وهنجيبلك صفحتها من الكتالوج</p>' +
+      "</div>" +
+      '<button type="button" class="modal-close" data-psr-close aria-label="إغلاق">×</button></div>' +
+      '<div class="psr-actions">' +
+      '<label class="ocr-btn">📷 صوّر الزجاجة<input type="file" accept="image/*" capture="environment" hidden /></label>' +
+      '<label class="ocr-btn">🖼️ اختار صورة<input type="file" accept="image/*" hidden /></label>' +
+      "</div>" +
+      '<p class="psr-note">القراءة بتحصل على جهازك، والصورة مش بتتبعت لأي مكان. الصور المهزوزة أو البراندات الغريبة ممكن متتعرّفش — وقتها تقدر تدوّر بالاسم عادي.</p>' +
+      '<p class="psr-status" hidden></p>' +
+      '<div class="ocr-bar" hidden><i></i></div>' +
+      '<div class="psr-result" hidden></div>' +
+      "</div>";
+    document.body.appendChild(d);
+    d.addEventListener("click", function (e) {
+      if (e.target === d) d.close();
+    });
+    d.querySelector("[data-psr-close]").addEventListener("click", function () {
+      d.close();
+    });
+    d.querySelectorAll(".psr-actions label").forEach(function (label) {
+      var input = label.querySelector("input[type=file]");
+      input.addEventListener("change", function () {
+        var f = input.files && input.files[0];
+        input.value = "";
+        if (f) startSearch(f);
+      });
+    });
+    d.addEventListener("click", function (e) {
+      var opt = e.target.closest ? e.target.closest("[data-psr-open]") : null;
+      if (opt) {
+        var id = opt.getAttribute("data-psr-open");
+        d.close();
+        document.dispatchEvent(new CustomEvent("perfume-open", { detail: { id: id } }));
+        return;
+      }
+      var byName = e.target.closest ? e.target.closest("[data-psr-byname]") : null;
+      if (byName) {
+        var q = byName.getAttribute("data-psr-byname");
+        d.close();
+        var input = document.getElementById("searchInput");
+        if (input) {
+          input.value = q;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+    });
+    return d;
+  }
+
+  function srStatus(text, progress) {
+    var s = document.querySelector("#photoSearchDialog .psr-status");
+    var bar = document.querySelector("#photoSearchDialog .ocr-bar");
+    var fill = bar ? bar.querySelector("i") : null;
+    if (!s) return;
+    s.hidden = !text;
+    s.textContent = text || "";
+    if (bar) bar.hidden = progress === undefined;
+    if (fill) fill.style.width = Math.round((progress || 0) * 100) + "%";
+  }
+
+  function srResult(html) {
+    var box = document.querySelector("#photoSearchDialog .psr-result");
+    if (!box) return;
+    box.hidden = false;
+    box.innerHTML = html;
+  }
+
+  function startSearch(file) {
+    var d = ensureSearchDialog();
+    var box = document.querySelector("#photoSearchDialog .psr-result");
+    if (box) {
+      box.hidden = true;
+      box.innerHTML = "";
+    }
+    srStatus("بجهز الصورة…", 0.02);
+
+    readImage(file, function (err, img) {
+      if (err) {
+        srStatus(err.message);
+        return;
+      }
+      var canvas = prepCanvas(img, 1400, true);
+      srStatus("بحمّل أداة القراءة… (أول مرة بس)", 0.05);
+      loadTesseract()
+        .then(function () {
+          srStatus("بقرا الصورة…", 0.1);
+          return recognize(canvas, "eng", function (pr) {
+            srStatus("بقرا الصورة… " + Math.round(pr * 100) + "%", 0.1 + pr * 0.8);
+          });
+        })
+        .then(function (text) {
+          var latin = (String(text).match(/[a-z]/gi) || []).length;
+          if (latin >= 4) return text;
+          srStatus("بجرّب قراءة عربي…", 0.9);
+          return recognize(canvas, "ara", function (pr) {
+            srStatus("بقرا العربي… " + Math.round(pr * 100) + "%", 0.9);
+          });
+        })
+        .then(function (text) {
+          var clean = String(text || "").replace(/\n{2,}/g, "\n").trim();
+          var letters = clean.replace(/[^\p{L}\p{N}]/gu, "").length;
+          srStatus("");
+          if (letters < 3) {
+            srResult('<p class="psr-read">مقدرناش نقرا كلام واضح من الصورة. جرّب صورة أقرب للنص، وفي نور كويس.</p>');
+            return;
+          }
+          var snippet = clean.split("\n").slice(0, 3).join(" · ").slice(0, 140);
+          var matches = matchCatalog(clean);
+          var best = matches[0];
+
+          if (best && best.score >= 0.8) {
+            var p = best.p;
+            d.close();
+            document.dispatchEvent(new CustomEvent("perfume-open", { detail: { id: p.id } }));
+            toast("لقيناه: " + p.name);
+            return;
+          }
+
+          if (best && best.score >= 0.6) {
+            var opts = matches
+              .slice(0, 4)
+              .map(function (m) {
+                return (
+                  '<button type="button" class="psr-opt" data-psr-open="' + esc(m.p.id) + '">' +
+                  '<img src="' + esc(m.p.image || "") + '" alt="" />' +
+                  "<span><b>" + esc(m.p.name) + "</b><i>" + esc(m.p.brand) + (m.p.price ? " · " + m.p.price.toLocaleString("en-US") + " ج.م" : "") + "</i></span>" +
+                  "</button>"
+                );
+              })
+              .join("");
+            srResult(
+              '<p class="psr-read">قرينا: ' + esc(snippet) + "</p>" +
+                '<p class="psr-hit">يمكن يكون واحد من دول؟</p>' + opts
+            );
+            return;
+          }
+
+          var guess = nameGuess(clean);
+          srResult(
+            '<p class="psr-read">قرينا: ' + esc(snippet) + "</p>" +
+              '<p class="psr-hit">مفيش عطر في الكتالوج بالاسم ده. جرّب صورة أوضح، أو دوّر بالاسم:</p>' +
+              (guess
+                ? '<div class="psr-actions"><button type="button" class="psr-link" data-psr-byname="' + esc(guess) + '">دوّر بالاسم: ' + esc(guess) + "</button></div>"
+                : "")
+          );
+        })
+        .catch(function () {
+          srStatus("");
+          srResult('<p class="psr-read">مقدرتش أحمّل أداة القراءة. محتاجة نت أول مرة، وبعدها بتشتغل من غير تحميل.</p>');
+        });
+    });
+  }
+
+  function addSearchButton() {
+    var wrap = document.querySelector(".search-wrap");
+    if (!wrap || document.getElementById("photoSearchBtn")) return;
+    searchCss();
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "photoSearchBtn";
+    btn.className = "photo-btn";
+    btn.setAttribute("aria-label", "دوّر على عطر بصورة");
+    btn.title = "دوّر بصورة";
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+      '<path d="M4 8.5h3L8.5 6h7L17 8.5h3v10.5H4z" stroke-linejoin="round"/>' +
+      '<circle cx="12" cy="13.4" r="3.2"/>' +
+      "</svg>";
+    btn.addEventListener("click", function () {
+      var d = ensureSearchDialog();
+      if (typeof d.showModal === "function") d.showModal();
+      else d.setAttribute("open", "");
+    });
+    wrap.appendChild(btn);
+  }
+
+  document.addEventListener("DOMContentLoaded", addSearchButton);
+  if (document.readyState !== "loading") addSearchButton();
+  setTimeout(addSearchButton, 800);
+
   document.addEventListener("perfume-form-open", function () {
     injectCss();
     var form = document.querySelector("#pfFormCard .pf-form");
