@@ -180,14 +180,19 @@
   /* ------------------------------------------------------------------ *
    * الصورة
    * ------------------------------------------------------------------ */
-  function prepCanvas(img, maxSide, contrast) {
-    var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+  function prepCanvas(img, maxSide, contrast, minSide) {
+    var longest = Math.max(img.width, img.height);
+    var scale = Math.min(1, maxSide / longest);
+    /* الصور الصغيرة (زي صور المنتجات من النت) بنكبّرها شوية عشان الحروف تبقى واضحة للقراءة */
+    if (minSide && longest * scale < minSide) scale = Math.min(3, minSide / longest);
     var w = Math.max(1, Math.round(img.width * scale));
     var h = Math.max(1, Math.round(img.height * scale));
     var c = document.createElement("canvas");
     c.width = w;
     c.height = h;
     var ctx = c.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, 0, 0, w, h);
     if (contrast) {
       try {
@@ -205,6 +210,103 @@
       }
     }
     return c;
+  }
+
+  /* قص المنطقة الوسطى وتكبيرها: بيغطي صور المنتجات اللي الليبل فيها صغير */
+  function prepCanvasCrop(img, frac, maxSide) {
+    var cw = Math.round(img.width * frac);
+    var ch = Math.round(img.height * frac);
+    var sx = Math.round((img.width - cw) / 2);
+    var sy = Math.round((img.height - ch) / 2);
+    var scale = Math.min(3, maxSide / Math.max(cw, ch));
+    var w = Math.max(1, Math.round(cw * scale));
+    var h = Math.max(1, Math.round(ch * scale));
+    var c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    var ctx = c.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, sx, sy, cw, ch, 0, 0, w, h);
+    try {
+      var d = ctx.getImageData(0, 0, w, h);
+      var px = d.data;
+      for (var i = 0; i < px.length; i += 4) {
+        var g = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+        g = (g - 128) * 1.45 + 128;
+        g = g < 0 ? 0 : g > 255 ? 255 : g;
+        px[i] = px[i + 1] = px[i + 2] = g;
+      }
+      ctx.putImageData(d, 0, 0);
+    } catch (e) {
+      /* ignore */
+    }
+    return c;
+  }
+
+  function latinCount(t) {
+    return (String(t || "").match(/[a-z]/gi) || []).length;
+  }
+
+  /* سلسلة القراءة: الصورة كاملة → قص الوسط → عربي لو مفيش لاتيني */
+  window.OCR_BUILD = "2026-12-30-psm11";
+
+  var MIN_SIDE = 450;
+
+  function smallMsg(img) {
+    var side = Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height);
+    if (side >= MIN_SIDE) return "";
+    return (
+      "الصورة صغيرة أوي (" + side + " بكسل) — التفاصيل فيها مش كفاية للقراءة. " +
+      "صوّر الزجاجة من قريب بالكاميرا، أو استخدم صورة أكبر من 450 بكسل."
+    );
+  }
+
+  function readLabel(img, progress) {
+    var full = prepCanvas(img, 1400, true, 1200);
+    var crop = prepCanvasCrop(img, 0.62, 1600);
+    var out = "";
+
+    function acc(t) {
+      out = out ? out + "\n" + t : t;
+      return out;
+    }
+
+    return loadTesseract()
+      .then(function () {
+        /* ١) الصورة كلها بوضع الكلام المتناثر — ده اللي بيلقط الاسم على الزجاجة */
+        progress("بقرا الصورة…", 0.06);
+        return recognize(full, "eng", function (pr) {
+          progress("بقرا الصورة… " + Math.round(pr * 100) + "%", 0.06 + pr * 0.34);
+        }, 11);
+      })
+      .then(function (t1) {
+        acc(t1);
+        if (latinCount(out) >= 4) return out;
+        /* ٢) قص الوسط وتكبير — الليبل الصغير في نص الصورة */
+        progress("بقرا الليبل عن قرب…", 0.42);
+        return recognize(crop, "eng", function (pr) {
+          progress("بقرا الليبل… " + Math.round(pr * 100) + "%", 0.42 + pr * 0.22);
+        }, 11).then(function (t2) {
+          acc(t2);
+          if (latinCount(out) >= 4) return out;
+          /* ٣) وضع السطور — أحسن في الليبلات الواضحة المصطفة */
+          progress("بجرّب قراءة تانية…", 0.66);
+          return recognize(full, "eng", function (pr) {
+            progress("بقرا تاني… " + Math.round(pr * 100) + "%", 0.66 + pr * 0.18);
+          }, 3).then(function (t3) {
+            acc(t3);
+            if (latinCount(out) >= 4) return out;
+            /* ٤) عربي — للزجاجات اللي مكتوب عليها عربي بس */
+            progress("بجرّب قراءة عربي…", 0.86);
+            return recognize(full, "ara", function (pr) {
+              progress("بقرا العربي… " + Math.round(pr * 100) + "%", 0.86 + pr * 0.14);
+            }, 11).then(function (t4) {
+              return acc(t4);
+            });
+          });
+        });
+      });
   }
 
   function readImage(file, cb) {
@@ -244,12 +346,16 @@
     });
   }
 
-  function recognize(canvas, lang, onProgress) {
-    return window.Tesseract.recognize(canvas, lang, {
+  function recognize(canvas, lang, onProgress, psm) {
+    var params = {
       logger: function (m) {
         if (m && m.status === "recognizing text" && onProgress) onProgress(m.progress || 0);
       }
-    }).then(function (res) {
+    };
+    /* 11 = كلام متناثر في الصورة (الوضع اللي بيشتغل مع صور الزجاجات الحقيقية)
+       3 = كلام مرتب في سطور (الليبلات الواضحة) */
+    if (psm) params.tessedit_pageseg_mode = String(psm);
+    return window.Tesseract.recognize(canvas, lang, params).then(function (res) {
       return (res && res.data && res.data.text) || "";
     });
   }
@@ -393,28 +499,21 @@
         return;
       }
 
-      var ocrCanvas = prepCanvas(img, 1400, true);
+      var small = smallMsg(img);
+      if (small) {
+        status("");
+        resultBox('<p class="ocr-read">' + small + "</p>");
+        setBusy(false);
+        return;
+      }
+
       var previewCanvas = prepCanvas(img, 520, false);
       var preview = previewCanvas.toDataURL("image/jpeg", 0.62);
       var previewEl = document.getElementById("pfPreview");
       if (previewEl) previewEl.src = preview;
 
-      status("بحمّل أداة القراءة… (أول مرة بس، بعدها بتتحفظ)", 0.05);
-      loadTesseract()
-        .then(function () {
-          status("بقرا الصورة…", 0.1);
-          return recognize(ocrCanvas, "eng", function (pr) {
-            status("بقرا الصورة… " + Math.round(pr * 100) + "%", 0.1 + pr * 0.8);
-          });
-        })
-        .then(function (text) {
-          var latin = (String(text).match(/[a-z]/gi) || []).length;
-          if (latin >= 4) return text;
-          status("مفيش كلام لاتيني واضح — بجرّب عربي…", 0.9);
-          return recognize(ocrCanvas, "ara", function (pr) {
-            status("بقرا العربي… " + Math.round(pr * 100) + "%", 0.9);
-          });
-        })
+      status("بحمّل أداة القراءة… (أول مرة بس، بعدها بتتحفظ)", 0.04);
+      readLabel(img, status)
         .then(function (text) {
           var clean = String(text || "").replace(/\n{2,}/g, "\n").trim();
           if (clean.replace(/[^\p{L}\p{N}]/gu, "").length < 3) {
@@ -630,23 +729,14 @@
         srStatus(err.message);
         return;
       }
-      var canvas = prepCanvas(img, 1400, true);
-      srStatus("بحمّل أداة القراءة… (أول مرة بس)", 0.05);
-      loadTesseract()
-        .then(function () {
-          srStatus("بقرا الصورة…", 0.1);
-          return recognize(canvas, "eng", function (pr) {
-            srStatus("بقرا الصورة… " + Math.round(pr * 100) + "%", 0.1 + pr * 0.8);
-          });
-        })
-        .then(function (text) {
-          var latin = (String(text).match(/[a-z]/gi) || []).length;
-          if (latin >= 4) return text;
-          srStatus("بجرّب قراءة عربي…", 0.9);
-          return recognize(canvas, "ara", function (pr) {
-            srStatus("بقرا العربي… " + Math.round(pr * 100) + "%", 0.9);
-          });
-        })
+      var small = smallMsg(img);
+      if (small) {
+        srStatus("");
+        srResult('<p class="psr-read">' + small + "</p>");
+        return;
+      }
+      srStatus("بحمّل أداة القراءة… (أول مرة بس)", 0.04);
+      readLabel(img, srStatus)
         .then(function (text) {
           var clean = String(text || "").replace(/\n{2,}/g, "\n").trim();
           var letters = clean.replace(/[^\p{L}\p{N}]/gu, "").length;
