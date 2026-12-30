@@ -22700,6 +22700,371 @@ window.PERFUMES = [
       "projection": 70,
       "perfumer": "Niche Essences",
       "description": "من نيش إيسنسز — ميرور لـ Le Male Elixir. مناسب لـ طول السنة."
+    },
+    {
+      "id": "frankel-elysium",
+      "name": "Frankel Elysium",
+      "brand": "أساف",
+      "brandEn": "Assaf",
+      "category": "men",
+      "familyLine": "Frankel Collection",
+      "family": "منعش وحمضي",
+      "concentration": "EDP",
+      "image": "assets/frankel-elysium.jpg",
+      "price": 1650,
+      "sizeMl": 100,
+      "priceVerified": false,
+      "inEgypt": true,
+      "isEgyptian": true,
+      "year": "",
+      "seasons": [
+        "ربيعي",
+        "صيفي",
+        "خريفي"
+      ],
+      "notes": [
+        "فلفل وردي",
+        "ليمون مكسيكي",
+        "تفاح",
+        "جالبانوم",
+        "زعتر أحمر",
+        "عرعر",
+        "شيح",
+        "أمبروكسان",
+        "فيتيفر هايتي",
+        "سيبريول",
+        "مسك"
+      ],
+      "pyramid": {
+        "top": [
+          "فلفل وردي",
+          "ليمون مكسيكي",
+          "تفاح",
+          "جالبانوم"
+        ],
+        "heart": [
+          "زعتر أحمر",
+          "عرعر",
+          "شيح"
+        ],
+        "base": [
+          "أمبروكسان",
+          "فيتيفر هايتي",
+          "سيبريول",
+          "هيلفيتوليد",
+          "أمبرت"
+        ]
+      },
+      "longevity": 70,
+      "projection": 65,
+      "perfumer": "حميد مراتي كاشاني",
+      "description": "من أساف — Frankel Collection، بيت عطور سعودي بيتباع في مصر. تركيبة حمضية عشبية بخشب ومسك في القاعدة. العطار: حميد مراتي كاشاني. السعر المعلن في مصر 1,650 ج.م لـ 100 مل (وفي متاجر تانية بيوصل 2,900). الثبات والفوحان تقديري."
+    },
+    {
+      "id": "frankel-silver",
+      "name": "Frankel Silver",
+      "brand": "أساف",
+      "brandEn": "Assaf",
+      "category": "men",
+      "familyLine": "Frankel Collection",
+      "family": "منعش وحمضي",
+      "concentration": "EDP",
+      "image": "assets/frankel-silver.jpg",
+      "price": null,
+      "sizeMl": 200,
+      "priceVerified": false,
+      "inEgypt": true,
+      "isEgyptian": true,
+      "year": "",
+      "seasons": [
+        "ربيعي",
+        "صيفي",
+        "طول السنة"
+      ],
+      "notes": [
+        "ليمون",
+        "برتقال",
+        "شاي أخضر",
+        "زبيب",
+        "ياسمين",
+        "مسك",
+        "بيتيجرين",
+        "خشب الصندل"
+      ],
+      "pyramid": {
+        "top": [
+          "ليمون",
+          "برتقال"
+        ],
+        "heart": [
+          "شاي أخضر",
+          "زبيب",
+          "ياسمين"
+        ],
+        "base": [
+          "مسك",
+          "بيتيجرين",
+          "خشب الصندل"
+        ]
+      },
+      "longevity": 70,
+      "projection": 65,
+      "perfumer": "Assaf",
+      "description": "من أساف — Frankel Collection. منعش ونضيف، شاي أخضر وحمضيات فوق قاعدة مسك وصندل. بيتوفر 200 مل و 100 مل. السعر مش متأكد بالجنيه المصري فسايبه فاضي."
+    },
+    {
+      "id": "frankel-silver-elixir",
+      "name": "Frankel Silver Elixir",
+      "brand": "أساف",
+      "brandEn": "Assaf",
+      "category": "unisex",
+      "familyLine": "Frankel Collection",
+      "family": "",
+      "concentration": "Elixir",
+      "image": "assets/frankel-silver-elixir.jpg",
+      "price": null,
+      "sizeMl": 200,
+      "priceVerified": false,
+      "inEgypt": true,
+      "isEgyptian": true,
+      "year": "",
+      "seasons": [
+        "طول السنة"
+      ],
+      "notes": [],
+      "pyramid": {
+        "top": [],
+        "heart": [],
+        "base": []
+      },
+      "longevity": 70,
+      "projection": 65,
+      "perfumer": "Assaf",
+      "description": "من أساف — Frankel Collection، نسخة الإكسير من Silver بتركيز أعلى. النوتات مش موثقة من مصدر موثوق، فسيبتها فاضية."
+    },
+    {
+      "id": "frankel-blue-elixir",
+      "name": "Frankel Blue Elixir",
+      "brand": "أساف",
+      "brandEn": "Assaf",
+      "category": "unisex",
+      "familyLine": "Frankel Collection",
+      "family": "",
+      "concentration": "Elixir",
+      "image": "assets/frankel-blue-elixir.jpg",
+      "price": null,
+      "sizeMl": 0,
+      "priceVerified": false,
+      "inEgypt": true,
+      "isEgyptian": true,
+      "year": "",
+      "seasons": [
+        "طول السنة"
+      ],
+      "notes": [],
+      "pyramid": {
+        "top": [],
+        "heart": [],
+        "base": []
+      },
+      "longevity": 70,
+      "projection": 65,
+      "perfumer": "Assaf",
+      "description": "من أساف — Frankel Collection، تركيز 30% إكسير زي ما مكتوب على صفحة البراند. الحجم والنوتات مش موثقين، فسيبتهم فاضيين."
+    },
+    {
+      "id": "frankel-ascot",
+      "name": "Frankel Ascot",
+      "brand": "أساف",
+      "brandEn": "Assaf",
+      "category": "unisex",
+      "familyLine": "Frankel Collection",
+      "family": "",
+      "concentration": "EDP",
+      "image": "assets/frankel-ascot.jpg",
+      "price": null,
+      "sizeMl": 200,
+      "priceVerified": false,
+      "inEgypt": true,
+      "isEgyptian": true,
+      "year": "",
+      "seasons": [
+        "طول السنة"
+      ],
+      "notes": [],
+      "pyramid": {
+        "top": [],
+        "heart": [],
+        "base": []
+      },
+      "longevity": 70,
+      "projection": 65,
+      "perfumer": "Assaf",
+      "description": "من أساف — Frankel Collection، 200 مل. النوتات مش موثقة من مصدر موثوق، فسيبتها فاضية."
+    },
+    {
+      "id": "frankel-afternoon",
+      "name": "Frankel Afternoon",
+      "brand": "أساف",
+      "brandEn": "Assaf",
+      "category": "unisex",
+      "familyLine": "Frankel Collection",
+      "family": "",
+      "concentration": "EDP",
+      "image": "assets/frankel-afternoon.jpg",
+      "price": null,
+      "sizeMl": 200,
+      "priceVerified": false,
+      "inEgypt": true,
+      "isEgyptian": true,
+      "year": "",
+      "seasons": [
+        "طول السنة"
+      ],
+      "notes": [],
+      "pyramid": {
+        "top": [],
+        "heart": [],
+        "base": []
+      },
+      "longevity": 70,
+      "projection": 65,
+      "perfumer": "Assaf",
+      "description": "من أساف — Frankel Collection، 200 مل. النوتات مش موثقة من مصدر موثوق، فسيبتها فاضية."
+    },
+    {
+      "id": "frankel-beach-afternoon",
+      "name": "Frankel Beach Afternoon",
+      "brand": "أساف",
+      "brandEn": "Assaf",
+      "category": "unisex",
+      "familyLine": "Frankel Collection",
+      "family": "منعش وحمضي",
+      "concentration": "EDP",
+      "image": "assets/frankel-beach-afternoon.jpg",
+      "price": null,
+      "sizeMl": 200,
+      "priceVerified": false,
+      "inEgypt": true,
+      "isEgyptian": true,
+      "year": "",
+      "seasons": [
+        "صيفي",
+        "ربيعي"
+      ],
+      "notes": [
+        "برغموت",
+        "حمضيات",
+        "عنبر",
+        "ياسمين",
+        "مسك",
+        "خشب الصندل"
+      ],
+      "pyramid": {
+        "top": [
+          "برغموت",
+          "حمضيات"
+        ],
+        "heart": [
+          "عنبر",
+          "ياسمين"
+        ],
+        "base": [
+          "مسك",
+          "خشب الصندل"
+        ]
+      },
+      "longevity": 70,
+      "projection": 65,
+      "perfumer": "Assaf",
+      "description": "من أساف — Frankel Collection، 200 مل. حمضيات وياسمين على مسك وصندل. النوتات من Parfumo."
+    },
+    {
+      "id": "frankel-imagination",
+      "name": "Frankel Imagination",
+      "brand": "أساف",
+      "brandEn": "Assaf",
+      "category": "unisex",
+      "familyLine": "Frankel Collection",
+      "family": "منعش وحمضي",
+      "concentration": "EDP",
+      "image": "assets/frankel-imagination.jpg",
+      "price": null,
+      "sizeMl": 200,
+      "priceVerified": false,
+      "inEgypt": true,
+      "isEgyptian": true,
+      "year": "",
+      "seasons": [
+        "ربيعي",
+        "صيفي"
+      ],
+      "notes": [
+        "يوسفي",
+        "برتقال",
+        "فلفل وردي",
+        "ليمون حلو",
+        "شاي أسود",
+        "قرفة",
+        "لافندر",
+        "جوزة الطيب",
+        "زبيب",
+        "خشب الجاياك",
+        "باتشولي"
+      ],
+      "pyramid": {
+        "top": [
+          "يوسفي",
+          "برتقال",
+          "فلفل وردي",
+          "ليمون حلو"
+        ],
+        "heart": [
+          "شاي أسود",
+          "قرفة",
+          "لافندر",
+          "جوزة الطيب",
+          "زبيب"
+        ],
+        "base": [
+          "خشب الجاياك",
+          "باتشولي"
+        ]
+      },
+      "longevity": 70,
+      "projection": 65,
+      "perfumer": "Assaf",
+      "description": "من أساف — Frankel Collection، 200 مل. حمضيات وشاي أسود وتوابل على جاياك وباتشولي. النوتات من Parfumo."
+    },
+    {
+      "id": "frankel-aventus-strike",
+      "name": "Frankel Aventus Strike",
+      "brand": "أساف",
+      "brandEn": "Assaf",
+      "category": "unisex",
+      "familyLine": "Frankel Collection",
+      "family": "",
+      "concentration": "EDP",
+      "image": "assets/frankel-aventus-strike.jpg",
+      "price": null,
+      "sizeMl": 200,
+      "priceVerified": false,
+      "inEgypt": true,
+      "isEgyptian": true,
+      "year": "",
+      "seasons": [
+        "طول السنة"
+      ],
+      "notes": [],
+      "pyramid": {
+        "top": [],
+        "heart": [],
+        "base": []
+      },
+      "longevity": 70,
+      "projection": 65,
+      "perfumer": "Assaf",
+      "description": "من أساف — Frankel Collection، 200 مل. النوتات مش موثقة من مصدر موثوق، فسيبتها فاضية."
     }
 ];
 
