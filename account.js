@@ -98,7 +98,7 @@
   }
 
   function emptyProfile() {
-    return { shelves: { have: [], tried: [], want: [] }, notes: [] };
+    return { shelves: { have: [], tried: [], want: [] }, notes: [], targets: [] };
   }
 
   function normalizeProfile(raw) {
@@ -108,6 +108,15 @@
     p.shelves.have = cleanIds(sh.have);
     p.shelves.tried = cleanIds(sh.tried);
     p.shelves.want = cleanIds(sh.want);
+    if (Array.isArray(raw.targets)) {
+      for (var t = 0; t < raw.targets.length; t++) {
+        var tg = raw.targets[t];
+        if (!tg || typeof tg.id !== "string") continue;
+        var price = parseInt(tg.price, 10);
+        if (!isFinite(price) || price <= 0) continue;
+        p.targets.push({ id: tg.id, price: price, at: parseInt(tg.at, 10) || Date.now() });
+      }
+    }
     if (Array.isArray(raw.notes)) {
       for (var i = 0; i < raw.notes.length; i++) {
         var n = raw.notes[i];
@@ -153,7 +162,15 @@
       .map(function (n) {
         return n.id + ":" + n.rating + ":" + n.text;
       });
-    return parts.join("|") + "|" + notes.join("~");
+    var targets = p.targets
+      .slice()
+      .sort(function (a, b) {
+        return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+      })
+      .map(function (t) {
+        return t.id + ":" + t.price;
+      });
+    return parts.join("|") + "|" + notes.join("~") + "|" + targets.join("~");
   }
 
   function sameProfile(a, b) {
@@ -264,7 +281,10 @@
     ".acct-shelf-btn[aria-expanded=true]{color:var(--espresso-deep);font-weight:500}",
     ".acct-shelf-count{font-family:var(--font-en);font-size:12px;color:var(--muted);background:var(--surface);border-radius:999px;padding:2px 9px}",
     ".acct-shelf-list{display:flex;flex-direction:column;gap:2px;padding:2px 10px 8px}",
-    ".acct-shelf-item{background:none;border:none;text-align:right;padding:5px 0;font-family:inherit;font-size:12.5px;color:var(--muted);cursor:pointer}",
+    ".acct-shelf-item{background:none;border:none;text-align:right;padding:5px 0;font-family:inherit;font-size:12.5px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}",
+    ".acct-hit{color:var(--sage-ink);font-size:11px}",
+    ".acct-over{color:#a9482f;font-size:11px}",
+    ".acct-num{color:var(--muted-light);font-size:11px;font-family:var(--font-en)}",
     ".acct-shelf-item:hover{color:var(--espresso)}",
     ".acct-shelf-empty{font-size:12px;color:var(--muted-light);padding:2px 0 6px}",
     ".acct-verify{margin-top:16px;padding:10px 12px;border-radius:10px;background:var(--gold-bg);border:1px solid #efe2c4;color:var(--gold-ink);font-size:12px;line-height:1.7}",
@@ -492,6 +512,10 @@
     if (forgot) forgot.addEventListener("click", sendReset);
   }
 
+  function fmtNum(n) {
+    return Number(n || 0).toLocaleString("en-US");
+  }
+
   function shelfRow(key, label) {
     var ids = profile.shelves[key] || [];
     var items = [];
@@ -499,7 +523,21 @@
       var p = (window.PERFUMES || []).filter(function (x) {
         return x.id === id;
       })[0];
-      if (p) items.push('<button type="button" class="acct-shelf-item" data-open-perfume="' + escapeHtml(id) + '">' + escapeHtml(p.name) + "</button>");
+      if (!p) return;
+      var extra = "";
+      if (key === "want") {
+        var tg = getTarget(id);
+        var price = Number(p.price) || 0;
+        if (tg) {
+          var diff = price - tg.price;
+          extra = diff <= 0
+            ? '<span class="acct-hit">دلوقتي ' + fmtNum(price) + ' — تحت هدفك ✓</span>'
+            : '<span class="acct-over">' + fmtNum(price) + ' — فوق هدفك بـ ' + fmtNum(diff) + "</span>";
+        } else {
+          extra = '<span class="acct-num">' + fmtNum(price) + " ج.م</span>";
+        }
+      }
+      items.push('<button type="button" class="acct-shelf-item" data-open-perfume="' + escapeHtml(id) + '"><span>' + escapeHtml(p.name) + "</span>" + extra + "</button>");
     });
     var listHtml = items.length ? items.join("") : '<span class="acct-shelf-empty">لسه فاضي</span>';
     return (
@@ -829,6 +867,27 @@
     touchProfile();
   }
 
+  function getTarget(id) {
+    for (var i = 0; i < profile.targets.length; i++) {
+      if (profile.targets[i].id === id) return profile.targets[i];
+    }
+    return null;
+  }
+
+  function setTarget(id, price) {
+    var clean = parseInt(price, 10);
+    var existing = getTarget(id);
+    if (!isFinite(clean) || clean <= 0) {
+      if (existing) profile.targets = profile.targets.filter(function (t) { return t.id !== id; });
+    } else if (existing) {
+      existing.price = clean;
+      existing.at = Date.now();
+    } else {
+      profile.targets.push({ id: id, price: clean, at: Date.now() });
+    }
+    touchProfile();
+  }
+
   function isAdminUser() {
     return !!(currentUser && currentUser.email === ADMIN_EMAIL);
   }
@@ -982,6 +1041,7 @@
                 favorites: target,
                 shelves: profile.shelves,
                 notes: profile.notes,
+                targets: profile.targets,
                 email: user.email || "",
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp()
               },
@@ -1088,6 +1148,7 @@
           favorites: ids,
           shelves: profile.shelves,
           notes: profile.notes,
+          targets: profile.targets,
           email: currentUser.email || "",
           updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         },
@@ -1188,6 +1249,8 @@
     setShelf: setShelf,
     getNote: getNote,
     setNote: setNote,
+    getTarget: getTarget,
+    setTarget: setTarget,
     open: openDialog,
     openPerfume: function (id) {
       document.dispatchEvent(new CustomEvent("perfume-open", { detail: { id: id } }));

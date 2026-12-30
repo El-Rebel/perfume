@@ -2,7 +2,7 @@
    بيخلي الموقع يفتح بسرعة من الشاشة الرئيسية ويشتغل لو النت قطع.
    لما الكود يتحدث، غيّر رقم VERSION عشان المتصفح ينزّل النسخة الجديدة. */
 
-var VERSION = "2026-12-30-1";
+var VERSION = "2026-12-30-3";
 var STATIC = "perfume-static-" + VERSION;
 var PAGE = "perfume-page-" + VERSION;
 
@@ -10,11 +10,13 @@ var PRECACHE = [
   "./",
   "index.html",
   "styles.css",
+  "brand.css",
   "data.js",
   "app.js",
   "catalog-boot.js",
   "account.js",
   "perfume-extras.js",
+  "perfume-smart.js",
   "manifest.json",
   "icons/icon-192.png",
   "icons/icon-512.png"
