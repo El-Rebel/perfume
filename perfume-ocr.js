@@ -161,6 +161,32 @@
     return best.name ? best : null;
   }
 
+  /* كلمات أسماء العطور في الكتالوج (من غير أسماء الماركات) — بنستخدمها
+     عشان نفضّل اسم العطر على اسم البيت في اقتراح البحث بالاسم */
+  var _nameToks = null;
+  var STOP = { pour: 1, homme: 1, parfum: 1, parfums: 1, eau: 1, de: 1, edp: 1, edt: 1, for: 1, the: 1, spray: 1, ml: 1, collection: 1 };
+
+  function catalogueNameTokens() {
+    if (_nameToks) return _nameToks;
+    _nameToks = new Set();
+    var all = window.PERFUMES || [];
+    var brandToks = new Set();
+    var i, j;
+    for (i = 0; i < all.length; i++) {
+      var bt = toks(all[i].brandEn || "");
+      for (j = 0; j < bt.length; j++) brandToks.add(bt[j]);
+    }
+    for (i = 0; i < all.length; i++) {
+      var nt = toks(all[i].name || "");
+      for (j = 0; j < nt.length; j++) {
+        if (nt[j].length >= 4 && !brandToks.has(nt[j]) && !STOP[nt[j]]) _nameToks.add(nt[j]);
+      }
+    }
+    return _nameToks;
+  }
+
+  /* بنختار السطر اللي شبه اسم عطر: كلمة موجودة في أسماء الكتالوج الأول،
+     وبعدها السطر اللي مش أول سطر (البيت بيتكتب فوق والاسم تحته) */
   function nameGuess(text) {
     var lines = String(text || "")
       .split(/[\n\r]+/)
@@ -171,10 +197,21 @@
         return /[a-z\u0600-\u06FF]{3,}/i.test(l) && l.length >= 3;
       });
     if (!lines.length) return "";
-    lines.sort(function (a, b) {
-      return b.replace(/\s/g, "").length - a.replace(/\s/g, "").length;
-    });
-    return lines[0].slice(0, 60);
+
+    var names = catalogueNameTokens();
+    var best = "";
+    var bestScore = -1;
+    for (var i = 0; i < lines.length; i++) {
+      var lt = toks(lines[i]);
+      var hit = 0;
+      for (var j = 0; j < lt.length; j++) if (names.has(lt[j])) hit++;
+      var score = hit * 3 + (i > 0 ? 2 : 0) + Math.min(1, lines[i].length / 24);
+      if (score > bestScore) {
+        bestScore = score;
+        best = lines[i];
+      }
+    }
+    return best.slice(0, 60);
   }
 
   /* ------------------------------------------------------------------ *
