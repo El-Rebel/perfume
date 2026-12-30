@@ -125,7 +125,7 @@
       for (var l = 0; l < lines.length; l++) {
         var line = lines[l];
         if (!line) continue;
-        if (compact.length >= 4 && line.replace(/\s+/g, "").indexOf(compact) !== -1) {
+        if (compact.length >= 4 && line.replace(/[^a-z0-9\u0600-\u06FF]+/gi, "").indexOf(compact) !== -1) {
           lineScore = Math.max(lineScore, 0.85);
         }
       }
