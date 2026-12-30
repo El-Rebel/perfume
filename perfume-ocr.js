@@ -180,11 +180,11 @@
   /* ------------------------------------------------------------------ *
    * الصورة
    * ------------------------------------------------------------------ */
-  function prepCanvas(img, maxSide, contrast, minSide) {
+  function prepCanvas(img, maxSide, contrast, minSide, maxUp) {
     var longest = Math.max(img.width, img.height);
     var scale = Math.min(1, maxSide / longest);
     /* الصور الصغيرة (زي صور المنتجات من النت) بنكبّرها شوية عشان الحروف تبقى واضحة للقراءة */
-    if (minSide && longest * scale < minSide) scale = Math.min(3, minSide / longest);
+    if (minSide && longest * scale < minSide) scale = Math.min(maxUp || 3, minSide / longest);
     var w = Math.max(1, Math.round(img.width * scale));
     var h = Math.max(1, Math.round(img.height * scale));
     var c = document.createElement("canvas");
@@ -271,7 +271,7 @@
   }
 
   function readLabel(img, progress) {
-    var full = prepCanvas(img, 1400, true, 1200);
+    var full = prepCanvas(img, 1400, true, 1200, 10);
     var crop = prepCanvasCrop(img, 0.62, 1600);
     var out = "";
 
@@ -640,6 +640,18 @@
       ".psr-opt span{display:flex;flex-direction:column;gap:2px;min-width:0}",
       ".psr-opt b{font-weight:600;font-size:13px}",
       ".psr-opt i{font-style:normal;font-size:11px;color:var(--muted)}",
+      ".psr-cropwrap{position:relative;display:block;margin:0 auto;border-radius:12px;overflow:hidden;background:#111;touch-action:none;user-select:none}",
+      ".psr-cropimg{display:block;width:100%;height:100%;object-fit:fill}",
+      ".psr-box{position:absolute;border:2px solid var(--brand-accent);box-shadow:0 0 0 9999px rgba(0,0,0,.42);cursor:move;touch-action:none;box-sizing:border-box}",
+      ".psr-handle{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--brand-accent);border:2px solid #fff;box-sizing:border-box;touch-action:none}",
+      ".psr-handle[data-h=nw]{left:-13px;top:-13px;cursor:nwse-resize}",
+      ".psr-handle[data-h=ne]{right:-13px;top:-13px;cursor:nesw-resize}",
+      ".psr-handle[data-h=sw]{left:-13px;bottom:-13px;cursor:nesw-resize}",
+      ".psr-handle[data-h=se]{right:-13px;bottom:-13px;cursor:nwse-resize}",
+      ".psr-hint{margin:0;font-size:11.5px;line-height:1.7;color:var(--muted)}",
+      ".psr-cropbar{display:flex;gap:8px;flex-wrap:wrap}",
+      ".psr-go{flex:1 1 auto;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--brand-accent);background:var(--brand-accent);color:var(--brand-ink);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}",
+      ".psr-whole{flex:0 0 auto;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--espresso);font-family:inherit;font-size:12.5px;cursor:pointer}",
       ".psr-actions button.psr-link{background:none;border:none;padding:0;font-family:inherit;font-size:12px;font-weight:600;color:var(--brand-accent-deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer}"
     ].join("\n");
     document.head.appendChild(st);
@@ -723,8 +735,290 @@
     box.innerHTML = html;
   }
 
+  /* ---- اختيار الجزء اللي فيه الليبل ---- */
+  var crop = null;
+
+  function boxToPx(b) {
+    return {
+      left: b.x * 100 + "%",
+      top: b.y * 100 + "%",
+      width: b.w * 100 + "%",
+      height: b.h * 100 + "%"
+    };
+  }
+
+  function paintBox() {
+    var el = document.getElementById("psrBox");
+    if (!el || !crop) return;
+    var px = boxToPx(crop.box);
+    el.style.left = px.left;
+    el.style.top = px.top;
+    el.style.width = px.width;
+    el.style.height = px.height;
+  }
+
+  function clampBox(b) {
+    var min = 0.07;
+    b.w = Math.max(min, Math.min(1, b.w));
+    b.h = Math.max(min, Math.min(1, b.h));
+    b.x = Math.max(0, Math.min(1 - b.w, b.x));
+    b.y = Math.max(0, Math.min(1 - b.h, b.y));
+    return b;
+  }
+
+  function bindCropDrag(wrap, boxEl) {
+    var mode = null;
+    var start = null;
+    var origin = null;
+
+    function pt(e) {
+      var r = wrap.getBoundingClientRect();
+      return {
+        x: (e.clientX - r.left) / r.width,
+        y: (e.clientY - r.top) / r.height
+      };
+    }
+
+    function down(e) {
+      if (!crop) return;
+      var h = e.target && e.target.getAttribute ? e.target.getAttribute("data-h") : null;
+      var p = pt(e);
+      mode = h ? h : "move";
+      origin = { x: crop.box.x, y: crop.box.y, w: crop.box.w, h: crop.box.h };
+      start = p;
+      e.preventDefault();
+      e.stopPropagation();
+      try {
+        (h ? e.target : boxEl).setPointerCapture(e.pointerId);
+      } catch (err) {}
+    }
+
+    function move(e) {
+      if (!mode || !crop || !start) return;
+      var p = pt(e);
+      var dx = p.x - start.x;
+      var dy = p.y - start.y;
+      var b = { x: origin.x, y: origin.y, w: origin.w, h: origin.h };
+
+      if (mode === "move") {
+        b.x = origin.x + dx;
+        b.y = origin.y + dy;
+      } else {
+        var right = origin.x + origin.w;
+        var bottom = origin.y + origin.h;
+        if (mode === "se") {
+          b.w = origin.w + dx;
+          b.h = origin.h + dy;
+        } else if (mode === "sw") {
+          b.x = origin.x + dx;
+          b.w = origin.w - dx;
+          b.h = origin.h + dy;
+        } else if (mode === "ne") {
+          b.y = origin.y + dy;
+          b.w = origin.w + dx;
+          b.h = origin.h - dy;
+        } else if (mode === "nw") {
+          b.x = origin.x + dx;
+          b.y = origin.y + dy;
+          b.w = origin.w - dx;
+          b.h = origin.h - dy;
+        }
+        if (b.w < 0.07) {
+          b.w = 0.07;
+          if (mode === "sw" || mode === "nw") b.x = right - 0.07;
+        }
+        if (b.h < 0.07) {
+          b.h = 0.07;
+          if (mode === "ne" || mode === "nw") b.y = bottom - 0.07;
+        }
+      }
+      crop.box = clampBox(b);
+      paintBox();
+      e.preventDefault();
+    }
+
+    function up() {
+      mode = null;
+      start = null;
+    }
+
+    boxEl.addEventListener("pointerdown", down);
+    boxEl.addEventListener("pointermove", move);
+    boxEl.addEventListener("pointerup", up);
+    boxEl.addEventListener("pointercancel", up);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  }
+
+  function showCropper(img) {
+    var src = prepCanvas(img, 900, false).toDataURL("image/jpeg", 0.82);
+    srResult(
+      '<div class="psr-cropwrap" id="psrCrop">' +
+        '<img class="psr-cropimg" src="' + src + '" alt="" />' +
+        '<div class="psr-box" id="psrBox">' +
+        '<i class="psr-handle" data-h="nw"></i><i class="psr-handle" data-h="ne"></i>' +
+        '<i class="psr-handle" data-h="sw"></i><i class="psr-handle" data-h="se"></i>' +
+        "</div>" +
+        "</div>" +
+        '<p class="psr-hint">اسحب المربع على اسم العطر على الزجاجة. كل ما تقرّب على الكلام، القراية تبقى أدق.</p>' +
+        '<div class="psr-actions psr-cropbar">' +
+        '<button type="button" class="psr-go" data-psr-read>اقرأ الجزء ده</button>' +
+        '<button type="button" class="psr-whole" data-psr-whole>اقرأ الصورة كلها</button>' +
+        "</div>"
+    );
+
+    crop = { img: img, box: { x: 0.2, y: 0.25, w: 0.6, h: 0.4 } };
+    var wrap = document.getElementById("psrCrop");
+    var boxEl = document.getElementById("psrBox");
+    if (!wrap || !boxEl) return;
+
+    /* مقاس العرض بحيث الصورة تبان كاملة من غير ما تتشوه */
+    var card = wrap.parentNode;
+    var maxW = Math.max(180, Math.min(card ? card.clientWidth : 320, window.innerWidth - 80));
+    var maxH = Math.max(160, Math.round(window.innerHeight * 0.4));
+    var k = Math.min(maxW / img.width, maxH / img.height, 1);
+    wrap.style.width = Math.round(img.width * k) + "px";
+    wrap.style.height = Math.round(img.height * k) + "px";
+
+    paintBox();
+    bindCropDrag(wrap, boxEl);
+
+    var readBtn = document.querySelector("#photoSearchDialog [data-psr-read]");
+    if (readBtn) readBtn.addEventListener("click", function () {
+      var c = document.createElement("canvas");
+      var b = crop.box;
+      var sx = Math.round(b.x * img.width);
+      var sy = Math.round(b.y * img.height);
+      var sw = Math.max(16, Math.round(b.w * img.width));
+      var sh = Math.max(16, Math.round(b.h * img.height));
+      c.width = sw;
+      c.height = sh;
+      var cx = c.getContext("2d");
+      cx.imageSmoothingEnabled = true;
+      cx.imageSmoothingQuality = "high";
+      cx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+      runRead(c, true);
+    });
+
+    var wholeBtn = document.querySelector("#photoSearchDialog [data-psr-whole]");
+    if (wholeBtn) wholeBtn.addEventListener("click", function () {
+      runRead(img, false);
+    });
+  }
+
+  function cleanText(t) {
+    return String(t || "").replace(/\n{2,}/g, "\n").trim();
+  }
+
+  function runRead(source, usedCrop) {
+    var box = document.querySelector("#photoSearchDialog .psr-result");
+    if (box) box.innerHTML = "";
+    srStatus("بحمّل أداة القراءة… (أول مرة بس)", 0.04);
+    readLabel(source, srStatus)
+      .then(function (text) {
+        var clean = cleanText(text);
+        var letters = clean.replace(/[^\p{L}\p{N}]/gu, "").length;
+        /* لو قراية الجزء مش واضحة، بنقرا الصورة كلها كمان ونجمع الاتنين */
+        if (usedCrop && crop && (letters < 3 || !plausible(clean) || !(matchCatalog(clean)[0] || {}).score || matchCatalog(clean)[0].score < 0.8)) {
+          srStatus("بقرا الصورة كلها كمان…", 0.6);
+          return readLabel(crop.img, function () {})
+            .then(function (t2) {
+              srStatus("");
+              return cleanText(clean + "\n" + t2);
+            })
+            .catch(function () {
+              srStatus("");
+              return clean;
+            });
+        }
+        srStatus("");
+        return clean;
+      })
+      .then(function (clean) {
+        finish(clean, usedCrop);
+      })
+      .catch(function () {
+        srStatus("");
+        srResult('<p class="psr-read">مقدرتش أحمّل أداة القراءة. محتاجة نت أول مرة، وبعدها بتشتغل من غير تحميل.</p>');
+      });
+  }
+
+  function finish(clean, usedCrop) {
+    var letters = clean.replace(/[^\p{L}\p{N}]/gu, "").length;
+    var again = usedCrop
+      ? '<div class="psr-actions"><button type="button" class="psr-link" data-psr-whole>جرّب الصورة كلها</button></div>'
+      : '<div class="psr-actions"><button type="button" class="psr-link" data-psr-recrop>اقرأ جزء تاني من الصورة</button></div>';
+
+    if (letters < 3 || !plausible(clean)) {
+      srResult('<p class="psr-read">مقدرناش نقرا كلام واضح من الجزء ده. جرّب تقرّب المربع على الاسم، أو في نور كويس.</p>' + again);
+      wireAgain(usedCrop);
+      return;
+    }
+    var snippet = clean.split("\n").slice(0, 3).join(" · ").slice(0, 140);
+    var matches = matchCatalog(clean);
+    var best = matches[0];
+
+    if (best && best.score >= 0.8) {
+      var p = best.p;
+      d().close();
+      document.dispatchEvent(new CustomEvent("perfume-open", { detail: { id: p.id } }));
+      toast("لقيناه: " + p.name);
+      return;
+    }
+
+    if (best && best.score >= 0.6) {
+      var opts = matches
+        .slice(0, 4)
+        .map(function (m) {
+          return (
+            '<button type="button" class="psr-opt" data-psr-open="' + esc(m.p.id) + '">' +
+            '<img src="' + esc(m.p.image || "") + '" alt="" />' +
+            "<span><b>" + esc(m.p.name) + "</b><i>" + esc(m.p.brand) + (m.p.price ? " · " + m.p.price.toLocaleString("en-US") + " ج.م" : "") + "</i></span>" +
+            "</button>"
+          );
+        })
+        .join("");
+      srResult(
+        '<p class="psr-read">قرينا: ' + esc(snippet) + "</p>" +
+          '<p class="psr-hit">يمكن يكون واحد من دول؟</p>' + opts + again
+      );
+      wireAgain(usedCrop);
+      return;
+    }
+
+    var guess = nameGuess(clean);
+    srResult(
+      '<p class="psr-read">قرينا: ' + esc(snippet) + "</p>" +
+        '<p class="psr-hit">مفيش عطر في الكتالوج بالاسم ده. جرّب صورة أوضح، أو دوّر بالاسم:</p>' +
+        (guess
+          ? '<div class="psr-actions"><button type="button" class="psr-link" data-psr-byname="' + esc(guess) + '">دوّر بالاسم: ' + esc(guess) + "</button></div>"
+          : "") +
+        again
+    );
+    wireAgain(usedCrop);
+  }
+
+  function wireAgain(usedCrop) {
+    var whole = document.querySelector("#photoSearchDialog [data-psr-whole]");
+    if (whole && crop) {
+      whole.addEventListener("click", function () {
+        runRead(crop.img, false);
+      });
+    }
+    var recrop = document.querySelector("#photoSearchDialog [data-psr-recrop]");
+    if (recrop && crop) {
+      recrop.addEventListener("click", function () {
+        showCropper(crop.img);
+      });
+    }
+  }
+
+  function d() {
+    return ensureSearchDialog();
+  }
+
   function startSearch(file) {
-    var d = ensureSearchDialog();
+    ensureSearchDialog();
     var box = document.querySelector("#photoSearchDialog .psr-result");
     if (box) {
       box.hidden = true;
@@ -743,60 +1037,8 @@
         srResult('<p class="psr-read">' + small + "</p>");
         return;
       }
-      srStatus("بحمّل أداة القراءة… (أول مرة بس)", 0.04);
-      readLabel(img, srStatus)
-        .then(function (text) {
-          var clean = String(text || "").replace(/\n{2,}/g, "\n").trim();
-          var letters = clean.replace(/[^\p{L}\p{N}]/gu, "").length;
-          srStatus("");
-          if (letters < 3 || !plausible(clean)) {
-            srResult('<p class="psr-read">مقدرناش نقرا كلام واضح من الصورة. جرّب صورة أقرب للنص، وفي نور كويس.</p>');
-            return;
-          }
-          var snippet = clean.split("\n").slice(0, 3).join(" · ").slice(0, 140);
-          var matches = matchCatalog(clean);
-          var best = matches[0];
-
-          if (best && best.score >= 0.8) {
-            var p = best.p;
-            d.close();
-            document.dispatchEvent(new CustomEvent("perfume-open", { detail: { id: p.id } }));
-            toast("لقيناه: " + p.name);
-            return;
-          }
-
-          if (best && best.score >= 0.6) {
-            var opts = matches
-              .slice(0, 4)
-              .map(function (m) {
-                return (
-                  '<button type="button" class="psr-opt" data-psr-open="' + esc(m.p.id) + '">' +
-                  '<img src="' + esc(m.p.image || "") + '" alt="" />' +
-                  "<span><b>" + esc(m.p.name) + "</b><i>" + esc(m.p.brand) + (m.p.price ? " · " + m.p.price.toLocaleString("en-US") + " ج.م" : "") + "</i></span>" +
-                  "</button>"
-                );
-              })
-              .join("");
-            srResult(
-              '<p class="psr-read">قرينا: ' + esc(snippet) + "</p>" +
-                '<p class="psr-hit">يمكن يكون واحد من دول؟</p>' + opts
-            );
-            return;
-          }
-
-          var guess = nameGuess(clean);
-          srResult(
-            '<p class="psr-read">قرينا: ' + esc(snippet) + "</p>" +
-              '<p class="psr-hit">مفيش عطر في الكتالوج بالاسم ده. جرّب صورة أوضح، أو دوّر بالاسم:</p>' +
-              (guess
-                ? '<div class="psr-actions"><button type="button" class="psr-link" data-psr-byname="' + esc(guess) + '">دوّر بالاسم: ' + esc(guess) + "</button></div>"
-                : "")
-          );
-        })
-        .catch(function () {
-          srStatus("");
-          srResult('<p class="psr-read">مقدرتش أحمّل أداة القراءة. محتاجة نت أول مرة، وبعدها بتشتغل من غير تحميل.</p>');
-        });
+      srStatus("");
+      showCropper(img);
     });
   }
 
