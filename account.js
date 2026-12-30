@@ -272,6 +272,8 @@
     ".acct-verify-actions{display:flex;gap:10px;align-items:center}",
     ".acct-verify-actions button{background:none;border:none;padding:0;font-family:inherit;font-size:12px;font-weight:600;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}",
     ".acct-retry{margin-top:6px;display:inline-block;background:none;border:none;padding:0;font-family:inherit;font-size:12px;font-weight:600;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}",
+    ".acct-admin{margin-top:18px}",
+    ".acct-admin .pill{width:100%;height:38px;font-family:inherit;font-size:13.5px}",
     ".acct-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px}",
     ".acct-actions .pill{font-family:inherit;font-size:13px;height:36px}",
     ".acct-toast{top:120px;z-index:70}",
@@ -516,7 +518,7 @@
     if (currentUser.email === ADMIN_EMAIL && !currentUser.emailVerified) {
       return (
         '<div class="acct-verify">' +
-        "<p>الإيميل ده لسه مش متأكد. أكّده عشان تقدر تضيف عطور من الموقع.</p>" +
+        "<p>الإيميل ده لسه مش متأكد. التأكيد بيحمي حسابك أكتر.</p>" +
         '<div class="acct-verify-actions">' +
         '<button type="button" id="acctSendVerify">ابعت لينك التأكيد</button>' +
         '<button type="button" id="acctCheckVerify">تحققت</button>' +
@@ -593,6 +595,9 @@
       shelfRow("want", "عايزه") +
       "</div>" +
       verifyBlock() +
+      (isAdminUser()
+        ? '<div class="acct-admin"><button type="button" class="pill pill-cta" id="acctAddPerfume">＋ إضافة عطر جديد</button></div>'
+        : "") +
       '<div class="acct-actions">' +
       '<button type="button" class="pill" id="acctSignOut">تسجيل الخروج</button>' +
       '<button type="button" class="text-btn" id="acctChangePw">تغيير كلمة السر</button>' +
@@ -615,6 +620,11 @@
         closeDialog();
         document.dispatchEvent(new CustomEvent("perfume-open", { detail: { id: id } }));
       });
+    });
+    var addPerfume = document.getElementById("acctAddPerfume");
+    if (addPerfume) addPerfume.addEventListener("click", function () {
+      closeDialog();
+      document.dispatchEvent(new CustomEvent("perfume-add"));
     });
     var sendVerify = document.getElementById("acctSendVerify");
     if (sendVerify) sendVerify.addEventListener("click", sendVerification);
@@ -820,7 +830,7 @@
   }
 
   function isAdminUser() {
-    return !!(currentUser && currentUser.email === ADMIN_EMAIL && currentUser.emailVerified);
+    return !!(currentUser && currentUser.email === ADMIN_EMAIL);
   }
 
   function retrySync() {
