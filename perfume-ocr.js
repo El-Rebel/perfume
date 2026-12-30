@@ -298,13 +298,17 @@
 
   var MIN_SIDE = 450;
 
-  function smallMsg(img) {
-    var side = Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height);
-    if (side >= MIN_SIDE) return "";
+  /* مقاس الصورة بقى مجرد تلميح بعد ما القراية تفشل — مش منع من الأول */
+  function smallHint(side) {
+    if (!side || side >= MIN_SIDE) return "";
     return (
-      "الصورة صغيرة أوي (" + side + " بكسل) — التفاصيل فيها مش كفاية للقراءة. " +
-      "صوّر الزجاجة من قريب بالكاميرا، أو استخدم صورة أكبر من 450 بكسل."
+      "ملحوظة: الصورة صغيرة (" + side + " بكسل)، وده بيصعّب القراية. " +
+      "صوّر الزجاجة من قريب بالكاميرا، أو استخدم صورة أكبر."
     );
+  }
+
+  function imgSide(img) {
+    return Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height);
   }
 
   function readLabel(img, progress) {
@@ -544,13 +548,7 @@
         return;
       }
 
-      var small = smallMsg(img);
-      if (small) {
-        status("");
-        resultBox('<p class="ocr-read">' + small + "</p>");
-        setBusy(false);
-        return;
-      }
+      var side = imgSide(img);
 
       var previewCanvas = prepCanvas(img, 520, false);
       var preview = previewCanvas.toDataURL("image/jpeg", 0.62);
@@ -564,7 +562,8 @@
           if (clean.replace(/[^\p{L}\p{N}]/gu, "").length < 3 || !plausible(clean)) {
             status("");
             resultBox(
-              '<p class="ocr-read">مقدرناش نقرا كلام واضح من الصورة. جرّب صورة أقرب وأوضح، والنور مش مسلّط على الزجاجة.</p>'
+              '<p class="ocr-read">مقدرناش نقرا كلام واضح من الصورة. جرّب صورة أقرب وأوضح، والنور مش مسلّط على الزجاجة.</p>' +
+                (smallHint(side) ? '<p class="ocr-note">' + smallHint(side) + "</p>" : "")
             );
             return;
           }
@@ -887,7 +886,7 @@
     window.addEventListener("pointerup", up);
   }
 
-  function showCropper(img) {
+  function showCropper(img, side) {
     var src = prepCanvas(img, 900, false).toDataURL("image/jpeg", 0.82);
     srResult(
       '<div class="psr-cropwrap" id="psrCrop">' +
@@ -904,7 +903,7 @@
         "</div>"
     );
 
-    crop = { img: img, box: { x: 0.2, y: 0.25, w: 0.6, h: 0.4 } };
+    crop = { img: img, side: side || imgSide(img), box: { x: 0.2, y: 0.25, w: 0.6, h: 0.4 } };
     var wrap = document.getElementById("psrCrop");
     var boxEl = document.getElementById("psrBox");
     if (!wrap || !boxEl) return;
@@ -948,6 +947,7 @@
   }
 
   function runRead(source, usedCrop) {
+    var side = crop && crop.side ? crop.side : 0;
     var box = document.querySelector("#photoSearchDialog .psr-result");
     if (box) box.innerHTML = "";
     srStatus("بحمّل أداة القراءة… (أول مرة بس)", 0.04);
@@ -973,7 +973,7 @@
         return { match: clean, show: clean };
       })
       .then(function (r) {
-        finish(r.match, usedCrop, r.show);
+        finish(r.match, usedCrop, r.show, side);
       })
       .catch(function () {
         srStatus("");
@@ -981,7 +981,7 @@
       });
   }
 
-  function finish(clean, usedCrop, showText) {
+  function finish(clean, usedCrop, showText, side) {
     var shown = showText || clean;
     var letters = clean.replace(/[^\p{L}\p{N}]/gu, "").length;
     var again = usedCrop
@@ -989,7 +989,11 @@
       : '<div class="psr-actions"><button type="button" class="psr-link" data-psr-recrop>اقرأ جزء تاني من الصورة</button></div>';
 
     if (letters < 3 || !plausible(clean)) {
-      srResult('<p class="psr-read">مقدرناش نقرا كلام واضح من الجزء ده. جرّب تقرّب المربع على الاسم، أو في نور كويس.</p>' + again);
+      srResult(
+        '<p class="psr-read">مقدرناش نقرا كلام واضح من الجزء ده. جرّب تقرّب المربع على الاسم، أو في نور كويس.</p>' +
+          (smallHint(side) ? '<p class="psr-read">' + smallHint(side) + "</p>" : "") +
+          again
+      );
       wireAgain(usedCrop);
       return;
     }
@@ -1032,6 +1036,7 @@
         (guess
           ? '<div class="psr-actions"><button type="button" class="psr-link" data-psr-byname="' + esc(guess) + '">دوّر بالاسم: ' + esc(guess) + "</button></div>"
           : "") +
+        (smallHint(side) ? '<p class="psr-read">' + smallHint(side) + "</p>" : "") +
         again
     );
     wireAgain(usedCrop);
@@ -1070,14 +1075,8 @@
         srStatus(err.message);
         return;
       }
-      var small = smallMsg(img);
-      if (small) {
-        srStatus("");
-        srResult('<p class="psr-read">' + small + "</p>");
-        return;
-      }
       srStatus("");
-      showCropper(img);
+      showCropper(img, imgSide(img));
     });
   }
 
