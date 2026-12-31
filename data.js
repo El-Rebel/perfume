@@ -100,6 +100,70 @@ window.PERFUMES = [
   ]
  },
  {
+  "id": "31861",
+  "name": "Sauvage Eau de Parfum 60ml",
+  "brand": "ديور",
+  "brandEn": "Dior",
+  "category": "men",
+  "familyLine": "",
+  "family": "حار وتوابل",
+  "concentration": "EDP",
+  "image": "assets/31861.jpg",
+  "price": 6760,
+  "sizeMl": 60,
+  "priceVerified": true,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": 2015,
+  "seasons": [
+   "شتوي",
+   "خريفي"
+  ],
+  "notes": [
+   "برغموت كالابريا",
+   "فلفل",
+   "فلفل سيتشوان",
+   "لافندر",
+   "فلفل وردي",
+   "نجيل",
+   "باتشولي",
+   "إبرة الراعي",
+   "إيلمي",
+   "أمبروكسان",
+   "خشب الأرز",
+   "لابدانوم"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت كالابريا",
+    "فلفل"
+   ],
+   "heart": [
+    "فلفل سيتشوان",
+    "لافندر",
+    "فلفل وردي",
+    "نجيل",
+    "باتشولي",
+    "إبرة الراعي",
+    "إيلمي"
+   ],
+   "base": [
+    "أمبروكسان",
+    "خشب الأرز",
+    "لابدانوم"
+   ]
+  },
+  "longevity": 92,
+  "projection": 88,
+  "perfumer": "François Demachy",
+  "description": "برغموت كالابريا، فلفل في الأول، وبعد شوية أمبروكسان، خشب الأرز. عطر حار وتوابل ينفع لـشتوي، خريفي.",
+  "aliases": [
+   "سوفاج",
+   "Sauvage",
+   "سوفاج أو دو بارفان ٦٠ مل"
+  ]
+ },
+ {
   "id": "aventus",
   "name": "Aventus",
   "brand": "كريد",
