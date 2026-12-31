@@ -443,7 +443,7 @@
           <p class="card-per-ml">${ppm ? `${Math.round(ppm)} ج.م/مل` : "مش معروف"}</p>
           <div class="card-footer">
             <span>${catLabel}${seasonExtra}</span>
-            <span class="card-year">${p.year}</span>
+            ${p.year ? `<span class="card-year">${p.year}</span>` : ""}
           </div>
         </div>
       </article>
@@ -692,7 +692,7 @@
               ${p.isEgyptian ? '<span class="unique-note" style="margin:0">براند مصري</span>' : ""}
             </div>
             <h2 id="detailTitle" class="detail-title">${escapeHtml(p.name)}</h2>
-            <p class="detail-brand">${escapeHtml(p.brand)} · ${CATEGORY_META[p.category].label} · ${p.year}</p>
+            <p class="detail-brand">${escapeHtml(p.brand)} · ${CATEGORY_META[p.category].label}${p.year ? " · " + p.year : ""}</p>
           </div>
 
           <div class="detail-price-box">
