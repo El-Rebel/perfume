@@ -24371,15 +24371,26 @@ window.PERFUMES = [
   ],
   "notes": [],
   "pyramid": {
-   "top": [],
-   "heart": [],
-   "base": []
+   "top": [
+    "لافندر",
+    "نعناع"
+   ],
+   "heart": [
+    "فانيلا",
+    "بنزوين"
+   ],
+   "base": [
+    "عسل",
+    "تونكا",
+    "تبغ"
+   ]
   },
   "longevity": 70,
   "projection": 70,
   "perfumer": "Niche Essences",
   "description": "من نيش إيسنسز — ميرور لـ Le Male Elixir. مناسب لـ طول السنة.",
-  "officialUrl": "https://nicheessences.com/"
+  "officialUrl": "https://nicheessences.com/",
+  "notesSource": "https://nicheessences.com/products/lhomme-fatal-by-niche-eau-de-parfum-inspired-by-jpgs-le-male-elixir"
  },
  {
   "id": "frankel-elysium",
