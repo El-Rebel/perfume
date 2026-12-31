@@ -22052,17 +22052,29 @@ window.PERFUMES = [
    "جوز الهند"
   ],
   "pyramid": {
-   "top": [],
-   "heart": [
-    "جوز الهند"
+   "top": [
+    "فلفل",
+    "زنجبيل",
+    "هيل"
    ],
-   "base": []
+   "heart": [
+    "جاردينيا",
+    "جوز الهند",
+    "زهر البرتقال",
+    "فاوانيا"
+   ],
+   "base": [
+    "خشب الصندل",
+    "مسك",
+    "عنبر"
+   ]
   },
   "longevity": 92,
   "projection": 70,
   "perfumer": "Spirit by O.S.",
   "description": "من سبيريت — ميرور لـ Crystal Noir. نوتاته: جوز الهند. مناسب لـ طول السنة.",
-  "officialUrl": "https://www.spiritbyos.com/"
+  "officialUrl": "https://www.spiritbyos.com/",
+  "notesSource": "https://www.spiritbyos.com/products/inspired-by-crystal-noir"
  },
  {
   "id": "spirit-black-orchid",
