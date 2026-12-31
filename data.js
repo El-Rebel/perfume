@@ -33116,6 +33116,956 @@ window.PERFUMES = [
   "description": "Mirsaal Of Trust من أفنان — يفتح بـفيتيفر، أمبروفيكس وقلبه زعفران، توت العليق وقاعدته عنبر جاف، قرنفل، خشب الكشمير.",
   "officialUrl": "https://afnan.com/products/mirsaal-of-trust",
   "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Mirsaal-Trust-Product-01.jpg?v=1727708063"
+ },
+ {
+  "id": "lattafa-give-me-gourmand-harlequin-cream",
+  "name": "Give Me Gourmand Harlequin Cream",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-give-me-gourmand-harlequin-cream.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "فراولة",
+   "شوكولاتة بالحليب",
+   "فانيلا"
+  ],
+  "pyramid": {
+   "top": [
+    "فراولة"
+   ],
+   "heart": [
+    "شوكولاتة بالحليب"
+   ],
+   "base": [
+    "فانيلا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Strawberry"
+   ],
+   "heart": [
+    "Milk Chocolate"
+   ],
+   "base": [
+    "Vanilla"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Give Me Gourmand Harlequin Cream من لطافة — يفتح بـفراولة وقلبه شوكولاتة بالحليب وقاعدته فانيلا.",
+  "officialUrl": "https://lattafa-usa.com/products/lattafa-give-me-gourmand-harlequin-cream-eau-de-parfum-75ml",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/lattafa-give-me-gourmand-harlequin-cream-edp-75ml-1.jpg?v=1791565672"
+ },
+ {
+  "id": "lattafa-badee-al-oud-amethyst-fusion",
+  "name": "Badee Al Oud Amethyst Fusion",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-badee-al-oud-amethyst-fusion.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "روم",
+   "ماندرين",
+   "أماريتو",
+   "عنبر",
+   "باتشولي",
+   "كراميل",
+   "بنزوين",
+   "صندل",
+   "فانيلا"
+  ],
+  "pyramid": {
+   "top": [
+    "روم",
+    "ماندرين",
+    "أماريتو"
+   ],
+   "heart": [
+    "عنبر",
+    "باتشولي",
+    "كراميل"
+   ],
+   "base": [
+    "بنزوين",
+    "صندل",
+    "فانيلا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Rum",
+    "Mandarin",
+    "Amaretto"
+   ],
+   "heart": [
+    "Amber",
+    "Patchouli",
+    "Caramel"
+   ],
+   "base": [
+    "Benzoin",
+    "Sandalwood",
+    "Vanilla"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Badee Al Oud Amethyst Fusion من لطافة — يفتح بـروم، ماندرين، أماريتو وقلبه عنبر، باتشولي، كراميل وقاعدته بنزوين، صندل، فانيلا.",
+  "officialUrl": "https://lattafa-usa.com/products/badee-al-oud-amethyst-fusion",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/KV1-1.png?v=1786452719"
+ },
+ {
+  "id": "lattafa-fahad",
+  "name": "Fahad",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-fahad.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "ماندرين",
+   "أناناس",
+   "فلفل أسود",
+   "زهر البرتقال",
+   "لافندر",
+   "أرتيميسيا",
+   "بخور",
+   "باتشولي",
+   "خشب الأرز",
+   "أمبروكسان"
+  ],
+  "pyramid": {
+   "top": [
+    "ماندرين",
+    "أناناس",
+    "فلفل أسود"
+   ],
+   "heart": [
+    "زهر البرتقال",
+    "لافندر",
+    "أرتيميسيا"
+   ],
+   "base": [
+    "بخور",
+    "باتشولي",
+    "خشب الأرز",
+    "أمبروكسان"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Mandarin",
+    "Pineapple",
+    "Black Pepper"
+   ],
+   "heart": [
+    "Orange Blossom",
+    "Lavender",
+    "Artemisia (Mugwort)"
+   ],
+   "base": [
+    "Incense",
+    "Patchouli",
+    "Cedarwood",
+    "Ambroxan"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Fahad من لطافة — يفتح بـماندرين، أناناس، فلفل أسود وقلبه زهر البرتقال، لافندر، أرتيميسيا وقاعدته بخور، باتشولي، خشب الأرز.",
+  "officialUrl": "https://lattafa-usa.com/products/fahad",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/6_090ec2bc-f5f2-4fea-b274-1c8c56badeb9.png?v=1784907396"
+ },
+ {
+  "id": "lattafa-queen-of-roses",
+  "name": "Queen Of Roses",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-queen-of-roses.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "فلفل وردي",
+   "ورد",
+   "باتشولي",
+   "زعفران",
+   "مسك",
+   "فانيلا",
+   "عنبر"
+  ],
+  "pyramid": {
+   "top": [
+    "فلفل وردي",
+    "ورد"
+   ],
+   "heart": [
+    "باتشولي",
+    "زعفران"
+   ],
+   "base": [
+    "مسك",
+    "فانيلا",
+    "عنبر"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Pink Pepper",
+    "Rose"
+   ],
+   "heart": [
+    "Patchouli",
+    "Saffron"
+   ],
+   "base": [
+    "Musk",
+    "Vanilla",
+    "Amber      "
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Queen Of Roses من لطافة — يفتح بـفلفل وردي، ورد وقلبه باتشولي، زعفران وقاعدته مسك، فانيلا، عنبر.",
+  "officialUrl": "https://lattafa-usa.com/products/queen-of-roses",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/QueenOfRosesLattafa.png?v=1773075666"
+ },
+ {
+  "id": "lattafa-ra-ed-absolu",
+  "name": "Ra'ed Absolu",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-ra-ed-absolu.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "زعفران",
+   "فلفل وردي",
+   "ورد",
+   "ياسمين",
+   "فانيلا",
+   "صندل",
+   "عنبر",
+   "باتشولي",
+   "مسك"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "زعفران",
+    "فلفل وردي"
+   ],
+   "heart": [
+    "ورد",
+    "ياسمين"
+   ],
+   "base": [
+    "فانيلا",
+    "صندل",
+    "عنبر",
+    "باتشولي",
+    "مسك"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Saffron",
+    "Pink Pepper"
+   ],
+   "heart": [
+    "Rose",
+    "Jasmine"
+   ],
+   "base": [
+    "Vanilla",
+    "Sandalwood",
+    "Amber",
+    "Patchouli",
+    "Musk"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Ra'ed Absolu من لطافة — يفتح بـبرغموت، زعفران، فلفل وردي وقلبه ورد، ياسمين وقاعدته فانيلا، صندل، عنبر.",
+  "officialUrl": "https://lattafa-usa.com/products/raed-absolu",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/WhatsAppImage2026-03-02at5.06.18PM_4.jpg?v=1772491586"
+ },
+ {
+  "id": "lattafa-angham-second-song",
+  "name": "Angham Second Song",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-angham-second-song.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "كمثرى",
+   "زهر البرتقال",
+   "فاوانيا",
+   "برالين",
+   "فانيلا",
+   "تونكا",
+   "أمبروكسان",
+   "مسك"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "كمثرى"
+   ],
+   "heart": [
+    "زهر البرتقال",
+    "فاوانيا",
+    "برالين"
+   ],
+   "base": [
+    "فانيلا",
+    "تونكا",
+    "أمبروكسان",
+    "مسك"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "  Pear    "
+   ],
+   "heart": [
+    "Orange Blossom",
+    "  Peony",
+    "  Praline"
+   ],
+   "base": [
+    "Vanilla",
+    "Tonka Bean",
+    "Ambroxan",
+    "Musk    "
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Angham Second Song من لطافة — يفتح بـبرغموت، كمثرى وقلبه زهر البرتقال، فاوانيا، برالين وقاعدته فانيلا، تونكا، أمبروكسان.",
+  "officialUrl": "https://lattafa-usa.com/products/angham-second-song",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/IMG-7057.png?v=1769925903"
+ },
+ {
+  "id": "lattafa-jasoor",
+  "name": "Jasoor",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-jasoor.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "حبهان",
+   "فلفل",
+   "قرفة",
+   "لافندر",
+   "جيرانيوم",
+   "تبغ",
+   "تونكا",
+   "فيتيفر",
+   "جلد",
+   "باتشولي"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "حبهان",
+    "فلفل",
+    "قرفة"
+   ],
+   "heart": [
+    "لافندر",
+    "جيرانيوم",
+    "تبغ"
+   ],
+   "base": [
+    "تونكا",
+    "فيتيفر",
+    "جلد",
+    "باتشولي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Cardamom",
+    "Pepper",
+    "Cinnamon"
+   ],
+   "heart": [
+    "Lavender",
+    "Geranium",
+    "Tobacco"
+   ],
+   "base": [
+    "Tonka",
+    "Vetiver",
+    "Leather",
+    "Patchouli"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Jasoor من لطافة — يفتح بـبرغموت، حبهان، فلفل وقلبه لافندر، جيرانيوم، تبغ وقاعدته تونكا، فيتيفر، جلد.",
+  "officialUrl": "https://lattafa-usa.com/products/untitled-sep7_12-04",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/IMG-1760.png?v=1757261428"
+ },
+ {
+  "id": "lattafa-mallow-madness",
+  "name": "Mallow Madness",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-mallow-madness.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "فراولة",
+   "توت العليق",
+   "مارشميلو",
+   "فريزيا",
+   "فانيلا",
+   "كريمة",
+   "مسك"
+  ],
+  "pyramid": {
+   "top": [
+    "فراولة",
+    "توت العليق"
+   ],
+   "heart": [
+    "مارشميلو",
+    "فريزيا"
+   ],
+   "base": [
+    "فانيلا",
+    "كريمة",
+    "مسك"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Strawberry",
+    "Raspberry"
+   ],
+   "heart": [
+    "Marshmallow",
+    "Freesia      "
+   ],
+   "base": [
+    "Vanilla",
+    "Cream",
+    "Musk"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Mallow Madness من لطافة — يفتح بـفراولة، توت العليق وقلبه مارشميلو، فريزيا وقاعدته فانيلا، كريمة، مسك.",
+  "officialUrl": "https://lattafa-usa.com/products/mallow-madness",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/15.png?v=1756513023"
+ },
+ {
+  "id": "lattafa-opulent-dubai",
+  "name": "Opulent Dubai",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-opulent-dubai.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "ليمون",
+   "زنجبيل",
+   "جريب فروت",
+   "مانجو",
+   "ياسمين",
+   "بنفسج",
+   "خشب الأرز",
+   "عنبر رمادي",
+   "خشبي",
+   "طحلب البلوط",
+   "بنزوين"
+  ],
+  "pyramid": {
+   "top": [
+    "ليمون",
+    "زنجبيل",
+    "جريب فروت",
+    "مانجو"
+   ],
+   "heart": [
+    "ياسمين",
+    "بنفسج",
+    "خشب الأرز"
+   ],
+   "base": [
+    "عنبر رمادي",
+    "خشبي",
+    "طحلب البلوط",
+    "بنزوين"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Lemon",
+    "Ginger",
+    "Grapefruit",
+    "Mango"
+   ],
+   "heart": [
+    "Jasmine",
+    "Violet",
+    "Cedarwood "
+   ],
+   "base": [
+    "Ambergris",
+    "Woody",
+    "Oakmoss",
+    "Benzoin"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Opulent Dubai من لطافة — يفتح بـليمون، زنجبيل، جريب فروت وقلبه ياسمين، بنفسج، خشب الأرز وقاعدته عنبر رمادي، خشبي، طحلب البلوط.",
+  "officialUrl": "https://lattafa-usa.com/products/opulent-dubai",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/1_7d5801be-0a5e-4ac4-bffc-3bee4a3c7a6b.png?v=1756143162"
+ },
+ {
+  "id": "lattafa-habik-for-men",
+  "name": "Habik for Men",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-habik-for-men.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "حبهان",
+   "فلفل",
+   "أرتيميسيا",
+   "برغموت",
+   "مريمية",
+   "لافندر",
+   "قرفة",
+   "صندل",
+   "باتشولي",
+   "تونكا",
+   "خشب عنبري",
+   "مسك"
+  ],
+  "pyramid": {
+   "top": [
+    "حبهان",
+    "فلفل",
+    "أرتيميسيا",
+    "برغموت"
+   ],
+   "heart": [
+    "مريمية",
+    "لافندر",
+    "قرفة"
+   ],
+   "base": [
+    "صندل",
+    "باتشولي",
+    "تونكا",
+    "خشب عنبري",
+    "مسك"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Cardamom",
+    "Pepper",
+    "Artemisia",
+    "Bergamot"
+   ],
+   "heart": [
+    "Sage",
+    "Lavender",
+    "Cinnamon"
+   ],
+   "base": [
+    "Sandalwood",
+    "Patchouli",
+    "Tonka Bean",
+    "Amberwood",
+    "Musk"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Habik for Men من لطافة — يفتح بـحبهان، فلفل، أرتيميسيا وقلبه مريمية، لافندر، قرفة وقاعدته صندل، باتشولي، تونكا.",
+  "officialUrl": "https://lattafa-usa.com/products/habik-for-men-pre-order",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/1_baf250d5-708c-425a-a3c7-94c3ea2d274c.png?v=1756361768"
+ },
+ {
+  "id": "lattafa-habik-for-women",
+  "name": "Habik for Women",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-habik-for-women.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "كمثرى",
+   "ياسمين",
+   "زنبق الوادي",
+   "فريزيا",
+   "مسك",
+   "عنبر جاف",
+   "طحلب البلوط"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "كمثرى"
+   ],
+   "heart": [
+    "ياسمين",
+    "زنبق الوادي",
+    "فريزيا"
+   ],
+   "base": [
+    "مسك",
+    "عنبر جاف",
+    "طحلب البلوط"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Pear"
+   ],
+   "heart": [
+    "Jasmine",
+    "Lily of the Valley",
+    "Freesia"
+   ],
+   "base": [
+    "Musk",
+    "Dry Amber",
+    "Oakmoss"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Habik for Women من لطافة — يفتح بـبرغموت، كمثرى وقلبه ياسمين، زنبق الوادي، فريزيا وقاعدته مسك، عنبر جاف، طحلب البلوط.",
+  "officialUrl": "https://lattafa-usa.com/products/habik-for-women-preorder",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/1_84eefc4a-71d7-441a-9559-23cae2c9efc3.png?v=1756361803"
+ },
+ {
+  "id": "lattafa-lattafa-qimmah-for-men",
+  "name": "Lattafa Qimmah for Men",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-lattafa-qimmah-for-men.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "عود",
+   "أرز",
+   "لافندر",
+   "مريمية",
+   "إكليل الجبل",
+   "باتشولي",
+   "فيتيفر"
+  ],
+  "pyramid": {
+   "top": [
+    "عود",
+    "أرز"
+   ],
+   "heart": [
+    "لافندر",
+    "مريمية",
+    "إكليل الجبل"
+   ],
+   "base": [
+    "باتشولي",
+    "فيتيفر"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Agarwood (Oud)",
+    "Cedar"
+   ],
+   "heart": [
+    "Lavender",
+    "Sage",
+    "Rosemary"
+   ],
+   "base": [
+    "Patchouli",
+    "Vetiver"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Lattafa Qimmah for Men من لطافة — يفتح بـعود، أرز وقلبه لافندر، مريمية، إكليل الجبل وقاعدته باتشولي، فيتيفر.",
+  "officialUrl": "https://lattafa-usa.com/products/lattafa-qimmah-for-men",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/1_51f22846-368f-4710-b74d-8e092d101f71.png?v=1756361872"
+ },
+ {
+  "id": "lattafa-qaed-al-fursan-unlimited",
+  "name": "Qaed Al Fursan Unlimited",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-qaed-al-fursan-unlimited.jpg",
+  "price": null,
+  "sizeMl": 90,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "جوز الهند",
+   "حمضيات",
+   "أناناس",
+   "إيلنغ إيلنغ",
+   "فرانجيباني",
+   "ياسمين",
+   "فانيلا",
+   "صندل",
+   "مسك أبيض"
+  ],
+  "pyramid": {
+   "top": [
+    "جوز الهند",
+    "حمضيات",
+    "أناناس"
+   ],
+   "heart": [
+    "إيلنغ إيلنغ",
+    "فرانجيباني",
+    "ياسمين"
+   ],
+   "base": [
+    "فانيلا",
+    "صندل",
+    "مسك أبيض"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Coconut",
+    "Citrus",
+    "Pineapple"
+   ],
+   "heart": [
+    "Ylang-Ylang",
+    "Frangipani",
+    "Jasmine"
+   ],
+   "base": [
+    "Vanilla",
+    "Sandalwood",
+    "White Musk"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Qaed Al Fursan Unlimited من لطافة — يفتح بـجوز الهند، حمضيات، أناناس وقلبه إيلنغ إيلنغ، فرانجيباني، ياسمين وقاعدته فانيلا، صندل، مسك أبيض.",
+  "officialUrl": "https://lattafa-usa.com/products/qaed-al-fursan-unlimited-1",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/1_17a352a1-63bf-4da9-8d37-34b8736451b3.png?v=1750265544"
  }
 ];
 
