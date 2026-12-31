@@ -77,6 +77,34 @@
     return matches;
   }
 
+  /* لو أفضل مطابقة اسمها جزء من اسم عطر تاني في الكتالوج (Le Male مقابل
+     Le Male Elixir)، منفتحش الصفحة على طول: بنعرض الاتنين ونخليه يختار.
+     السبب: الموديل ساعات بيقرا «Le Male» من زجاجة إليزير (الكلمة مطبوعة
+     صغيرة)، وفتح النسخة الغلط أسوأ من اختيار واحد زيادة. */
+  function withCatalogueSiblings(matches) {
+    if (!matches || !matches.length) return matches;
+    var top = matches[0];
+    var topN = normName(top.p.name);
+    if (!topN) return matches;
+    var seen = {};
+    for (var i = 0; i < matches.length; i++) seen[String(matches[i].p.id)] = 1;
+    var all = window.PERFUMES || [];
+    var siblings = [];
+    for (var j = 0; j < all.length; j++) {
+      var p = all[j];
+      if (!p || seen[String(p.id)]) continue;
+      var n = normName(p.name);
+      if (n.length > topN.length && n.indexOf(topN + " ") === 0) siblings.push(p);
+    }
+    if (!siblings.length) return matches;
+    siblings.sort(function (a, b) { return normName(a.name).length - normName(b.name).length; });
+    top.score = Math.min(top.score, 0.79);
+    for (var k = 0; k < siblings.length && matches.length < 4; k++) {
+      matches.push({ p: siblings[k], score: 0.7 });
+    }
+    return matches;
+  }
+
   function read(opts) {
     if (opts.render) opts.render("");
     if (opts.status) opts.status("بنقرا الصورة على السيرفر…", 0.3);
@@ -129,7 +157,7 @@
           if (opts.status) opts.status("");
           if (opts.finish) {
             opts.finish(
-              { raw: body.text || "", matches: demoteSiblings(toMatches(body.matches)), conf: 100 },
+              { raw: body.text || "", matches: withCatalogueSiblings(demoteSiblings(toMatches(body.matches))), conf: 100 },
               opts.usedCrop,
               opts.side
             );
