@@ -51,6 +51,32 @@
     return out;
   }
 
+  function normName(v) {
+    return String(v || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\u0600-\u06ff]+/g, " ")
+      .trim();
+  }
+
+  /* لو أفضل مطابقة اسمها جزء من اسم عطر تاني (Le Male مقابل Le Male Elixir)
+     ومطابقة التاني قريبة منها، منفتحش صفحة على طول — نعرض الاختيارات.
+     السبب: لو الموديل مقراش كلمة «Elixir» من الليبل، أحسن نعرض الاتنين
+     بدل ما نفتح النسخة الغلط. */
+  function demoteSiblings(matches) {
+    if (!matches || matches.length < 2) return matches;
+    var top = matches[0];
+    var topN = normName(top.p.name);
+    if (!topN) return matches;
+    for (var i = 1; i < matches.length; i++) {
+      var otherN = normName(matches[i].p.name);
+      if (otherN.indexOf(topN + " ") === 0 && matches[i].score >= top.score - 0.25) {
+        top.score = Math.min(top.score, 0.79);
+        break;
+      }
+    }
+    return matches;
+  }
+
   function read(opts) {
     if (opts.render) opts.render("");
     if (opts.status) opts.status("بنقرا الصورة على السيرفر…", 0.3);
@@ -103,7 +129,7 @@
           if (opts.status) opts.status("");
           if (opts.finish) {
             opts.finish(
-              { raw: body.text || "", matches: toMatches(body.matches), conf: 100 },
+              { raw: body.text || "", matches: demoteSiblings(toMatches(body.matches)), conf: 100 },
               opts.usedCrop,
               opts.side
             );
