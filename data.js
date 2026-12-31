@@ -28053,6 +28053,3892 @@ window.PERFUMES = [
   "description": "Mirsaal With Love من أفنان — يفتح بـزعفران، ياسمين، كراميل وقلبه أخشاب، عود، عنبر رمادي وقاعدته خشب عنبري، خشب الأرز، مسك.",
   "officialUrl": "https://afnan.com/products/mirsaal-with-love",
   "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Mirsaal-Love-Product-01.jpg?v=1727708080"
+ },
+ {
+  "id": "afnan-stardust",
+  "name": "Stardust",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/afnan-stardust.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "ماندرين",
+   "جريب فروت",
+   "برتقال",
+   "ألدهيدات",
+   "كراميل",
+   "قرفة",
+   "كونياك",
+   "أخشاب",
+   "عنبر",
+   "صندل",
+   "مُرّ",
+   "تونكا",
+   "بلوط",
+   "مسك"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "ماندرين",
+    "جريب فروت",
+    "برتقال",
+    "ألدهيدات"
+   ],
+   "heart": [
+    "كراميل",
+    "قرفة",
+    "كونياك"
+   ],
+   "base": [
+    "أخشاب",
+    "عنبر",
+    "صندل",
+    "مُرّ",
+    "تونكا",
+    "بلوط",
+    "مسك"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Mandarin",
+    "Grapefruit",
+    "Orange",
+    "Aldehydes"
+   ],
+   "heart": [
+    "Caramel",
+    "Cinnamon",
+    "Cognac"
+   ],
+   "base": [
+    "Wood",
+    "Amber",
+    "Sandalwood",
+    "Myrrh",
+    "Tonka beans",
+    "Oak",
+    "Musk"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Stardust من أفنان — يفتح بـبرغموت، ماندرين، جريب فروت وقلبه كراميل، قرفة، كونياك وقاعدته أخشاب، عنبر، صندل.",
+  "officialUrl": "https://afnan.com/products/stardust",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Stardust_-_1_Co_3.png?v=1790066512"
+ },
+ {
+  "id": "afnan-9pm-night-out",
+  "name": "9PM Night Out",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/afnan-9pm-night-out.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "فاكهة التنين",
+   "برغموت",
+   "كونياك",
+   "لافندر",
+   "تفاح",
+   "حبهان",
+   "ماهونيال",
+   "شامواه",
+   "توفي",
+   "أرز",
+   "تونكا",
+   "أكيغالاوود",
+   "أمبروفيكس",
+   "باتشولي"
+  ],
+  "pyramid": {
+   "top": [
+    "فاكهة التنين",
+    "برغموت",
+    "كونياك",
+    "لافندر",
+    "تفاح"
+   ],
+   "heart": [
+    "حبهان",
+    "ماهونيال",
+    "شامواه",
+    "توفي",
+    "أرز"
+   ],
+   "base": [
+    "تونكا",
+    "أكيغالاوود",
+    "أمبروفيكس",
+    "باتشولي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Dragon Fruit",
+    "Bergamot",
+    "Cognac",
+    "Lavender",
+    "Apple"
+   ],
+   "heart": [
+    "Cardamom",
+    "Mahonial",
+    "Suede",
+    "Toffee",
+    "Cedar"
+   ],
+   "base": [
+    "Tonka Bean",
+    "Akigalawood",
+    "Ambrofix",
+    "Patchouli"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "9PM Night Out من أفنان — يفتح بـفاكهة التنين، برغموت، كونياك وقلبه حبهان، ماهونيال، شامواه وقاعدته تونكا، أكيغالاوود، أمبروفيكس.",
+  "officialUrl": "https://afnan.com/products/9pm-night-out",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/72.png?v=1768480402"
+ },
+ {
+  "id": "afnan-lynked-freedom",
+  "name": "Lynked Freedom",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-lynked-freedom.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "جريب فروت",
+   "مريمية",
+   "لافندر",
+   "حبهان",
+   "عرعر",
+   "فيتيفر",
+   "شرقي",
+   "كراميل"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "جريب فروت",
+    "مريمية"
+   ],
+   "heart": [
+    "لافندر",
+    "حبهان",
+    "عرعر"
+   ],
+   "base": [
+    "فيتيفر",
+    "شرقي",
+    "كراميل"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Grapefruit",
+    "Sage"
+   ],
+   "heart": [
+    "Lavender",
+    "Cardamome",
+    "Juniper Berry"
+   ],
+   "base": [
+    "Vetiver",
+    "Oriental",
+    "Caramel"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Lynked Freedom من أفنان — يفتح بـبرغموت، جريب فروت، مريمية وقلبه لافندر، حبهان، عرعر وقاعدته فيتيفر، شرقي، كراميل.",
+  "officialUrl": "https://afnan.com/products/lynked-freedom",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Lynke-freedom-1.png?v=1763975493"
+ },
+ {
+  "id": "afnan-lynked-forever",
+  "name": "Lynked Forever",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-lynked-forever.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "ماندرين",
+   "توت",
+   "غاردينيا",
+   "مسك الروم",
+   "إيلنغ إيلنغ",
+   "جوز الهند",
+   "صندل",
+   "مسك",
+   "أخشاب جافة"
+  ],
+  "pyramid": {
+   "top": [
+    "ماندرين",
+    "توت"
+   ],
+   "heart": [
+    "غاردينيا",
+    "مسك الروم",
+    "إيلنغ إيلنغ"
+   ],
+   "base": [
+    "جوز الهند",
+    "صندل",
+    "مسك",
+    "أخشاب جافة"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Mandarin",
+    "Berries"
+   ],
+   "heart": [
+    "Gardenia",
+    "Tuberose",
+    "Ylang"
+   ],
+   "base": [
+    "Coconut",
+    "Sandalwood",
+    "Musk",
+    "Dry woods"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Lynked Forever من أفنان — يفتح بـماندرين، توت وقلبه غاردينيا، مسك الروم، إيلنغ إيلنغ وقاعدته جوز الهند، صندل، مسك.",
+  "officialUrl": "https://afnan.com/products/lynked-forever",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Lynked-forever-2.png?v=1763975491"
+ },
+ {
+  "id": "afnan-turathi-electric",
+  "name": "Turathi Electric",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-turathi-electric.jpg",
+  "price": null,
+  "sizeMl": 90,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "جريب فروت وردي",
+   "كمثرى",
+   "ماندرين",
+   "تفاح",
+   "خشب الأرز",
+   "زهر البرتقال",
+   "فانيلا",
+   "عنبر جاف",
+   "مسك",
+   "أمبروكسان"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "جريب فروت وردي",
+    "كمثرى",
+    "ماندرين"
+   ],
+   "heart": [
+    "تفاح",
+    "خشب الأرز",
+    "زهر البرتقال"
+   ],
+   "base": [
+    "فانيلا",
+    "عنبر جاف",
+    "مسك",
+    "أمبروكسان"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Pink Grapefruit",
+    "Pear",
+    "Mandarin Orange"
+   ],
+   "heart": [
+    "Apple",
+    "Cedarwood",
+    "Orange Blossom"
+   ],
+   "base": [
+    "Vanilla",
+    "Amber Dry",
+    "Musk",
+    "Ambroxan"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Turathi Electric من أفنان — يفتح بـبرغموت، جريب فروت وردي، كمثرى وقلبه تفاح، خشب الأرز، زهر البرتقال وقاعدته فانيلا، عنبر جاف، مسك.",
+  "officialUrl": "https://afnan.com/products/turathi-electric",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/TurathiElectric.png?v=1744872863"
+ },
+ {
+  "id": "afnan-rare-reef",
+  "name": "Rare Reef",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/afnan-rare-reef.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "كشمش أسود",
+   "برتقال",
+   "أترج",
+   "نعناع",
+   "كزبرة",
+   "جريب فروت",
+   "مشمش",
+   "ريحان",
+   "ورد",
+   "ورق البنفسج",
+   "تين",
+   "تمر",
+   "أمبرِيت",
+   "خشب عنبري"
+  ],
+  "pyramid": {
+   "top": [
+    "كشمش أسود",
+    "برتقال",
+    "أترج",
+    "نعناع",
+    "كزبرة",
+    "جريب فروت"
+   ],
+   "heart": [
+    "مشمش",
+    "ريحان",
+    "ورد",
+    "ورق البنفسج"
+   ],
+   "base": [
+    "تين",
+    "تمر",
+    "أمبرِيت",
+    "خشب عنبري"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Black currant",
+    "Orange",
+    "Citron",
+    "Mint",
+    "Coriander",
+    "Grapefruit "
+   ],
+   "heart": [
+    "Apricot",
+    "Basil",
+    "Rose",
+    "Violet Leaf "
+   ],
+   "base": [
+    "Fig",
+    "Dates",
+    "Ambrette",
+    "Amberwood"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Rare Reef من أفنان — يفتح بـكشمش أسود، برتقال، أترج وقلبه مشمش، ريحان، ورد وقاعدته تين، تمر، أمبرِيت.",
+  "officialUrl": "https://afnan.com/products/rare-reef",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Rare_Reef_1.png?v=1746801626"
+ },
+ {
+  "id": "afnan-delicious-bouquet",
+  "name": "Delicious Bouquet",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-delicious-bouquet.jpg",
+  "price": null,
+  "sizeMl": 80,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "ليمون",
+   "فانيلا",
+   "زهور بيضاء",
+   "برغموت",
+   "زهر البرتقال",
+   "سكر",
+   "روم",
+   "بانا كوتا",
+   "عسل",
+   "تونكا",
+   "مسك",
+   "كراميل"
+  ],
+  "pyramid": {
+   "top": [
+    "ليمون",
+    "فانيلا",
+    "زهور بيضاء",
+    "برغموت"
+   ],
+   "heart": [
+    "زهر البرتقال",
+    "سكر",
+    "روم",
+    "بانا كوتا",
+    "عسل"
+   ],
+   "base": [
+    "تونكا",
+    "مسك",
+    "كراميل",
+    "فانيلا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Lemon",
+    "Vanilla",
+    "White Floral",
+    "Bergamot"
+   ],
+   "heart": [
+    "Orange Blossom",
+    "Sugar",
+    "Rum",
+    "Panna cotta",
+    "  Honey"
+   ],
+   "base": [
+    "Tonka Beans",
+    "Musk",
+    "Caramel",
+    "Vanilla"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Delicious Bouquet من أفنان — يفتح بـليمون، فانيلا، زهور بيضاء وقلبه زهر البرتقال، سكر، روم وقاعدته تونكا، مسك، كراميل.",
+  "officialUrl": "https://afnan.com/products/delicious-bouquet",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/DELICIOUSBOUQUET.png?v=1744117913"
+ },
+ {
+  "id": "afnan-inara-white",
+  "name": "Inara White",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-inara-white.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "فاكهي",
+   "ياسمين",
+   "خشب الأرز",
+   "فانيلا",
+   "خشبي",
+   "عنبر"
+  ],
+  "pyramid": {
+   "top": [
+    "فاكهي",
+    "ياسمين"
+   ],
+   "heart": [
+    "خشب الأرز",
+    "فانيلا"
+   ],
+   "base": [
+    "خشبي",
+    "عنبر"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Fruity",
+    "Jasmine"
+   ],
+   "heart": [
+    "Cedarwood",
+    "Vanilla"
+   ],
+   "base": [
+    "Woody",
+    "Amber"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Inara White من أفنان — يفتح بـفاكهي، ياسمين وقلبه خشب الأرز، فانيلا وقاعدته خشبي، عنبر.",
+  "officialUrl": "https://afnan.com/products/inara-white",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Inara-White-Product-01.jpg?v=1727708364"
+ },
+ {
+  "id": "afnan-kiaana-angel",
+  "name": "Kiaana Angel",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-kiaana-angel.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "جيلاتو الفستق",
+   "برغموت إيطالي",
+   "ياسمين",
+   "توت العليق",
+   "خوخ أبيض",
+   "كمثرى",
+   "خشب الأرز",
+   "صندل",
+   "تونكا"
+  ],
+  "pyramid": {
+   "top": [
+    "جيلاتو الفستق",
+    "برغموت إيطالي"
+   ],
+   "heart": [
+    "ياسمين",
+    "توت العليق",
+    "خوخ أبيض",
+    "كمثرى"
+   ],
+   "base": [
+    "خشب الأرز",
+    "صندل",
+    "تونكا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Pistachio Gelato",
+    "Italian Bergamot"
+   ],
+   "heart": [
+    "Jasmine",
+    "Raspberry",
+    "White Peach",
+    "Pear"
+   ],
+   "base": [
+    "Cedarwood",
+    "Sandalwood",
+    "Tonka"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Kiaana Angel من أفنان — يفتح بـجيلاتو الفستق، برغموت إيطالي وقلبه ياسمين، توت العليق، خوخ أبيض وقاعدته خشب الأرز، صندل، تونكا.",
+  "officialUrl": "https://afnan.com/products/kiaana-angel",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/KiaanaAngelFrontGray.png?v=1729756434"
+ },
+ {
+  "id": "afnan-silver-musk",
+  "name": "Silver Musk",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-silver-musk.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "مسك",
+   "بودرة"
+  ],
+  "pyramid": {
+   "top": [
+    "مسك"
+   ],
+   "heart": [
+    "مسك"
+   ],
+   "base": [
+    "مسك",
+    "بودرة"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Musk"
+   ],
+   "heart": [
+    "M usk"
+   ],
+   "base": [
+    "Musk",
+    "Powder"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Silver Musk من أفنان — يفتح بـمسك وقلبه مسك وقاعدته مسك، بودرة.",
+  "officialUrl": "https://afnan.com/products/musk-silver",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Silver-Musk.jpg?v=1728127401"
+ },
+ {
+  "id": "afnan-tasneem",
+  "name": "Tasneem",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-tasneem.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "زهر الخوخ",
+   "مسك",
+   "حلو",
+   "عنبر",
+   "مسكي",
+   "فانيلا"
+  ],
+  "pyramid": {
+   "top": [
+    "زهر الخوخ",
+    "مسك"
+   ],
+   "heart": [
+    "حلو",
+    "عنبر"
+   ],
+   "base": [
+    "مسكي",
+    "فانيلا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Peach Blossom",
+    "Musk"
+   ],
+   "heart": [
+    "Sweet",
+    "Amber"
+   ],
+   "base": [
+    "Musky",
+    "Vanilla"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Tasneem من أفنان — يفتح بـزهر الخوخ، مسك وقلبه حلو، عنبر وقاعدته مسكي، فانيلا.",
+  "officialUrl": "https://afnan.com/products/tasneem",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Tasneem-01.jpg?v=1728127397"
+ },
+ {
+  "id": "afnan-zabarjad",
+  "name": "Zabarjad",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-zabarjad.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "منعش",
+   "حلو",
+   "عنبر",
+   "خوخ",
+   "خشبي",
+   "مسكي",
+   "عسل",
+   "بودرة",
+   "خشب الأرز"
+  ],
+  "pyramid": {
+   "top": [
+    "منعش",
+    "حلو",
+    "عنبر"
+   ],
+   "heart": [
+    "خوخ",
+    "خشبي",
+    "مسكي"
+   ],
+   "base": [
+    "عسل",
+    "بودرة",
+    "خشب الأرز"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Fresh",
+    "Sweet",
+    "Amber"
+   ],
+   "heart": [
+    "Peach",
+    "Woody",
+    "Musky"
+   ],
+   "base": [
+    "Honey",
+    "Powder",
+    "Cedarwood    "
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Zabarjad من أفنان — يفتح بـمنعش، حلو، عنبر وقلبه خوخ، خشبي، مسكي وقاعدته عسل، بودرة، خشب الأرز.",
+  "officialUrl": "https://afnan.com/products/zarberjad",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Zabarjad-Product-01.jpg?v=1728127393"
+ },
+ {
+  "id": "afnan-ward-al-usshaq",
+  "name": "Ward Al Usshaq",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-ward-al-usshaq.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "فاكهي",
+   "حلو",
+   "عنبر",
+   "ياسمين",
+   "مسك",
+   "زهري"
+  ],
+  "pyramid": {
+   "top": [
+    "فاكهي",
+    "حلو"
+   ],
+   "heart": [
+    "عنبر",
+    "ياسمين"
+   ],
+   "base": [
+    "مسك",
+    "زهري"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Fruity",
+    "Sweet"
+   ],
+   "heart": [
+    "Amber",
+    "Jasmine"
+   ],
+   "base": [
+    "Musk",
+    "Floral"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Ward Al Usshaq من أفنان — يفتح بـفاكهي، حلو وقلبه عنبر، ياسمين وقاعدته مسك، زهري.",
+  "officialUrl": "https://afnan.com/products/wardat-al-ushaq",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Wardat-Al-Ushaq-01.jpg?v=1728127390"
+ },
+ {
+  "id": "afnan-adwaa-al-sharq",
+  "name": "Adwaa Al Sharq",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-adwaa-al-sharq.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "زعفران",
+   "ياسمين",
+   "كراميل",
+   "خشب عنبري",
+   "عنبر رمادي",
+   "مسك",
+   "راتنج الصنوبر",
+   "أرز"
+  ],
+  "pyramid": {
+   "top": [
+    "زعفران",
+    "ياسمين",
+    "كراميل"
+   ],
+   "heart": [
+    "خشب عنبري",
+    "عنبر رمادي",
+    "مسك"
+   ],
+   "base": [
+    "راتنج الصنوبر",
+    "أرز",
+    "مسك"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Saffron",
+    "Jasmine",
+    "Caramel"
+   ],
+   "heart": [
+    "Amberwood",
+    "Ambergris",
+    "Musk"
+   ],
+   "base": [
+    "Fir Resin",
+    "Cedar",
+    "Musk "
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Adwaa Al Sharq من أفنان — يفتح بـزعفران، ياسمين، كراميل وقلبه خشب عنبري، عنبر رمادي، مسك وقاعدته راتنج الصنوبر، أرز، مسك.",
+  "officialUrl": "https://afnan.com/products/adwaa-al-sharq",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Adwaa-Al-Sharq-Product-01.jpg?v=1728127380"
+ },
+ {
+  "id": "afnan-dehn-al-oudh-abiyad",
+  "name": "Dehn Al Oudh Abiyad",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-dehn-al-oudh-abiyad.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "قرفة",
+   "مسك",
+   "خشب الأرز",
+   "فانيلا",
+   "عرعر",
+   "حلو"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "قرفة",
+    "مسك"
+   ],
+   "heart": [
+    "خشب الأرز",
+    "فانيلا",
+    "مسك"
+   ],
+   "base": [
+    "عرعر",
+    "حلو"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Cinnamon",
+    "Musk"
+   ],
+   "heart": [
+    "Cedarwood",
+    "Vanilla",
+    "Musk"
+   ],
+   "base": [
+    "Juniper",
+    "Sweet"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Dehn Al Oudh Abiyad من أفنان — يفتح بـبرغموت، قرفة، مسك وقلبه خشب الأرز، فانيلا، مسك وقاعدته عرعر، حلو.",
+  "officialUrl": "https://afnan.com/products/dehn-al-oudh-abiyad-1",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Abiyad-Dehn-Al-Oudh-CPO-Product-01.jpg?v=1728127373"
+ },
+ {
+  "id": "afnan-abiyad-mukhallat",
+  "name": "Abiyad Mukhallat",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-abiyad-mukhallat.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "زعفران",
+   "أخشاب",
+   "عنبر",
+   "مسك",
+   "ورد",
+   "بخور",
+   "حلو",
+   "عود"
+  ],
+  "pyramid": {
+   "top": [
+    "زعفران",
+    "أخشاب",
+    "عنبر"
+   ],
+   "heart": [
+    "مسك",
+    "ورد",
+    "بخور"
+   ],
+   "base": [
+    "حلو",
+    "عود"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Saffron",
+    "Wood",
+    "Amber"
+   ],
+   "heart": [
+    "Musk",
+    "Rose",
+    "Incense"
+   ],
+   "base": [
+    "Sweet",
+    "Oud"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Abiyad Mukhallat من أفنان — يفتح بـزعفران، أخشاب، عنبر وقلبه مسك، ورد، بخور وقاعدته حلو، عود.",
+  "officialUrl": "https://afnan.com/products/mukhallat-abiyad",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/ABIYAD-Mukhallat-01.jpg?v=1728127367"
+ },
+ {
+  "id": "afnan-abiyad-musk",
+  "name": "Abiyad Musk",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-abiyad-musk.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "ورد",
+   "مسكي",
+   "بلسمي",
+   "بودرة",
+   "مسك",
+   "صندل"
+  ],
+  "pyramid": {
+   "top": [
+    "ورد",
+    "مسكي"
+   ],
+   "heart": [
+    "مسكي",
+    "بلسمي",
+    "بودرة"
+   ],
+   "base": [
+    "مسك",
+    "صندل"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Rose",
+    "Musky"
+   ],
+   "heart": [
+    "Musky",
+    "Balsamic",
+    "Powder"
+   ],
+   "base": [
+    "Musk",
+    "Sandalwood"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Abiyad Musk من أفنان — يفتح بـورد، مسكي وقلبه مسكي، بلسمي، بودرة وقاعدته مسك، صندل.",
+  "officialUrl": "https://afnan.com/products/musk-abiyad-cpo",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Abiyad-Musk-CPO-Product-01.jpg?v=1728127363"
+ },
+ {
+  "id": "afnan-abiyad-sandal",
+  "name": "Abiyad Sandal",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-abiyad-sandal.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "صندل",
+   "بلسمي",
+   "عنبر",
+   "أروماتي",
+   "بودرة"
+  ],
+  "pyramid": {
+   "top": [
+    "صندل",
+    "بلسمي"
+   ],
+   "heart": [
+    "عنبر",
+    "أروماتي"
+   ],
+   "base": [
+    "صندل",
+    "بودرة"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Sandalwood",
+    "Balsamic"
+   ],
+   "heart": [
+    "Amber",
+    "Aromatic"
+   ],
+   "base": [
+    "Sandalwood",
+    "Powder"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Abiyad Sandal من أفنان — يفتح بـصندل، بلسمي وقلبه عنبر، أروماتي وقاعدته صندل، بودرة.",
+  "officialUrl": "https://afnan.com/products/sandal-abiyad",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Abiyad-Sandal-CPO-Product-01.jpg?v=1728127360"
+ },
+ {
+  "id": "afnan-souvenir-blooming-bliss",
+  "name": "Souvenir Blooming Bliss",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-souvenir-blooming-bliss.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "فانيلا",
+   "جوز الهند",
+   "بالو سانتو",
+   "كراميل",
+   "مسك أبيض",
+   "صندل"
+  ],
+  "pyramid": {
+   "top": [
+    "فانيلا"
+   ],
+   "heart": [
+    "جوز الهند",
+    "بالو سانتو",
+    "كراميل"
+   ],
+   "base": [
+    "مسك أبيض",
+    "صندل"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Vanilla"
+   ],
+   "heart": [
+    "Coconut",
+    "Palo Santo",
+    "Caramel"
+   ],
+   "base": [
+    "White Musk",
+    "Sandalwood"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Souvenir Blooming Bliss من أفنان — يفتح بـفانيلا وقلبه جوز الهند، بالو سانتو، كراميل وقاعدته مسك أبيض، صندل.",
+  "officialUrl": "https://afnan.com/products/souvenir-blooming-bliss",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/BloomingBlissfront.png?v=1727708983"
+ },
+ {
+  "id": "afnan-cherry-bouquet",
+  "name": "Cherry Bouquet",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-cherry-bouquet.jpg",
+  "price": null,
+  "sizeMl": 80,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "كرز أسود",
+   "ليكيور الكرز",
+   "لوز",
+   "كرز حامض",
+   "برقوق",
+   "ورد دمشقي",
+   "ياسمين سامباك",
+   "توت العليق",
+   "قرنفل",
+   "أرز",
+   "باتشولي",
+   "فيتيفر",
+   "فانيلا"
+  ],
+  "pyramid": {
+   "top": [
+    "كرز أسود",
+    "ليكيور الكرز",
+    "لوز",
+    "كرز حامض"
+   ],
+   "heart": [
+    "برقوق",
+    "ورد دمشقي",
+    "ياسمين سامباك",
+    "توت العليق"
+   ],
+   "base": [
+    "قرنفل",
+    "أرز",
+    "باتشولي",
+    "فيتيفر",
+    "فانيلا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Black Cherry",
+    "Cherry Liqueur",
+    "Almond",
+    "Sour Cherry"
+   ],
+   "heart": [
+    "Plum",
+    "Damask Rose",
+    "Jasmine Sambac",
+    "Raspberry"
+   ],
+   "base": [
+    "Cloves",
+    "Cedar",
+    "Patchouli",
+    "Vetiver",
+    "Vanilla"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Cherry Bouquet من أفنان — يفتح بـكرز أسود، ليكيور الكرز، لوز وقلبه برقوق، ورد دمشقي، ياسمين سامباك وقاعدته قرنفل، أرز، باتشولي.",
+  "officialUrl": "https://afnan.com/products/cherry-bouquet",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/CherryBouquetFront.png?v=1727708962"
+ },
+ {
+  "id": "afnan-supremacy-not-only-intense-luxury-collection",
+  "name": "Supremacy Not Only Intense - Luxury Collection",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/afnan-supremacy-not-only-intense-luxury-collection.jpg",
+  "price": null,
+  "sizeMl": 150,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "تفاح",
+   "كشمش أسود",
+   "لافندر",
+   "باتشولي",
+   "طحلب البلوط",
+   "زعفران",
+   "مسك",
+   "عنبر رمادي"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "تفاح",
+    "كشمش أسود"
+   ],
+   "heart": [
+    "لافندر",
+    "باتشولي",
+    "طحلب البلوط"
+   ],
+   "base": [
+    "زعفران",
+    "مسك",
+    "عنبر رمادي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Apple",
+    "Black Currant"
+   ],
+   "heart": [
+    "Lavender",
+    "Patchouli",
+    "Oak Moss"
+   ],
+   "base": [
+    "Saffron",
+    "Musk",
+    "Ambergris"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Supremacy Not Only Intense - Luxury Collection من أفنان — يفتح بـبرغموت، تفاح، كشمش أسود وقلبه لافندر، باتشولي، طحلب البلوط وقاعدته زعفران، مسك، عنبر رمادي.",
+  "officialUrl": "https://afnan.com/products/supremacy-not-only-intense-luxury-collection-150-ml",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/SupremacyIntenseFront_915b8ec0-5095-4040-8544-18547c50ed2a.png?v=1727708940"
+ },
+ {
+  "id": "afnan-supremacy-in-oud-luxury-collection-150ml",
+  "name": "Supremacy In Oud -  Luxury Collection - 150Ml",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/afnan-supremacy-in-oud-luxury-collection-150ml.jpg",
+  "price": null,
+  "sizeMl": 150,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "زعفران",
+   "لافندر",
+   "جوزة الطيب",
+   "عود",
+   "حلو",
+   "مسك",
+   "باتشولي"
+  ],
+  "pyramid": {
+   "top": [
+    "زعفران",
+    "لافندر",
+    "جوزة الطيب"
+   ],
+   "heart": [
+    "عود",
+    "حلو"
+   ],
+   "base": [
+    "مسك",
+    "باتشولي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Saffron",
+    "Lavender",
+    "Nutmeg"
+   ],
+   "heart": [
+    "Agarwood",
+    "Sweet"
+   ],
+   "base": [
+    "Musk",
+    "Patchouli"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Supremacy In Oud -  Luxury Collection - 150Ml من أفنان — يفتح بـزعفران، لافندر، جوزة الطيب وقلبه عود، حلو وقاعدته مسك، باتشولي.",
+  "officialUrl": "https://afnan.com/products/supremacy-in-oud-luxury-collection-150ml",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/SupremacyInOudFront.png?v=1727708952"
+ },
+ {
+  "id": "afnan-supremacy-tapis-rouge",
+  "name": "Supremacy Tapis Rouge",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-supremacy-tapis-rouge.jpg",
+  "price": null,
+  "sizeMl": 90,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "كرز أسود",
+   "خوخ أبيض",
+   "ليتشي",
+   "برقوق",
+   "ورد",
+   "ماهونيا",
+   "ياسمين",
+   "قرنفل",
+   "فيتيفر",
+   "فاوانيا"
+  ],
+  "pyramid": {
+   "top": [
+    "كرز أسود",
+    "خوخ أبيض",
+    "ليتشي"
+   ],
+   "heart": [
+    "برقوق",
+    "ورد",
+    "ماهونيا",
+    "ياسمين"
+   ],
+   "base": [
+    "قرنفل",
+    "فيتيفر",
+    "فاوانيا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Black Cherry",
+    "White Peach",
+    "Litchi"
+   ],
+   "heart": [
+    "Plum",
+    "Rose",
+    "Mahonia",
+    "Jasmine"
+   ],
+   "base": [
+    "Cloves",
+    "Vetiver",
+    "Peony"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Supremacy Tapis Rouge من أفنان — يفتح بـكرز أسود، خوخ أبيض، ليتشي وقلبه برقوق، ورد، ماهونيا وقاعدته قرنفل، فيتيفر، فاوانيا.",
+  "officialUrl": "https://afnan.com/products/supremacy-tapis-rouge",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/TapisRogueFront_e3fc4b34-b3c0-4911-99e3-df8ebec88313.png?v=1727708904"
+ },
+ {
+  "id": "afnan-portrait-revival",
+  "name": "Portrait Revival",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-portrait-revival.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "قرفة",
+   "عسل",
+   "زعفران",
+   "بخور",
+   "تونكا",
+   "بلوط",
+   "برالين",
+   "تمر",
+   "صندل",
+   "كراميل",
+   "شوكولاتة داكنة"
+  ],
+  "pyramid": {
+   "top": [
+    "قرفة",
+    "عسل",
+    "زعفران",
+    "بخور"
+   ],
+   "heart": [
+    "تونكا",
+    "بلوط",
+    "برالين"
+   ],
+   "base": [
+    "تمر",
+    "صندل",
+    "كراميل",
+    "شوكولاتة داكنة"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Cinnamon",
+    "Honey",
+    "Saffron",
+    "Incense"
+   ],
+   "heart": [
+    "Tonka Bean",
+    "Oak",
+    "Praline"
+   ],
+   "base": [
+    "Dates",
+    "Sandalwood",
+    "Caramel",
+    "Dark Chocolate"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Portrait Revival من أفنان — يفتح بـقرفة، عسل، زعفران وقلبه تونكا، بلوط، برالين وقاعدته تمر، صندل، كراميل.",
+  "officialUrl": "https://afnan.com/products/portrait-revival",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/RevivalFront_1d9bd3a1-0ae0-4bcd-b9a5-73697febb2c2.png?v=1727708866"
+ },
+ {
+  "id": "afnan-portrait-abstract",
+  "name": "Portrait Abstract",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-portrait-abstract.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "فيتيفر",
+   "راوند",
+   "بخور",
+   "ورد",
+   "تونكا",
+   "صندل",
+   "جلد",
+   "خشب الأرز",
+   "عنبر"
+  ],
+  "pyramid": {
+   "top": [
+    "فيتيفر",
+    "راوند",
+    "بخور"
+   ],
+   "heart": [
+    "ورد",
+    "تونكا"
+   ],
+   "base": [
+    "صندل",
+    "جلد",
+    "خشب الأرز",
+    "عنبر"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Vetiver",
+    "Rhubarb",
+    "Incense"
+   ],
+   "heart": [
+    "Rose",
+    "Tonka Bean"
+   ],
+   "base": [
+    "Sandalwood",
+    "Leather",
+    "Cedarwood",
+    "Amber"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Portrait Abstract من أفنان — يفتح بـفيتيفر، راوند، بخور وقلبه ورد، تونكا وقاعدته صندل، جلد، خشب الأرز.",
+  "officialUrl": "https://afnan.com/products/portrait-abstract",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/AbstractFront_dfa9f596-1f77-4bfb-8d5a-c4eb2c342827.png?v=1727708851"
+ },
+ {
+  "id": "afnan-oud-rising",
+  "name": "Oud Rising",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-oud-rising.jpg",
+  "price": null,
+  "sizeMl": 80,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "عود",
+   "سرو",
+   "زهر البرتقال",
+   "خشب الورد البرازيلي",
+   "حبهان",
+   "عنبر",
+   "فيتيفر",
+   "مسك",
+   "تونكا"
+  ],
+  "pyramid": {
+   "top": [
+    "عود",
+    "سرو",
+    "زهر البرتقال"
+   ],
+   "heart": [
+    "خشب الورد البرازيلي",
+    "حبهان",
+    "عنبر"
+   ],
+   "base": [
+    "فيتيفر",
+    "مسك",
+    "تونكا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Agarwood",
+    "Cypress",
+    "Orange Blossom"
+   ],
+   "heart": [
+    "Brazilian Rosewood",
+    "Cardamom",
+    "Amber"
+   ],
+   "base": [
+    "Vetiver",
+    "Musk",
+    "Tonka Bean"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Oud Rising من أفنان — يفتح بـعود، سرو، زهر البرتقال وقلبه خشب الورد البرازيلي، حبهان، عنبر وقاعدته فيتيفر، مسك، تونكا.",
+  "officialUrl": "https://afnan.com/products/oud-rising",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/OudRisingFront_e9e320b1-415e-4bed-991a-0725916ad465.png?v=1727708879"
+ },
+ {
+  "id": "afnan-mystique-bouquet",
+  "name": "Mystique Bouquet",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-mystique-bouquet.jpg",
+  "price": null,
+  "sizeMl": 80,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "خوخ أبيض",
+   "ماندرين",
+   "برغموت",
+   "ليتشي",
+   "زهر البرتقال",
+   "فيتيفر",
+   "ماهونيا",
+   "فاوانيا",
+   "أمبروكسان",
+   "مسك",
+   "فانيلا",
+   "طحلب البلوط"
+  ],
+  "pyramid": {
+   "top": [
+    "خوخ أبيض",
+    "ماندرين",
+    "برغموت",
+    "ليتشي"
+   ],
+   "heart": [
+    "زهر البرتقال",
+    "فيتيفر",
+    "ماهونيا",
+    "فاوانيا"
+   ],
+   "base": [
+    "أمبروكسان",
+    "مسك",
+    "فانيلا",
+    "طحلب البلوط"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "White Peach",
+    "Mandarin Orange",
+    "Bergamot",
+    "Litchi"
+   ],
+   "heart": [
+    "Orange Blossom",
+    "Vetiver",
+    "Mahonia",
+    "Peony"
+   ],
+   "base": [
+    "Ambroxan",
+    "Musk",
+    "Vanilla",
+    "Oak Moss"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Mystique Bouquet من أفنان — يفتح بـخوخ أبيض، ماندرين، برغموت وقلبه زهر البرتقال، فيتيفر، ماهونيا وقاعدته أمبروكسان، مسك، فانيلا.",
+  "officialUrl": "https://afnan.com/products/mystique-bouquet",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/MystiqueBouquetfront.png?v=1727708890"
+ },
+ {
+  "id": "afnan-rare-passion",
+  "name": "Rare Passion",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-rare-passion.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برتقال",
+   "مسك",
+   "ورد",
+   "عنبر",
+   "أخشاب",
+   "فانيلا",
+   "زهر البرتقال"
+  ],
+  "pyramid": {
+   "top": [
+    "برتقال",
+    "مسك",
+    "ورد"
+   ],
+   "heart": [
+    "عنبر",
+    "أخشاب",
+    "فانيلا"
+   ],
+   "base": [
+    "ورد",
+    "مسك",
+    "زهر البرتقال"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Orange",
+    "Musk",
+    "Rose"
+   ],
+   "heart": [
+    "Amber",
+    "Woods",
+    "Vanilla"
+   ],
+   "base": [
+    "Rose",
+    "Musk",
+    "Orange Blossom"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Rare Passion من أفنان — يفتح بـبرتقال، مسك، ورد وقلبه عنبر، أخشاب، فانيلا وقاعدته ورد، مسك، زهر البرتقال.",
+  "officialUrl": "https://afnan.com/products/rare-passion",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Rare_Passion.png?v=1747665089"
+ },
+ {
+  "id": "afnan-9am-pour-femme",
+  "name": "9AM - Pour Femme",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-9am-pour-femme.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "ماندرين",
+   "برغموت",
+   "جريب فروت",
+   "كشمش أسود",
+   "توت العليق",
+   "مسك",
+   "برتقال",
+   "عنبر"
+  ],
+  "pyramid": {
+   "top": [
+    "ماندرين",
+    "برغموت",
+    "جريب فروت"
+   ],
+   "heart": [
+    "كشمش أسود",
+    "توت العليق"
+   ],
+   "base": [
+    "مسك",
+    "برتقال",
+    "عنبر"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Mandarin",
+    "Bergamot",
+    "Grapefruit"
+   ],
+   "heart": [
+    "Black Currant",
+    "Raspberry"
+   ],
+   "base": [
+    "Musk",
+    "Orange",
+    "Amber"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "9AM - Pour Femme من أفنان — يفتح بـماندرين، برغموت، جريب فروت وقلبه كشمش أسود، توت العليق وقاعدته مسك، برتقال، عنبر.",
+  "officialUrl": "https://afnan.com/products/9-am-pour-femme",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/9AM-01_1.jpg?v=1727708698"
+ },
+ {
+  "id": "afnan-9pm-pour-femme",
+  "name": "9PM - Pour Femme",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-9pm-pour-femme.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "توت العليق",
+   "تفاح",
+   "بنفسج",
+   "برتقال",
+   "ورد",
+   "فاوانيا",
+   "إيريس",
+   "ياسمين",
+   "أرز",
+   "سرو",
+   "صنوبر",
+   "عنبر"
+  ],
+  "pyramid": {
+   "top": [
+    "توت العليق",
+    "تفاح",
+    "بنفسج",
+    "برتقال"
+   ],
+   "heart": [
+    "ورد",
+    "فاوانيا",
+    "إيريس",
+    "ياسمين"
+   ],
+   "base": [
+    "أرز",
+    "سرو",
+    "صنوبر",
+    "عنبر"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Raspberry",
+    "Apple",
+    "Violet",
+    "Orange"
+   ],
+   "heart": [
+    "Rose",
+    "Peony",
+    "Iris",
+    "Jasmine"
+   ],
+   "base": [
+    "Cedar",
+    "Cypress",
+    "Pine Tree",
+    "Amber"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "9PM - Pour Femme من أفنان — يفتح بـتوت العليق، تفاح، بنفسج وقلبه ورد، فاوانيا، إيريس وقاعدته أرز، سرو، صنوبر.",
+  "officialUrl": "https://afnan.com/products/9-pm-pour-femme",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/9PM-01_1.jpg?v=1727708684"
+ },
+ {
+  "id": "afnan-edict-ouddiction",
+  "name": "Edict Ouddiction",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-edict-ouddiction.jpg",
+  "price": null,
+  "sizeMl": 80,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "عود",
+   "زعفران",
+   "لافندر",
+   "برغموت",
+   "تونكا",
+   "صندل",
+   "أرز",
+   "جيرانيوم",
+   "تبغ",
+   "جلد",
+   "باتشولي",
+   "عنبر",
+   "خشب الورد البرازيلي",
+   "فيتيفر"
+  ],
+  "pyramid": {
+   "top": [
+    "عود",
+    "زعفران",
+    "لافندر",
+    "برغموت"
+   ],
+   "heart": [
+    "تونكا",
+    "صندل",
+    "أرز",
+    "جيرانيوم",
+    "تبغ"
+   ],
+   "base": [
+    "جلد",
+    "باتشولي",
+    "عنبر",
+    "خشب الورد البرازيلي",
+    "فيتيفر"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Agarwood",
+    "Saffron",
+    "Lavender",
+    "Bergamot"
+   ],
+   "heart": [
+    "Tonka Bean",
+    "Sandalwood",
+    "Cedar",
+    "Geranium",
+    "Tobacco"
+   ],
+   "base": [
+    "Leather",
+    "Patchouli",
+    "Amber",
+    "Brazilian Rosewood",
+    "Vetiver"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Edict Ouddiction من أفنان — يفتح بـعود، زعفران، لافندر وقلبه تونكا، صندل، أرز وقاعدته جلد، باتشولي، عنبر.",
+  "officialUrl": "https://afnan.com/products/edict-ouddiction",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Edict-Ouddiction-01.jpg?v=1727708664"
+ },
+ {
+  "id": "afnan-edict-amberythme",
+  "name": "Edict Amberythme",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-edict-amberythme.jpg",
+  "price": null,
+  "sizeMl": 80,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "عنبر",
+   "قرفة",
+   "تونكا",
+   "زعفران",
+   "ياسمين",
+   "فانيلا",
+   "عنبر رمادي",
+   "أرز",
+   "صندل"
+  ],
+  "pyramid": {
+   "top": [
+    "عنبر",
+    "قرفة",
+    "تونكا"
+   ],
+   "heart": [
+    "زعفران",
+    "ياسمين",
+    "فانيلا"
+   ],
+   "base": [
+    "عنبر رمادي",
+    "أرز",
+    "صندل"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Amber",
+    "Cinnamon",
+    "Tonka Bean"
+   ],
+   "heart": [
+    "Saffron",
+    "Jasmine",
+    "Vanilla"
+   ],
+   "base": [
+    "Amber Gris",
+    "Cedar",
+    "Sandalwood"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Edict Amberythme من أفنان — يفتح بـعنبر، قرفة، تونكا وقلبه زعفران، ياسمين، فانيلا وقاعدته عنبر رمادي، أرز، صندل.",
+  "officialUrl": "https://afnan.com/products/edict-amberythme",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Edict-Amberythme-01.jpg?v=1727708639"
+ },
+ {
+  "id": "afnan-historic-olmeda",
+  "name": "Historic Olmeda",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-historic-olmeda.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "فلفل وردي",
+   "حبهان",
+   "عرعر",
+   "جريب فروت",
+   "برغموت كالابريا",
+   "أرز",
+   "جوزة الطيب",
+   "ياسمين",
+   "باتشولي",
+   "تفاح",
+   "عنبر رمادي",
+   "مسك"
+  ],
+  "pyramid": {
+   "top": [
+    "فلفل وردي",
+    "حبهان",
+    "عرعر",
+    "جريب فروت"
+   ],
+   "heart": [
+    "برغموت كالابريا",
+    "أرز",
+    "جوزة الطيب",
+    "ياسمين"
+   ],
+   "base": [
+    "باتشولي",
+    "تفاح",
+    "عنبر رمادي",
+    "مسك"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Pink Pepper",
+    "Cardamom",
+    "Juniper",
+    "Grapefruit"
+   ],
+   "heart": [
+    "Calabrian Bergamot",
+    "Cedar",
+    "Nutmeg",
+    "Jasmine"
+   ],
+   "base": [
+    "Patchouli",
+    "Apple",
+    "Ambergris",
+    "Musk"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Historic Olmeda من أفنان — يفتح بـفلفل وردي، حبهان، عرعر وقلبه برغموت كالابريا، أرز، جوزة الطيب وقاعدته باتشولي، تفاح، عنبر رمادي.",
+  "officialUrl": "https://afnan.com/products/historic-olmeda",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Historic-Olmeda-01.jpg?v=1727708625"
+ },
+ {
+  "id": "afnan-tobacco-rush",
+  "name": "Tobacco Rush",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-tobacco-rush.jpg",
+  "price": null,
+  "sizeMl": 80,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "حار دافئ",
+   "تبغ",
+   "خشبي",
+   "حلو",
+   "حار منعش",
+   "لافندر",
+   "عنبر",
+   "خشب الأرز",
+   "عود"
+  ],
+  "pyramid": {
+   "top": [
+    "حار دافئ",
+    "تبغ",
+    "خشبي"
+   ],
+   "heart": [
+    "حلو",
+    "حار منعش",
+    "لافندر"
+   ],
+   "base": [
+    "عنبر",
+    "خشب الأرز",
+    "عود"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Warm Spicy",
+    "Tobacco",
+    "Woody"
+   ],
+   "heart": [
+    "Sweet",
+    "Fresh Spicy",
+    "Lavender"
+   ],
+   "base": [
+    "Amber",
+    "Cedarwood",
+    "Oud"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Tobacco Rush من أفنان — يفتح بـحار دافئ، تبغ، خشبي وقلبه حلو، حار منعش، لافندر وقاعدته عنبر، خشب الأرز، عود.",
+  "officialUrl": "https://afnan.com/products/tobacco-rush",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Tobacco-01.jpg?v=1727708596"
+ },
+ {
+  "id": "afnan-patchouli-on-fire",
+  "name": "Patchouli On Fire",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-patchouli-on-fire.jpg",
+  "price": null,
+  "sizeMl": 80,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "حار منعش",
+   "أروماتي",
+   "خشبي",
+   "باتشولي",
+   "لافندر",
+   "حمضيات",
+   "حار دافئ"
+  ],
+  "pyramid": {
+   "top": [
+    "حار منعش",
+    "أروماتي",
+    "خشبي"
+   ],
+   "heart": [
+    "باتشولي",
+    "لافندر",
+    "حمضيات"
+   ],
+   "base": [
+    "حار دافئ",
+    "باتشولي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Fresh spicy",
+    "Aromatic",
+    "Woody"
+   ],
+   "heart": [
+    "Patchouli",
+    "Lavender",
+    "Citrus"
+   ],
+   "base": [
+    "Warm Spicy",
+    "Patchouli"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Patchouli On Fire من أفنان — يفتح بـحار منعش، أروماتي، خشبي وقلبه باتشولي، لافندر، حمضيات وقاعدته حار دافئ، باتشولي.",
+  "officialUrl": "https://afnan.com/products/patchouli-on-fire",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Patchouli-01.jpg?v=1727708579"
+ },
+ {
+  "id": "afnan-rare-carbon",
+  "name": "Rare Carbon",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-rare-carbon.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "جلد",
+   "ورق البنفسج",
+   "لحاء القرفة",
+   "جوزة الطيب",
+   "ورد",
+   "بنفسج",
+   "خشب الأرز",
+   "خشب العود",
+   "فيتيفر",
+   "صندل",
+   "عنبر"
+  ],
+  "pyramid": {
+   "top": [
+    "جلد",
+    "ورق البنفسج",
+    "لحاء القرفة",
+    "جوزة الطيب"
+   ],
+   "heart": [
+    "ورد",
+    "بنفسج",
+    "خشب الأرز",
+    "خشب العود"
+   ],
+   "base": [
+    "فيتيفر",
+    "صندل",
+    "عنبر"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Leather",
+    "Violet Leaf",
+    "Cinnamon Bark",
+    "Nutmeg"
+   ],
+   "heart": [
+    "Rose",
+    "Violet",
+    "Cedarwood",
+    "Oud Wood"
+   ],
+   "base": [
+    "Vetiver",
+    "Sandalwood",
+    "Amber"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Rare Carbon من أفنان — يفتح بـجلد، ورق البنفسج، لحاء القرفة وقلبه ورد، بنفسج، خشب الأرز وقاعدته فيتيفر، صندل، عنبر.",
+  "officialUrl": "https://afnan.com/products/rare-carbon",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Rare_Carbon.png?v=1747665126"
+ },
+ {
+  "id": "afnan-turathi-red",
+  "name": "Turathi Red",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-turathi-red.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "ورد",
+   "مسك",
+   "زهري",
+   "أخشاب",
+   "ياسمين",
+   "مشمش",
+   "فاوانيا"
+  ],
+  "pyramid": {
+   "top": [
+    "ورد",
+    "مسك",
+    "زهري"
+   ],
+   "heart": [
+    "أخشاب",
+    "ورد",
+    "ياسمين"
+   ],
+   "base": [
+    "مشمش",
+    "مسك",
+    "فاوانيا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Rose",
+    "Musk",
+    "Floral"
+   ],
+   "heart": [
+    "Wood",
+    "Rose",
+    "Jasmine"
+   ],
+   "base": [
+    "Apricot",
+    "Musk",
+    "Peony"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Turathi Red من أفنان — يفتح بـورد، مسك، زهري وقلبه أخشاب، ورد، ياسمين وقاعدته مشمش، مسك، فاوانيا.",
+  "officialUrl": "https://afnan.com/products/turathi-red-femme",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Turathi-Red-Product-01.jpg?v=1727708565"
+ },
+ {
+  "id": "afnan-turathi-brown-homme",
+  "name": "Turathi Brown Homme",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-turathi-brown-homme.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "باتشولي",
+   "عنبر",
+   "أوزوني",
+   "خشبي",
+   "حار منعش",
+   "فانيلا",
+   "حار دافئ",
+   "بلسمي",
+   "ورد",
+   "مائي"
+  ],
+  "pyramid": {
+   "top": [
+    "باتشولي",
+    "عنبر",
+    "أوزوني",
+    "خشبي"
+   ],
+   "heart": [
+    "حار منعش",
+    "فانيلا",
+    "حار دافئ"
+   ],
+   "base": [
+    "بلسمي",
+    "ورد",
+    "مائي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Patchouli",
+    "Amber",
+    "Ozonic",
+    "Woody"
+   ],
+   "heart": [
+    "Fresh Spicy",
+    "Vanilla",
+    "Warm Spicy  "
+   ],
+   "base": [
+    "Balsamic",
+    "Rose",
+    "Aquatic"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Turathi Brown Homme من أفنان — يفتح بـباتشولي، عنبر، أوزوني وقلبه حار منعش، فانيلا، حار دافئ وقاعدته بلسمي، ورد، مائي.",
+  "officialUrl": "https://afnan.com/products/turathi-brown-homme",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Turathi_Brown-1.png?v=1742203739"
+ },
+ {
+  "id": "afnan-turathi-purple",
+  "name": "Turathi  Purple",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-turathi-purple.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "حبهان",
+   "فلفل أسود",
+   "أناناس",
+   "ياسمين",
+   "فانيلا",
+   "طحلب",
+   "باتشولي"
+  ],
+  "pyramid": {
+   "top": [
+    "حبهان",
+    "فلفل أسود"
+   ],
+   "heart": [
+    "أناناس",
+    "ياسمين"
+   ],
+   "base": [
+    "فانيلا",
+    "طحلب",
+    "باتشولي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Cardamom",
+    "Black Pepper"
+   ],
+   "heart": [
+    "Pineapple",
+    "Jasmine"
+   ],
+   "base": [
+    "Vanilla",
+    "Moss",
+    "Patchouli"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Turathi  Purple من أفنان — يفتح بـحبهان، فلفل أسود وقلبه أناناس، ياسمين وقاعدته فانيلا، طحلب، باتشولي.",
+  "officialUrl": "https://afnan.com/products/turathi-purple-femme",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Turathi-Purple-Product-01.jpg?v=1727708489"
+ },
+ {
+  "id": "afnan-la-fleur-bouquet",
+  "name": "La Fleur Bouquet",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-la-fleur-bouquet.jpg",
+  "price": null,
+  "sizeMl": 80,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "زهر البرتقال",
+   "ياسمين",
+   "فاوانيا",
+   "ليتشي",
+   "خوخ",
+   "برغموت",
+   "مسك",
+   "طحلب",
+   "بيتاليا"
+  ],
+  "pyramid": {
+   "top": [
+    "زهر البرتقال",
+    "ياسمين",
+    "فاوانيا"
+   ],
+   "heart": [
+    "ليتشي",
+    "خوخ",
+    "برغموت"
+   ],
+   "base": [
+    "مسك",
+    "طحلب",
+    "بيتاليا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Orange Blossom",
+    "Jasmine",
+    "Peony"
+   ],
+   "heart": [
+    "Litchi",
+    "Peach",
+    "Bergamot"
+   ],
+   "base": [
+    "Musk",
+    "Moss",
+    "Petalia"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "La Fleur Bouquet من أفنان — يفتح بـزهر البرتقال، ياسمين، فاوانيا وقلبه ليتشي، خوخ، برغموت وقاعدته مسك، طحلب، بيتاليا.",
+  "officialUrl": "https://afnan.com/products/la-fleur-bouquet",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/FloralBouquetefront.png?v=1727708422"
+ },
+ {
+  "id": "afnan-tribute-pink",
+  "name": "Tribute Pink",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-tribute-pink.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "فلفل وردي",
+   "ماندرين",
+   "أناناس",
+   "ياسمين",
+   "ورد",
+   "بنفسج",
+   "باتشولي",
+   "مسك",
+   "صندل"
+  ],
+  "pyramid": {
+   "top": [
+    "فلفل وردي",
+    "ماندرين",
+    "أناناس"
+   ],
+   "heart": [
+    "ياسمين",
+    "ورد",
+    "بنفسج"
+   ],
+   "base": [
+    "باتشولي",
+    "مسك",
+    "صندل"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Pepper Pink",
+    "Mandarin",
+    "Pineapple"
+   ],
+   "heart": [
+    "Jasmine",
+    "Rose",
+    "Violet"
+   ],
+   "base": [
+    "Patchouli",
+    "Musk",
+    "Sandalwood"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Tribute Pink من أفنان — يفتح بـفلفل وردي، ماندرين، أناناس وقلبه ياسمين، ورد، بنفسج وقاعدته باتشولي، مسك، صندل.",
+  "officialUrl": "https://afnan.com/products/tribute-pink",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/TributePink-Product-01.jpg?v=1727708479"
+ },
+ {
+  "id": "afnan-ornament-purple",
+  "name": "Ornament Purple",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-ornament-purple.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "ماندرين",
+   "توت العليق",
+   "جريب فروت",
+   "توفي",
+   "زهور بيضاء",
+   "يانسون",
+   "حبهان",
+   "مسك",
+   "فانيلا",
+   "باتشولي"
+  ],
+  "pyramid": {
+   "top": [
+    "ماندرين",
+    "توت العليق",
+    "جريب فروت"
+   ],
+   "heart": [
+    "توفي",
+    "زهور بيضاء",
+    "يانسون",
+    "حبهان"
+   ],
+   "base": [
+    "مسك",
+    "فانيلا",
+    "باتشولي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Mandarin",
+    "Raspberry",
+    "Grapefruit"
+   ],
+   "heart": [
+    "Toffee",
+    "White Flower",
+    "Anis",
+    "Cardamom"
+   ],
+   "base": [
+    "Musk",
+    "Vanilla",
+    "Pachouli"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Ornament Purple من أفنان — يفتح بـماندرين، توت العليق، جريب فروت وقلبه توفي، زهور بيضاء، يانسون وقاعدته مسك، فانيلا، باتشولي.",
+  "officialUrl": "https://afnan.com/products/ornament-purple",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Ornament-Purple-Product-01.jpg?v=1727708432"
+ },
+ {
+  "id": "afnan-supremacy-in-oud",
+  "name": "Supremacy In Oud",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/afnan-supremacy-in-oud.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "زعفران",
+   "لافندر",
+   "جوزة الطيب",
+   "عود",
+   "حلو",
+   "مسك",
+   "باتشولي"
+  ],
+  "pyramid": {
+   "top": [
+    "زعفران",
+    "لافندر",
+    "جوزة الطيب"
+   ],
+   "heart": [
+    "عود",
+    "حلو"
+   ],
+   "base": [
+    "مسك",
+    "باتشولي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Saffron",
+    "Lavender",
+    "Nutmeg"
+   ],
+   "heart": [
+    "Agarwood",
+    "Sweet"
+   ],
+   "base": [
+    "Musk",
+    "Patchouli"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Supremacy In Oud من أفنان — يفتح بـزعفران، لافندر، جوزة الطيب وقلبه عود، حلو وقاعدته مسك، باتشولي.",
+  "officialUrl": "https://afnan.com/products/supremacy-oud",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/SupremacyOud-Product-01.jpg?v=1727708409"
+ },
+ {
+  "id": "afnan-supremacy-not-only-intense",
+  "name": "Supremacy Not Only Intense",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/afnan-supremacy-not-only-intense.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "تفاح",
+   "كشمش أسود",
+   "لافندر",
+   "باتشولي",
+   "طحلب البلوط",
+   "زعفران",
+   "مسك",
+   "عنبر رمادي"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "تفاح",
+    "كشمش أسود"
+   ],
+   "heart": [
+    "لافندر",
+    "باتشولي",
+    "طحلب البلوط"
+   ],
+   "base": [
+    "زعفران",
+    "مسك",
+    "عنبر رمادي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Apple",
+    "Black Currant"
+   ],
+   "heart": [
+    "Lavender",
+    "Patchouli",
+    "Oak Moss"
+   ],
+   "base": [
+    "Saffron",
+    "Musk",
+    "Ambergris"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Supremacy Not Only Intense من أفنان — يفتح بـبرغموت، تفاح، كشمش أسود وقلبه لافندر، باتشولي، طحلب البلوط وقاعدته زعفران، مسك، عنبر رمادي.",
+  "officialUrl": "https://afnan.com/products/supremacy-not-only-intense",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/SupremacyIntense-Product-01.jpg?v=1727708391"
+ },
+ {
+  "id": "afnan-modest-une",
+  "name": "Modest Une",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-modest-une.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت كالابريا",
+   "فلفل",
+   "لافندر",
+   "فلفل وردي",
+   "جيرانيوم",
+   "إيلمي",
+   "أمبروكسان",
+   "فيتيفر",
+   "باتشولي"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت كالابريا",
+    "فلفل",
+    "لافندر"
+   ],
+   "heart": [
+    "فلفل وردي",
+    "جيرانيوم",
+    "إيلمي"
+   ],
+   "base": [
+    "أمبروكسان",
+    "فيتيفر",
+    "باتشولي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Calabrian Bergamot",
+    "Pepper",
+    "Lavender"
+   ],
+   "heart": [
+    "Pink Pepper",
+    "Geranium",
+    "Elemis"
+   ],
+   "base": [
+    "Ambroxan",
+    "Vetiver",
+    "Patchouli"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Modest Une من أفنان — يفتح بـبرغموت كالابريا، فلفل، لافندر وقلبه فلفل وردي، جيرانيوم، إيلمي وقاعدته أمبروكسان، فيتيفر، باتشولي.",
+  "officialUrl": "https://afnan.com/products/modest-une",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Modest-Black-01.jpg?v=1727708352"
+ },
+ {
+  "id": "afnan-paris-oud",
+  "name": "Paris Oud",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-paris-oud.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برتقال",
+   "ليمون خشبي",
+   "كشمش أسود",
+   "أخشاب",
+   "إيلنغ إيلنغ",
+   "عنبر",
+   "بودرة",
+   "مسك",
+   "تونكا"
+  ],
+  "pyramid": {
+   "top": [
+    "برتقال",
+    "ليمون خشبي",
+    "كشمش أسود"
+   ],
+   "heart": [
+    "أخشاب",
+    "إيلنغ إيلنغ",
+    "عنبر"
+   ],
+   "base": [
+    "بودرة",
+    "مسك",
+    "تونكا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Orange",
+    "Wood Lemon",
+    "Blackcurrant"
+   ],
+   "heart": [
+    "Wood",
+    "Ylang-ylang",
+    "Amber"
+   ],
+   "base": [
+    "Powder",
+    "Musk",
+    "Tonka    "
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Paris Oud من أفنان — يفتح بـبرتقال، ليمون خشبي، كشمش أسود وقلبه أخشاب، إيلنغ إيلنغ، عنبر وقاعدته بودرة، مسك، تونكا.",
+  "officialUrl": "https://afnan.com/products/paris-oud",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Paris-Oud-01.jpg?v=1727708336"
+ },
+ {
+  "id": "afnan-violet-bouquet",
+  "name": "Violet Bouquet",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-violet-bouquet.jpg",
+  "price": null,
+  "sizeMl": 80,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "خشبي",
+   "زعفران",
+   "برغموت",
+   "كراميل",
+   "عنبر",
+   "برتقال",
+   "قشر الحمضيات",
+   "عنبر رمادي",
+   "طحلب البلوط",
+   "أخشاب قديمة"
+  ],
+  "pyramid": {
+   "top": [
+    "خشبي",
+    "زعفران",
+    "برغموت"
+   ],
+   "heart": [
+    "كراميل",
+    "عنبر",
+    "برتقال",
+    "قشر الحمضيات"
+   ],
+   "base": [
+    "عنبر رمادي",
+    "طحلب البلوط",
+    "أخشاب قديمة"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Woody",
+    "Saffron",
+    "Bergamot"
+   ],
+   "heart": [
+    "Caramel",
+    "Amber",
+    "Orange",
+    "Citrus Peel"
+   ],
+   "base": [
+    "Ambergris",
+    "Oak Moss",
+    "Ancient Woods"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Violet Bouquet من أفنان — يفتح بـخشبي، زعفران، برغموت وقلبه كراميل، عنبر، برتقال وقاعدته عنبر رمادي، طحلب البلوط، أخشاب قديمة.",
+  "officialUrl": "https://afnan.com/products/violet-bouquet",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/VioletBouquetefront.png?v=1727708305"
+ },
+ {
+  "id": "afnan-supremacy-purple",
+  "name": "Supremacy Purple",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-supremacy-purple.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برتقال",
+   "برغموت",
+   "خوخ",
+   "عنبر حلو",
+   "مسك أبيض",
+   "كمثرى",
+   "مسك",
+   "فانيلا"
+  ],
+  "pyramid": {
+   "top": [
+    "برتقال",
+    "برغموت",
+    "خوخ"
+   ],
+   "heart": [
+    "عنبر حلو",
+    "مسك أبيض"
+   ],
+   "base": [
+    "كمثرى",
+    "مسك",
+    "فانيلا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Orange",
+    "Bergamot",
+    "Peach"
+   ],
+   "heart": [
+    "Sweet Amber",
+    "White Musk"
+   ],
+   "base": [
+    "Pear",
+    "Musk",
+    "Vanilla"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Supremacy Purple من أفنان — يفتح بـبرتقال، برغموت، خوخ وقلبه عنبر حلو، مسك أبيض وقاعدته كمثرى، مسك، فانيلا.",
+  "officialUrl": "https://afnan.com/products/supremacy-purple",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/SupremacyPurple-Product-01.jpg?v=1727708256"
+ },
+ {
+  "id": "afnan-supremacy-noir",
+  "name": "Supremacy Noir",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-supremacy-noir.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "أوريجانو",
+   "فلفل",
+   "عنبر",
+   "لابدانوم",
+   "أوبوبوناكس",
+   "جلد",
+   "صندل",
+   "باتشولي",
+   "عود"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "أوريجانو",
+    "فلفل"
+   ],
+   "heart": [
+    "عنبر",
+    "لابدانوم",
+    "أوبوبوناكس"
+   ],
+   "base": [
+    "جلد",
+    "صندل",
+    "باتشولي",
+    "عود"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Oregano",
+    "Pepper"
+   ],
+   "heart": [
+    "Amber",
+    "Labdanum",
+    "Opoponax"
+   ],
+   "base": [
+    "Leather",
+    "Sandalwood",
+    "Patchouli",
+    "Oud"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Supremacy Noir من أفنان — يفتح بـبرغموت، أوريجانو، فلفل وقلبه عنبر، لابدانوم، أوبوبوناكس وقاعدته جلد، صندل، باتشولي.",
+  "officialUrl": "https://afnan.com/products/supremacy-noir",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/SupremacyNoir-Product-01.jpg?v=1727708226"
+ },
+ {
+  "id": "afnan-supremacy-incense",
+  "name": "Supremacy Incense",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-supremacy-incense.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "أوريجانو",
+   "فلفل",
+   "عنبر",
+   "لابدانوم",
+   "أوبوبوناكس",
+   "جلد",
+   "صندل",
+   "باتشولي",
+   "عود"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "أوريجانو",
+    "فلفل"
+   ],
+   "heart": [
+    "عنبر",
+    "لابدانوم",
+    "أوبوبوناكس"
+   ],
+   "base": [
+    "جلد",
+    "صندل",
+    "باتشولي",
+    "عود"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Oregano",
+    "Pepper"
+   ],
+   "heart": [
+    "Amber",
+    "Labdanum",
+    "Opoponax"
+   ],
+   "base": [
+    "Leather",
+    "Sandalwood",
+    "Patchouli",
+    "Oud"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Supremacy Incense من أفنان — يفتح بـبرغموت، أوريجانو، فلفل وقلبه عنبر، لابدانوم، أوبوبوناكس وقاعدته جلد، صندل، باتشولي.",
+  "officialUrl": "https://afnan.com/products/supremacy-incense",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/SupremacyIncense-Product-01_7fe9df00-71bb-4edd-84c3-20ade057be51.jpg?v=1727708212"
+ },
+ {
+  "id": "afnan-supremacy-gold",
+  "name": "Supremacy Gold",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-supremacy-gold.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "إيلنغ إيلنغ",
+   "نيرولي",
+   "فيتيفر",
+   "مسك أبيض",
+   "فانيلا",
+   "ياسمين",
+   "مسك",
+   "صندل"
+  ],
+  "pyramid": {
+   "top": [
+    "إيلنغ إيلنغ",
+    "نيرولي"
+   ],
+   "heart": [
+    "فيتيفر",
+    "مسك أبيض",
+    "فانيلا"
+   ],
+   "base": [
+    "ياسمين",
+    "مسك",
+    "صندل"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Ylang-Ylang",
+    "Neroli"
+   ],
+   "heart": [
+    "Vetiver",
+    "White Musk",
+    "Vanilla"
+   ],
+   "base": [
+    "Jasmine",
+    "Musk",
+    "Sandalwood"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Supremacy Gold من أفنان — يفتح بـإيلنغ إيلنغ، نيرولي وقلبه فيتيفر، مسك أبيض، فانيلا وقاعدته ياسمين، مسك، صندل.",
+  "officialUrl": "https://afnan.com/products/supremacy-gold",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/SupremacyGold-Product-01.jpg?v=1727708184"
+ },
+ {
+  "id": "afnan-souvenir-floral-bouquet",
+  "name": "Souvenir Floral Bouquet",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-souvenir-floral-bouquet.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "ليتشي",
+   "راوند",
+   "برغموت",
+   "ورد",
+   "زنبق الوادي",
+   "فاوانيا",
+   "فانيلا",
+   "مسك",
+   "خشب الكشمير",
+   "عنبر"
+  ],
+  "pyramid": {
+   "top": [
+    "ليتشي",
+    "راوند",
+    "برغموت"
+   ],
+   "heart": [
+    "ورد",
+    "زنبق الوادي",
+    "فاوانيا",
+    "فانيلا"
+   ],
+   "base": [
+    "مسك",
+    "خشب الكشمير",
+    "عنبر"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Litchi",
+    "Rhubarb",
+    "Bergamot"
+   ],
+   "heart": [
+    "Rose",
+    "Muguet",
+    "Peony",
+    "Vanilla"
+   ],
+   "base": [
+    "Musk",
+    "Cashmere Wood",
+    "Amber"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Souvenir Floral Bouquet من أفنان — يفتح بـليتشي، راوند، برغموت وقلبه ورد، زنبق الوادي، فاوانيا وقاعدته مسك، خشب الكشمير، عنبر.",
+  "officialUrl": "https://afnan.com/products/souvenir-floral-bouquet",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Souvenir-Floral-Product-01.jpg?v=1727708167"
+ },
+ {
+  "id": "afnan-ornament-pour-homme",
+  "name": "Ornament Pour Homme",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-ornament-pour-homme.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "تفاح",
+   "لافاندين",
+   "جيرانيوم",
+   "صندل",
+   "باتشولي",
+   "عنبر جاف",
+   "خشب الأرز",
+   "مسك",
+   "طحلب البلوط"
+  ],
+  "pyramid": {
+   "top": [
+    "تفاح",
+    "لافاندين",
+    "جيرانيوم"
+   ],
+   "heart": [
+    "صندل",
+    "باتشولي",
+    "عنبر جاف"
+   ],
+   "base": [
+    "خشب الأرز",
+    "مسك",
+    "طحلب البلوط"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Apple",
+    "Lavandin",
+    "Geranium"
+   ],
+   "heart": [
+    "Sandalwood",
+    "Patchouli",
+    "Dry Amber"
+   ],
+   "base": [
+    "Cedarwood",
+    "Musk",
+    "Oakmoss"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Ornament Pour Homme من أفنان — يفتح بـتفاح، لافاندين، جيرانيوم وقلبه صندل، باتشولي، عنبر جاف وقاعدته خشب الأرز، مسك، طحلب البلوط.",
+  "officialUrl": "https://afnan.com/products/ornament-pour-homme",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Ornament-Homme-Product-01.jpg?v=1727708110"
+ },
+ {
+  "id": "afnan-ornament-pour-femme",
+  "name": "Ornament Pour Femme",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-ornament-pour-femme.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "باشن فروت",
+   "جوز الهند",
+   "خوخ",
+   "برغموت",
+   "زهري",
+   "زهر البرتقال",
+   "فيتيفر",
+   "عنبر حلو",
+   "فانيلا",
+   "مسك"
+  ],
+  "pyramid": {
+   "top": [
+    "باشن فروت",
+    "جوز الهند",
+    "خوخ",
+    "برغموت"
+   ],
+   "heart": [
+    "زهري",
+    "زهر البرتقال",
+    "فيتيفر"
+   ],
+   "base": [
+    "عنبر حلو",
+    "فانيلا",
+    "مسك"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Passionfruit",
+    "Coconut",
+    "Peach",
+    "Bergamot"
+   ],
+   "heart": [
+    "Floral",
+    "Orange Flower",
+    "Vetiver"
+   ],
+   "base": [
+    "Sweet Amber",
+    "Vanilla",
+    "Musk"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Ornament Pour Femme من أفنان — يفتح بـباشن فروت، جوز الهند، خوخ وقلبه زهري، زهر البرتقال، فيتيفر وقاعدته عنبر حلو، فانيلا، مسك.",
+  "officialUrl": "https://afnan.com/products/ornament-pour-femme",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Ornament-Femme-Product-01.jpg?v=1727708096"
+ },
+ {
+  "id": "afnan-mirsaal-of-trust",
+  "name": "Mirsaal Of Trust",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-mirsaal-of-trust.jpg",
+  "price": null,
+  "sizeMl": 90,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "فيتيفر",
+   "أمبروفيكس",
+   "زعفران",
+   "توت العليق",
+   "عنبر جاف",
+   "قرنفل",
+   "خشب الكشمير"
+  ],
+  "pyramid": {
+   "top": [
+    "فيتيفر",
+    "أمبروفيكس"
+   ],
+   "heart": [
+    "زعفران",
+    "توت العليق"
+   ],
+   "base": [
+    "عنبر جاف",
+    "قرنفل",
+    "خشب الكشمير"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Vetiver",
+    "Ambrofix"
+   ],
+   "heart": [
+    "Saffron",
+    "Raspberry"
+   ],
+   "base": [
+    "Dry Amber",
+    "Carnation",
+    "Cashmere Wood"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Mirsaal Of Trust من أفنان — يفتح بـفيتيفر، أمبروفيكس وقلبه زعفران، توت العليق وقاعدته عنبر جاف، قرنفل، خشب الكشمير.",
+  "officialUrl": "https://afnan.com/products/mirsaal-of-trust",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Mirsaal-Trust-Product-01.jpg?v=1727708063"
  }
 ];
 
