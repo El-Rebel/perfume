@@ -11,5 +11,5 @@
  */
 window.QAROURA_VISION = {
   endpoint: "",
-  model: "moondream 3.1"
+  model: "llama 3.2 vision"
 };

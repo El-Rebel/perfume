@@ -18,8 +18,8 @@
  * The model (moondream 3.1) is listed by Cloudflare as zero data retention.
  */
 
-const VERSION = "1.2.0";
-const MODEL = "@cf/moondream/moondream3.1-9B-A2B";
+const VERSION = "1.3.0";
+const MODEL = "@cf/meta/llama-3.2-11b-vision-instruct";
 const CATALOG_URL = "https://el-rebel.github.io/perfume/data.js";
 const CATALOG_TTL_SECONDS = 1800;
 
@@ -485,20 +485,40 @@ function describeImage(v) {
  */
 function shapeInputs(dataUri) {
   const q = PROMPT;
-  const bytes = function () { return Array.from(new Uint8Array(dataUriBytes(dataUri))); };
+  const arr = function () { return Array.from(new Uint8Array(dataUriBytes(dataUri))); };
   return [
-    { id: "array+question", make: function () { return { image: bytes(), question: q }; } },
-    { id: "array+prompt", make: function () { return { image: bytes(), prompt: q, max_tokens: 300 }; } },
-    { id: "array+messages", make: function () { return { image: bytes(), messages: [{ role: "user", content: q }] }; } },
-    { id: "arraybuffer+question", make: function () { return { image: new Uint8Array(dataUriBytes(dataUri)).buffer, question: q }; } },
-    { id: "datauri+query", make: function () { return { image: dataUri, task: "query", question: q, max_tokens: 300 }; } },
-    { id: "datauri+query-noreason", make: function () { return { image: dataUri, task: "query", question: q, reasoning: false, max_tokens: 300 }; } },
-    { id: "datauri+caption", make: function () { return { image: dataUri, task: "caption", length: "normal" }; } },
-    { id: "datauri+prompt", make: function () { return { image: dataUri, prompt: q, max_tokens: 300 }; } }
+    { id: "array+prompt", make: function () { return { image: arr(), prompt: q, max_tokens: 256 }; } },
+    { id: "uint8+prompt", make: function () { return { image: new Uint8Array(dataUriBytes(dataUri)), prompt: q, max_tokens: 256 }; } },
+    { id: "datauri+prompt", make: function () { return { image: dataUri, prompt: q, max_tokens: 256 }; } },
+    { id: "array+messages", make: function () { return { image: arr(), messages: [{ role: "user", content: q }], max_tokens: 256 }; } }
   ];
 }
 
 let workingShape = null;
+let licenseDone = false;
+
+function needsLicense(err) {
+  const m = String((err && err.message) || err || "").toLowerCase();
+  return m.indexOf("license") !== -1 || m.indexOf("terms of use") !== -1 || m.indexOf("acceptable use") !== -1;
+}
+
+/** موديل Llama Vision محتاج موافقة على ترخيص Meta مرة واحدة لكل حساب. */
+async function acceptLicense(env) {
+  const tries = [
+    { prompt: "agree" },
+    { messages: [{ role: "user", content: "agree" }] }
+  ];
+  for (const input of tries) {
+    try {
+      await env.AI.run(MODEL, input);
+      licenseDone = true;
+      return true;
+    } catch (e) {
+      /* نجرب الشكل التاني */
+    }
+  }
+  return false;
+}
 
 async function runVision(env, dataUri) {
   let shapes = shapeInputs(dataUri);
@@ -519,12 +539,11 @@ async function runVision(env, dataUri) {
     const meta = describeImage(input.image);
     try {
       let res = await env.AI.run(MODEL, input);
-      // بعض الردود بترجع Response أو stream — بنقراها
       if (res && typeof res === "object" && typeof res.text === "function" && typeof res.json === "function") {
         const body = await res.text();
         try { res = JSON.parse(body); } catch (e) { res = { text: body }; }
       }
-      const text = pickText(res, 0);
+      let text = pickText(res, 0);
       const keys = res && typeof res === "object" ? Object.keys(res).slice(0, 10) : [];
       let raw = "";
       try { raw = JSON.stringify(res).slice(0, 240); } catch (e) { raw = String(res).slice(0, 240); }
@@ -534,7 +553,30 @@ async function runVision(env, dataUri) {
         return { text: text, shape: s.id, attempts: attempts };
       }
     } catch (err) {
-      attempts.push(Object.assign({ shape: s.id, ok: false, error: String((err && err.message) || err).slice(0, 180) }, meta));
+      const msg = String((err && err.message) || err).slice(0, 180);
+      attempts.push(Object.assign({ shape: s.id, ok: false, error: msg }, meta));
+      // ترخيص Meta: نوافق ونعيد نفس المحاولة مرة واحدة
+      if (!licenseDone && needsLicense(err)) {
+        const ok = await acceptLicense(env);
+        attempts.push({ shape: s.id + " (license)", ok: ok, error: ok ? null : "license handshake failed" });
+        if (ok) {
+          try {
+            let res2 = await env.AI.run(MODEL, input);
+            if (res2 && typeof res2 === "object" && typeof res2.text === "function" && typeof res2.json === "function") {
+              const body = await res2.text();
+              try { res2 = JSON.parse(body); } catch (e) { res2 = { text: body }; }
+            }
+            const text2 = pickText(res2, 0);
+            attempts.push({ shape: s.id + " (retry)", ok: !!text2, text: text2.slice(0, 90), raw: (function () { try { return JSON.stringify(res2).slice(0, 240); } catch (e) { return ""; } })() });
+            if (text2) {
+              workingShape = s.id;
+              return { text: text2, shape: s.id, attempts: attempts };
+            }
+          } catch (e2) {
+            attempts.push({ shape: s.id + " (retry)", ok: false, error: String((e2 && e2.message) || e2).slice(0, 180) });
+          }
+        }
+      }
     }
   }
   const err = new Error(attempts.map(function (a) { return a.shape + ": " + (a.error || "empty (" + (a.raw || "") + ")"); }).join(" | ").slice(0, 1200));
