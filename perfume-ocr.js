@@ -1152,6 +1152,29 @@
   function runRead(source, usedCrop) {
     var side = crop && crop.side ? crop.side : 0;
     var img = crop ? crop.img : source;
+    /* القراية بالسيرفر الأول لو متظبطة (vision-config.js)، وأي مشكلة → على الجهاز */
+    var V = window.QarouraVision;
+    if (V && typeof V.read === "function" && V.available && V.available()) {
+      V.read({
+        img: img,
+        source: source,
+        usedCrop: usedCrop,
+        side: side,
+        status: srStatus,
+        render: srResult,
+        finish: finish,
+        local: function () {
+          runReadLocal(source, usedCrop);
+        }
+      });
+      return;
+    }
+    runReadLocal(source, usedCrop);
+  }
+
+  function runReadLocal(source, usedCrop) {
+    var side = crop && crop.side ? crop.side : 0;
+    var img = crop ? crop.img : source;
     var box = document.querySelector("#photoSearchDialog .psr-result");
     if (box) box.innerHTML = "";
     srStatus("بحمّل أداة القراءة… (أول مرة بس)", 0.04);

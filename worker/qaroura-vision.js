@@ -1,0 +1,614 @@
+/**
+ * قارورة Qaroura — قراءة صورة عطر على السيرفر
+ * Cloudflare Worker · single file · no imports · no build step.
+ *
+ * Paste this whole file into the Cloudflare dashboard Worker editor
+ * (Workers & Pages → your Worker → Edit code), then add the Workers AI
+ * binding named AI. Setup steps: ../WORKER-SETUP.md
+ *
+ * What it does
+ *   POST /match   { image: "data:image/jpeg;base64,..." }
+ *     → vision model reads the label text off the bottle
+ *     → text is matched against the site's own catalogue (fetched from data.js)
+ *     → { ok, text, matches: [{ id, name, brand, score }] }
+ *   GET  /health  → { ok, model, catalog, catalogUpdated }
+ *   GET  /        → tiny page that says whether it is set up
+ *
+ * Nothing is stored: the photo is passed to the model and dropped.
+ * The model (moondream 3.1) is listed by Cloudflare as zero data retention.
+ */
+
+const VERSION = "1.0.0";
+const MODEL = "@cf/moondream/moondream3.1-9B-A2B";
+const CATALOG_URL = "https://el-rebel.github.io/perfume/data.js";
+const CATALOG_TTL_SECONDS = 1800;
+
+const ALLOWED_ORIGINS = [
+  "https://el-rebel.github.io",
+  "http://localhost:8000",
+  "http://127.0.0.1:8000",
+  "http://localhost:8080",
+  "http://127.0.0.1:8080",
+  "http://localhost:3000"
+];
+
+const RATE = {
+  windowMs: 5 * 60 * 1000, // 5 minutes
+  perWindow: 10,           // photo reads per visitor per window
+  perDay: 40,              // photo reads per visitor per day
+  globalPerDay: 400,       // whole-site guard, keeps the free AI tier safe
+  maxImageBytes: 1400000   // ~1.4 MB of JPEG before base64
+};
+
+const PROMPT =
+  "Read the text printed on this perfume bottle or its box. " +
+  "Output only the words you can actually see, one line per line, exactly as printed. " +
+  "Do not guess, do not translate, do not describe the photo, do not add anything.";
+
+/* ------------------------------------------------------------------ *
+ * نص: تطبيع عربي/لاتيني
+ * ------------------------------------------------------------------ */
+
+const AR_MAP = {
+  "أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ٲ": "ا", "ٳ": "ا",
+  "ى": "ي", "ئ": "ي", "ؤ": "و", "ة": "ه", "ہ": "ه",
+  "ک": "ك", "گ": "ك", "ژ": "ز", "ڤ": "ف", "پ": "ب", "چ": "ج", "ڨ": "ق"
+};
+
+function normalize(value) {
+  let t = String(value == null ? "" : value);
+  t = t.replace(/[\u064B-\u0652\u0670\u0640]/g, "");        // تشكيل + تطويل
+  t = t.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660)); // ٠-٩
+  t = t.replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0)); // ۰-۹
+  t = t.toLowerCase();
+  if (t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  let out = "";
+  for (const ch of t) out += AR_MAP[ch] || ch;
+  return out.replace(/[^a-z0-9\u0600-\u06ff]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+// كلمات مش بتفرق بين عطر وعطر
+const STOP = new Set([
+  "eau", "de", "du", "des", "la", "le", "les", "pour", "spray", "vaporisateur",
+  "for", "the", "and", "by", "ml", "oz", "of", "with", "edp", "edt", "edc",
+  "parfums", "perfume", "perfumes", "fragrance", "scent", "natural",
+  "عطر", "برفان", "بارفان", "من", "او"
+]);
+
+const CONC_PHRASES = [
+  { key: "edp", re: /\b(eau de parfum|edp|e d p)\b/g },
+  { key: "edt", re: /\b(eau de toilette|edt|e d t)\b/g },
+  { key: "edc", re: /\b(eau de cologne|edc)\b/g },
+  { key: "extrait", re: /\b(extrait de parfum|extrait)\b/g },
+  { key: "elixir", re: /\belixir\b/g },
+  { key: "parfum", re: /\b(pure parfum|parfum concentre)\b/g },
+  { key: "cologne", re: /\bcologne\b/g }
+];
+
+// كلمات التركيز بتتشال من النص قبل مطابقة الأسماء، عشان "Eau de Parfum"
+// ما تتقراش كأنها جزء من اسم زي "Le Male Le Parfum".
+const CONC_STRIP = /\b(eau de parfum|eau de toilette|eau de cologne|extrait de parfum|e d p|e d t|edp|edt|edc)\b/g;
+
+function tokens(value) {
+  return normalize(value)
+    .split(" ")
+    .filter((t) => t.length > 1 && !STOP.has(t));
+}
+
+function lev(a, b) {
+  if (a === b) return 0;
+  const m = a.length, n = b.length;
+  if (Math.abs(m - n) > 2) return 3;
+  let prev = new Array(n + 1), cur = new Array(n + 1);
+  for (let j = 0; j <= n; j++) prev[j] = j;
+  for (let i = 1; i <= m; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const cost = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+    }
+    const t = prev; prev = cur; cur = t;
+  }
+  return prev[n];
+}
+
+function closeEnough(a, b) {
+  if (a === b) return true;
+  const allow = a.length >= 8 || b.length >= 8 ? 2 : a.length >= 5 && b.length >= 5 ? 1 : 0;
+  if (!allow) return false;
+  return lev(a, b) <= allow;
+}
+
+function concSet(textNorm) {
+  const found = new Set();
+  for (const c of CONC_PHRASES) {
+    c.re.lastIndex = 0;
+    if (c.re.test(textNorm)) found.add(c.key);
+  }
+  return found;
+}
+
+function entryConc(perfume) {
+  const raw = normalize(perfume.concentration || "");
+  if (!raw) return "";
+  if (/edp|eau de parfum/.test(raw)) return "edp";
+  if (/edt|eau de toilette/.test(raw)) return "edt";
+  if (/extrait/.test(raw)) return "extrait";
+  if (/elixir/.test(raw)) return "elixir";
+  if (/cologne/.test(raw)) return "cologne";
+  if (/parfum/.test(raw)) return "parfum";
+  return raw;
+}
+
+/* ------------------------------------------------------------------ *
+ * الكتالوج: بناء فهرس من PERFUMES
+ * ------------------------------------------------------------------ */
+
+function buildIndex(perfumes, updated) {
+  const items = [];
+  for (const p of perfumes || []) {
+    if (!p || !p.id || !p.name) continue;
+    const nameNorm = normalize(p.name);
+    if (!nameNorm) continue;
+    const nameToks = tokens(p.name);
+    const brandToks = [];
+    for (const bt of tokens(p.brandEn || "").concat(tokens(p.brand || ""))) {
+      if (brandToks.indexOf(bt) === -1) brandToks.push(bt);
+    }
+    items.push({
+      id: String(p.id),
+      name: p.name,
+      brand: p.brand || "",
+      brandEn: p.brandEn || "",
+      nameNorm,
+      nameCompact: nameNorm.replace(/ /g, ""),
+      nameToks,
+      brandToks,
+      conc: entryConc(p),
+      year: p.year || null,
+      hasLongerSibling: false
+    });
+  }
+  // «Le Male» عنده أخ أطول «Le Male Elixir»: لو الليبل مكتوب عليه الأقصر بس،
+  // منفتحش صفحة على طول — نعرض الاختيارات.
+  for (const a of items) {
+    for (const b of items) {
+      if (a === b) continue;
+      if (b.nameNorm.indexOf(a.nameNorm + " ") === 0) { a.hasLongerSibling = true; break; }
+    }
+  }
+  return { items, updated: updated || null, builtAt: Date.now() };
+}
+
+function tokenHit(tk, ctx) {
+  if (ctx.set.has(tk)) return true;
+  if (ctx.compact.length > 3 && tk.length >= 5 && ctx.compact.indexOf(tk) !== -1) return true;
+  for (const t of ctx.list) {
+    if (closeEnough(tk, t)) return true;
+  }
+  return false;
+}
+
+// كلمات التركيز: لو الليبل مكتوب عليه كلمة من دول بس، مش دليل على عطر معين.
+const CONC_WORDS = new Set(["parfum", "elixir", "extrait", "cologne", "intense", "intensee", "absolu", "absolue", "concentre", "toilette"]);
+
+function phraseIn(nameNorm, ctx) {
+  const t = ctx.textNorm;
+  if (t === nameNorm) return true;
+  if (t.startsWith(nameNorm + " ")) return true;
+  if (t.endsWith(" " + nameNorm)) return true;
+  return t.indexOf(" " + nameNorm + " ") !== -1;
+}
+
+function scoreItem(it, ctx) {
+  // 1) الاسم كله موجود في النص كلمة كلمة؟ (أقوى إشارة)
+  //    لازم حدود كلمة: «lion» جوه «million» مش مطابقة.
+  let phrase = false;
+  if (it.nameNorm.length > 2) {
+    if (phraseIn(it.nameNorm, ctx)) phrase = true;
+    else if (it.nameCompact.length >= 6 && ctx.textCompact.indexOf(it.nameCompact) !== -1) phrase = true;
+  }
+
+  // 2) كلمة كلمة
+  let matchedW = 0, unmatchedW = 0, realMatched = 0;
+  for (const tk of it.nameToks) {
+    const w = tk.length >= 6 ? 1.5 : 1;
+    if (tokenHit(tk, ctx)) {
+      matchedW += w;
+      if (!CONC_WORDS.has(tk) && !/^\d+$/.test(tk)) realMatched++;
+    } else unmatchedW += w;
+  }
+  const totalW = matchedW + unmatchedW;
+  let nameScore = totalW ? Math.max(0, Math.min(1, (matchedW - 0.55 * unmatchedW) / totalW)) : 0;
+  // نص مفيهوش غير «PARFUM» أو «100 ML» مش دليل على عطر
+  if (!realMatched) nameScore = 0;
+
+  // 3) البراند
+  let brandW = 0, brandTotal = 0;
+  for (const bt of it.brandToks) {
+    const w = bt.length >= 6 ? 1.5 : 1;
+    brandTotal += w;
+    if (tokenHit(bt, ctx)) brandW += w;
+  }
+  const brandScore = brandTotal ? brandW / brandTotal : 0;
+
+  // 4) التركيز (EDP / Elixir / Extrait …)
+  let concScore = null;
+  if (ctx.conc.size) {
+    if (it.conc) concScore = ctx.conc.has(it.conc) ? 1 : 0;
+    else concScore = 0.5;
+  }
+
+  let raw;
+  if (phrase) {
+    // الاسم كله متقرا: البراند بيفرق، والاسم الأطول بياخد أفضلية بسيطة
+    // (لو الليبل مكتوب عليه «Le Male Le Parfum» مش هنرجّع «Le Male»).
+    raw = 0.80 + 0.18 * brandScore + Math.min(0.03, it.nameToks.length * 0.01);
+  } else {
+    if (concScore == null) raw = (0.62 * nameScore + 0.24 * brandScore) / 0.86;
+    else raw = 0.62 * nameScore + 0.24 * brandScore + 0.14 * concScore;
+  }
+
+  return { item: it, raw: Math.max(0, Math.min(1, raw)), phrase, nameScore, brandScore, concScore, realMatched };
+}
+
+function matchText(text, index, opts) {
+  const options = opts || {};
+  const limit = options.limit || 5;
+  const floor = options.floor == null ? 0.35 : options.floor;
+
+  let textNorm = normalize(text);
+  if (!textNorm) return [];
+  const stripped = textNorm.replace(CONC_STRIP, " ").replace(/\s+/g, " ").trim();
+  const ctx = {
+    textNorm,
+    textCompact: textNorm.replace(/ /g, ""),
+    compact: textNorm.replace(/ /g, ""),
+    list: Array.from(new Set(stripped.split(" ").filter((t) => t.length > 1))),
+    set: new Set(stripped.split(" ").filter((t) => t.length > 1)),
+    conc: concSet(textNorm)
+  };
+
+  const scored = [];
+  for (const it of index.items) {
+    const s = scoreItem(it, ctx);
+    if (s.raw > floor) scored.push(s);
+  }
+  scored.sort((a, b) => b.raw - a.raw || b.item.nameToks.length - a.item.nameToks.length);
+
+  const out = [];
+  const top = scored[0];
+  for (let i = 0; i < scored.length && out.length < limit; i++) {
+    const s = scored[i];
+    let score = s.raw;
+    if (i === 0 && scored[1]) {
+      const second = scored[1];
+      const gap = s.raw - second.raw;
+      const secondIsPrefix = s.item.nameNorm.indexOf(second.item.nameNorm + " ") === 0;
+      // اسمين قريبين جداً من بعض ومفيش فرق واضح → منفتحش صفحة غلط، نعرض اختيارات
+      if (gap < 0.05 && !secondIsPrefix) score = Math.min(score, 0.78);
+    }
+    // عطر اسمه جزء من اسم عطر تاني، والليبل مكتوب عليه الجزء الأقصر بس
+    if (i === 0 && s.item.hasLongerSibling && s.phrase) score = Math.min(score, 0.79);
+    out.push({
+      id: s.item.id,
+      name: s.item.name,
+      brand: s.item.brand,
+      brandEn: s.item.brandEn,
+      score: Math.round(score * 1000) / 1000
+    });
+  }
+  return out;
+}
+
+/* ------------------------------------------------------------------ *
+ * الكتالوج من الموقع (مع كاش)
+ * ------------------------------------------------------------------ */
+
+let indexCache = null;
+
+function extractPerfumes(js) {
+  const at = js.indexOf("window.PERFUMES");
+  if (at === -1) throw new Error("PERFUMES not found");
+  const start = js.indexOf("[", at);
+  if (start === -1) throw new Error("array not found");
+  let depth = 0, inStr = false, quote = "", esc = false, end = -1;
+  for (let i = start; i < js.length; i++) {
+    const ch = js[i];
+    if (inStr) {
+      if (esc) esc = false;
+      else if (ch === "\\") esc = true;
+      else if (ch === quote) inStr = false;
+      continue;
+    }
+    if (ch === '"' || ch === "'") { inStr = true; quote = ch; continue; }
+    if (ch === "[") depth++;
+    else if (ch === "]") { depth--; if (depth === 0) { end = i + 1; break; } }
+  }
+  if (end === -1) throw new Error("array not closed");
+  return JSON.parse(js.slice(start, end));
+}
+
+async function getIndex(env) {
+  if (indexCache && Date.now() - indexCache.builtAt < CATALOG_TTL_SECONDS * 1000) return indexCache;
+  const cacheKey = new Request(CATALOG_URL, { method: "GET" });
+  let js = null;
+  try {
+    const cache = typeof caches !== "undefined" ? caches.default : null;
+    let res = cache ? await cache.match(cacheKey) : null;
+    if (!res) {
+      const fresh = await fetch(CATALOG_URL, { cf: { cacheTtl: CATALOG_TTL_SECONDS } });
+      if (!fresh.ok) throw new Error("catalog " + fresh.status);
+      js = await fresh.text();
+      if (cache) {
+        const put = new Response(js, {
+          headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "max-age=" + CATALOG_TTL_SECONDS }
+        });
+        try { await cache.put(cacheKey, put); } catch (e) { /* ignore */ }
+      }
+    } else {
+      js = await res.text();
+    }
+    const perfumes = extractPerfumes(js);
+    const m = /window\.CATALOG_UPDATED\s*=\s*"([^"]+)"/.exec(js);
+    indexCache = buildIndex(perfumes, m ? m[1] : null);
+    return indexCache;
+  } catch (err) {
+    if (indexCache) return indexCache; // آخر نسخة شغالة أحسن من مفيش
+    throw err;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * حدود الاستخدام
+ * ------------------------------------------------------------------ */
+
+const mem = new Map();
+let globalDay = { day: "", count: 0 };
+
+function today() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function bumpGlobal(limit) {
+  const d = today();
+  if (globalDay.day !== d) globalDay = { day: d, count: 0 };
+  if (globalDay.count >= limit) return false;
+  globalDay.count++;
+  return true;
+}
+
+async function rateCheck(ip, env) {
+  const now = Date.now();
+  const day = today();
+  const perWindow = Number(env && env.RATE_PER_WINDOW) || RATE.perWindow;
+  const perDay = Number(env && env.RATE_PER_DAY) || RATE.perDay;
+  const globalLimit = Number(env && env.GLOBAL_PER_DAY) || RATE.globalPerDay;
+
+  // KV اختياري: لو اتعمل namespace وربطناه باسم RATE_KV يبقى العدد مشترك بين كل النسخ
+  if (env && env.RATE_KV && typeof env.RATE_KV.get === "function") {
+    try {
+      const wKey = "w:" + ip;
+      const dKey = "d:" + ip + ":" + day;
+      const w = Number((await env.RATE_KV.get(wKey)) || 0);
+      const d = Number((await env.RATE_KV.get(dKey)) || 0);
+      if (w >= perWindow) return { ok: false, retryAfter: Math.ceil(RATE.windowMs / 1000), reason: "window" };
+      if (d >= perDay) return { ok: false, retryAfter: 3600, reason: "day" };
+      if (!bumpGlobal(globalLimit)) return { ok: false, retryAfter: 3600, reason: "site" };
+      await env.RATE_KV.put(wKey, String(w + 1), { expirationTtl: Math.ceil(RATE.windowMs / 1000) });
+      await env.RATE_KV.put(dKey, String(d + 1), { expirationTtl: 86400 });
+      return { ok: true, remaining: perWindow - w - 1 };
+    } catch (e) {
+      // KV وقع؟ نكمل بالذاكرة
+    }
+  }
+
+  if (mem.size > 5000) {
+    for (const [k, v] of mem) if (now - v.start > RATE.windowMs && v.day !== day) mem.delete(k);
+    if (mem.size > 5000) mem.clear();
+  }
+  let rec = mem.get(ip);
+  if (!rec || now - rec.start > RATE.windowMs) rec = { start: now, count: 0, day, dayCount: rec && rec.day === day ? rec.dayCount : 0 };
+  if (rec.day !== day) { rec.day = day; rec.dayCount = 0; }
+  if (rec.count >= perWindow) return { ok: false, retryAfter: Math.ceil((rec.start + RATE.windowMs - now) / 1000), reason: "window" };
+  if (rec.dayCount >= perDay) return { ok: false, retryAfter: 3600, reason: "day" };
+  if (!bumpGlobal(globalLimit)) return { ok: false, retryAfter: 3600, reason: "site" };
+  rec.count++;
+  rec.dayCount++;
+  mem.set(ip, rec);
+  return { ok: true, remaining: perWindow - rec.count };
+}
+
+/* ------------------------------------------------------------------ *
+ * الموديل
+ * ------------------------------------------------------------------ */
+
+function dataUriBytes(dataUri) {
+  const comma = dataUri.indexOf(",");
+  const b64 = dataUri.slice(comma + 1);
+  const bin = atob(b64);
+  const out = new Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function readAnswer(res) {
+  if (!res) return "";
+  if (typeof res === "string") return res;
+  return String(res.answer || res.response || res.caption || res.description || res.text || "");
+}
+
+async function runVision(env, dataUri) {
+  const base = {
+    task: "query",
+    question: PROMPT,
+    reasoning: false,
+    temperature: 0.1,
+    max_tokens: 220
+  };
+  let lastErr = null;
+  // الشكل الموثّق: data URI كنص. لو الـ binding رفضه، بنجرب مصفوفة بايتات.
+  try {
+    const res = await env.AI.run(MODEL, Object.assign({ image: dataUri }, base));
+    const text = readAnswer(res).trim();
+    if (text) return { text, shape: "datauri", raw: res };
+    lastErr = new Error("empty answer");
+  } catch (err) {
+    lastErr = err;
+  }
+  try {
+    const bytes = dataUriBytes(dataUri);
+    if (bytes.length <= 900000) {
+      const res2 = await env.AI.run(MODEL, Object.assign({ image: bytes }, base));
+      const text2 = readAnswer(res2).trim();
+      if (text2) return { text: text2, shape: "bytes", raw: res2 };
+    }
+  } catch (err) {
+    lastErr = err;
+  }
+  throw lastErr || new Error("model failed");
+}
+
+/* ------------------------------------------------------------------ *
+ * HTTP
+ * ------------------------------------------------------------------ */
+
+function corsHeaders(request) {
+  const origin = request.headers.get("Origin") || "";
+  const allow = ALLOWED_ORIGINS.indexOf(origin) !== -1 ? origin : ALLOWED_ORIGINS[0];
+  return {
+    "Access-Control-Allow-Origin": allow,
+    "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, X-Qaroura",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin"
+  };
+}
+
+function json(body, status, cors) {
+  return new Response(JSON.stringify(body), {
+    status: status || 200,
+    headers: Object.assign({ "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }, cors)
+  });
+}
+
+const PAGE = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<title>قارورة — قراءة صورة</title>
+<style>body{font-family:system-ui,Segoe UI,Tahoma,sans-serif;background:#14100c;color:#f3e9dc;margin:0;display:grid;place-items:center;min-height:100vh;padding:24px}main{max-width:520px;line-height:1.9}h1{font-size:22px;margin:0 0 12px}code{background:#2a2118;padding:2px 6px;border-radius:6px;font-size:13px}.ok{color:#8fd694}</style>
+<main><h1>قارورة — خدمة قراءة صورة العطر</h1>
+<p>الخدمة شغالة. الموقع بيبعت الصورة هنا، والموديل بيقرا الاسم، والنتيجة بترجع من كتالوج الموقع.</p>
+<p>جرّب <code>GET /health</code> للتأكد إن الموديل والكتالوج متظبطين.</p></main></html>`;
+
+export default {
+  async fetch(request, env) {
+    const cors = corsHeaders(request);
+    const url = new URL(request.url);
+
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+
+    if (request.method === "GET") {
+      if (url.pathname === "/health") {
+        const hasAI = !!(env && env.AI && typeof env.AI.run === "function");
+        let catalog = null, updated = null, catalogError = null;
+        try {
+          const idx = await getIndex(env);
+          catalog = idx.items.length;
+          updated = idx.updated;
+        } catch (e) {
+          catalogError = String((e && e.message) || e);
+        }
+        return json({
+          ok: hasAI && !!catalog,
+          version: VERSION,
+          model: MODEL,
+          ai_binding: hasAI,
+          catalog,
+          catalogUpdated: updated,
+          catalogError
+        }, 200, cors);
+      }
+      return new Response(PAGE, { status: 200, headers: Object.assign({ "content-type": "text/html; charset=utf-8" }, cors) });
+    }
+
+    if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405, cors);
+    if (url.pathname !== "/" && url.pathname !== "/match") return json({ ok: false, error: "not_found" }, 404, cors);
+    if (!env || !env.AI || typeof env.AI.run !== "function") {
+      return json({
+        ok: false,
+        error: "no_ai_binding",
+        message: "أضف Workers AI binding باسم AI من Settings → Bindings، وبعدها Deploy."
+      }, 500, cors);
+    }
+
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    const gate = await rateCheck(ip, env);
+    if (!gate.ok) {
+      return new Response(JSON.stringify({
+        ok: false,
+        error: "rate_limited",
+        reason: gate.reason,
+        message: gate.reason === "window" ? "جرّب تاني بعد شوية" : "وصلنا للحد اليومي"
+      }), {
+        status: 429,
+        headers: Object.assign({
+          "content-type": "application/json; charset=utf-8",
+          "retry-after": String(gate.retryAfter || 60)
+        }, cors)
+      });
+    }
+
+    let body;
+    try {
+      const raw = await request.text();
+      if (raw.length > RATE.maxImageBytes * 1.45) return json({ ok: false, error: "too_large" }, 413, cors);
+      body = JSON.parse(raw);
+    } catch (e) {
+      return json({ ok: false, error: "bad_json" }, 400, cors);
+    }
+
+    const image = body && typeof body.image === "string" ? body.image : "";
+    if (!/^data:image\/(jpeg|jpg|png|webp);base64,/i.test(image)) {
+      return json({ ok: false, error: "bad_image", message: "الصورة لازم تكون data:image/jpeg;base64,…" }, 400, cors);
+    }
+    const b64len = image.length - image.indexOf(",") - 1;
+    if (b64len * 0.75 > RATE.maxImageBytes) return json({ ok: false, error: "too_large" }, 413, cors);
+
+    const started = Date.now();
+    let vision;
+    try {
+      vision = await runVision(env, image);
+    } catch (err) {
+      return json({
+        ok: false,
+        error: "model_failed",
+        message: String((err && err.message) || err).slice(0, 300)
+      }, 502, cors);
+    }
+
+    let index;
+    try {
+      index = await getIndex(env);
+    } catch (err) {
+      return json({
+        ok: false,
+        error: "catalog_unavailable",
+        text: vision.text.slice(0, 400),
+        message: String((err && err.message) || err).slice(0, 200)
+      }, 503, cors);
+    }
+
+    const matches = matchText(vision.text, index, { limit: 5 });
+    return json({
+      ok: true,
+      version: VERSION,
+      model: MODEL,
+      text: vision.text.slice(0, 600),
+      matches,
+      catalog: index.items.length,
+      ms: Date.now() - started,
+      remaining: gate.remaining
+    }, 200, cors);
+  }
+};
+
+export { normalize, tokens, buildIndex, matchText, extractPerfumes, MODEL, VERSION };
