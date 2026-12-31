@@ -239,12 +239,12 @@
     ".ps-title strong{font-size:14px;font-weight:600;color:var(--espresso)}",
     ".ps-title span{font-size:11.5px;color:var(--muted-light)}",
     ".ps-list{display:flex;flex-direction:column;gap:8px}",
-    ".ps-item{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer;text-align:right;font-family:inherit;width:100%}",
+    ".ps-item{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer;text-align:right;font-family:inherit;width:100%;max-width:100%;box-sizing:border-box;overflow:hidden}",
     ".ps-item:hover{border-color:var(--border-strong);background:var(--surface)}",
     ".ps-item img{width:44px;height:56px;object-fit:cover;border-radius:8px;background:var(--surface);flex-shrink:0}",
-    ".ps-item-body{flex:1;min-width:0}",
-    ".ps-item-name{margin:0;font-size:13px;color:var(--espresso);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-    ".ps-item-meta{margin:3px 0 0;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".ps-item-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:right;overflow:hidden}",
+    ".ps-item-name{display:block;min-width:0;max-width:100%;margin:0;font-size:13px;color:var(--espresso);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".ps-item-meta{display:-webkit-box;min-width:0;max-width:100%;margin:0;font-size:11.5px;line-height:1.5;color:var(--muted);overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow-wrap:anywhere}",
     ".ps-tag{flex-shrink:0;font-size:10.5px;padding:3px 9px;border-radius:999px;background:var(--gold-bg);color:var(--gold-ink);border:1px solid #efe2c4;white-space:nowrap}",
     ".ps-tag.is-orig{background:var(--sage-bg);color:var(--sage-ink);border-color:#d7e6da}",
     ".ps-empty{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}",
@@ -252,14 +252,15 @@
     ".ps-target-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
     ".ps-target input{width:120px;height:34px;padding:0 10px;border-radius:10px;border:1px solid var(--border);font-family:inherit;font-size:13px;color:var(--espresso);text-align:center}",
     ".ps-target input:focus{outline:none;border-color:var(--espresso)}",
-    ".ps-btn{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--muted);font-family:inherit;font-size:12.5px;cursor:pointer}",
+    ".ps-btn{min-height:44px;height:44px;padding:0 18px;touch-action:manipulation;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--muted);font-family:inherit;font-size:12.5px;cursor:pointer}",
     ".ps-btn:hover{border-color:var(--border-strong);color:var(--espresso)}",
     ".ps-btn.is-on{background:var(--espresso);border-color:var(--espresso);color:#fff}",
     ".ps-status{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}",
     ".ps-status.is-hit{color:var(--sage-ink)}",
     ".ps-status.is-over{color:#a9482f}",
     ".ps-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}",
-    ".ps-daily{margin:0 0 30px;padding:18px;border:1px solid var(--border);border-radius:var(--radius-lg);background:linear-gradient(180deg,var(--gold-bg),#fff)}",
+    ".ps-daily{margin:0 0 30px;padding:18px;border:1px solid var(--border);border-radius:var(--radius-lg);background:linear-gradient(180deg,var(--gold-bg),#fff);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}",
+    ".ps-daily:active{transform:scale(.997)}",
     ".ps-daily-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}",
     ".ps-daily-head strong{font-size:13px;letter-spacing:.02em;color:var(--gold-ink)}",
     ".ps-daily-head span{font-size:11.5px;color:var(--muted-light)}",
@@ -501,8 +502,20 @@
       '<button type="button" class="ps-btn" data-ps-open="' + esc(p.id) + '">شوف تفاصيله</button>' +
       "</div></div>";
     hero.parentNode.insertBefore(sec, hero.nextSibling);
-    sec.querySelector("[data-ps-open]").addEventListener("click", function () {
+    sec.setAttribute("role", "button");
+    sec.setAttribute("tabindex", "0");
+    sec.setAttribute("aria-label", "شوف تفاصيل " + p.name);
+    function openDaily(ev) {
+      /* أي تاتش على الكارت كله يفتح العطر، مش الزرار لوحده */
+      if (ev && ev.target && ev.target.closest && ev.target.closest("a")) return;
       document.dispatchEvent(new CustomEvent("perfume-open", { detail: { id: p.id } }));
+    }
+    sec.addEventListener("click", openDaily);
+    sec.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        openDaily(ev);
+      }
     });
   }
 
