@@ -25,6 +25,12 @@
   text-decoration: none;
 }
 
+.wordmark .wm-mark {
+  display: block;
+  color: var(--brand-accent-deep);
+  margin-bottom: 4px;
+}
+
 .wordmark .wm-ar {
   font-family: var(--font-display);
   font-size: 26px;
@@ -152,6 +158,11 @@
 
 /* ---------- الموبايل ---------- */
 @media (max-width: 640px) {
+  .wordmark .wm-mark {
+    height: 22px;
+    width: auto;
+    margin-bottom: 3px;
+  }
   .wordmark .wm-ar {
     font-size: 22px;
   }
