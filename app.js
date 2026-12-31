@@ -300,6 +300,41 @@
     return list;
   }
 
+  /* الهرم لو موجود ومتقسّم. لو النوتات موجودة بس من غير تقسيم، بنعرضها كلها
+     تحت عنوان "النوتات" بدل ما نعرض تلات سطور فاضية. ولو مفيش نوتات خالص، بنقول كده. */
+  function renderPyramid(p, renderTagBtns) {
+    const pyr = p.pyramid || {};
+    const top = pyr.top || [], heart = pyr.heart || [], base = pyr.base || [];
+    if (top.length || heart.length || base.length) {
+      return `
+          <div class="pyramid-box">
+            <div class="pyramid-row">
+              <span class="pyramid-label">الافتتاحية</span>
+              <div class="pyramid-tags">${renderTagBtns(top)}</div>
+            </div>
+            <div class="pyramid-row">
+              <span class="pyramid-label">القلب</span>
+              <div class="pyramid-tags">${renderTagBtns(heart)}</div>
+            </div>
+            <div class="pyramid-row">
+              <span class="pyramid-label">القاعدة</span>
+              <div class="pyramid-tags">${renderTagBtns(base)}</div>
+            </div>
+          </div>`;
+    }
+    const flat = getAllNotes(p);
+    if (flat.length) {
+      return `
+          <div class="pyramid-box">
+            <div class="pyramid-row">
+              <span class="pyramid-label">النوتات</span>
+              <div class="pyramid-tags">${renderTagBtns(flat)}</div>
+            </div>
+          </div>`;
+    }
+    return '<p class="detail-desc">النوتات مش مسجّلة للعطر ده لسه.</p>';
+  }
+
   function renderCard(p) {
     const isFav = state.favorites.has(p.id);
     const isCmp = state.compareIds.includes(p.id);
@@ -625,20 +660,7 @@
 
           <p class="detail-desc">${escapeHtml(p.description)}</p>
 
-          <div class="pyramid-box">
-            <div class="pyramid-row">
-              <span class="pyramid-label">الافتتاحية</span>
-              <div class="pyramid-tags">${renderTagBtns(p.pyramid?.top)}</div>
-            </div>
-            <div class="pyramid-row">
-              <span class="pyramid-label">القلب</span>
-              <div class="pyramid-tags">${renderTagBtns(p.pyramid?.heart)}</div>
-            </div>
-            <div class="pyramid-row">
-              <span class="pyramid-label">القاعدة</span>
-              <div class="pyramid-tags">${renderTagBtns(p.pyramid?.base)}</div>
-            </div>
-          </div>
+          ${renderPyramid(p, renderTagBtns)}
 
           <div class="meters">
             <div>

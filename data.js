@@ -23505,3 +23505,6 @@ window.CATEGORY_META = {
   unisex: { label: "للجنسين", order: 2 },
   women: { label: "حريمي", order: 3 }
 };
+
+/* تاريخ آخر تحديث لبيانات الكتالوج — بيتغير كل مرة البيانات تتحدث */
+window.CATALOG_UPDATED = "2026-12-31";
