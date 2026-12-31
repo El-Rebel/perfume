@@ -51,6 +51,17 @@
     return out;
   }
 
+  /* الموديل ساعات بيحط خروم بعد النص الحقيقي (وسوم زي <OCR/> وحروف من لغات
+     تانية). بنسيب العربي واللاتيني والأرقام بس، ونقصّر السطر. */
+  function cleanRead(t) {
+    return String(t || "")
+      .replace(/<[^>]{0,24}>/g, " ")
+      .replace(/[^A-Za-z0-9\u0600-\u06FF\s.,'&\-]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 110);
+  }
+
   function normName(v) {
     return String(v || "")
       .toLowerCase()
@@ -157,7 +168,7 @@
           if (opts.status) opts.status("");
           if (opts.finish) {
             opts.finish(
-              { raw: body.text || "", matches: withCatalogueSiblings(demoteSiblings(toMatches(body.matches))), conf: 100 },
+              { raw: cleanRead(body.text), matches: withCatalogueSiblings(demoteSiblings(toMatches(body.matches))), conf: 100 },
               opts.usedCrop,
               opts.side
             );
