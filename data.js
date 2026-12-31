@@ -13761,7 +13761,8 @@ window.PERFUMES = [
     "projection": 80,
     "perfumer": "NYL Perfumes",
     "description": "من إن واي إل — ميرور لـ Vibrato Sospiro. نوتاته: برغموت، ياسمين، جريب فروت، زنجبيل، نوتات عشبية. مناسب لـ ربيعي، صيفي.",
-    "officialUrl": "https://nylperfumes.com/"
+    "officialUrl": "https://nylperfumes.com/",
+    "notesSource": "https://nylperfumes.com/products/sahel-sos"
   },
   {
     "id": "nyl-tiger-inspired-by-tygar-bvlgari",
@@ -13787,7 +13788,7 @@ window.PERFUMES = [
       "زنجبيل",
       "أمبروكسان",
       "مسك",
-      "نجيل"
+      "فيتيفر"
     ],
     "pyramid": {
       "top": [
@@ -13799,14 +13800,15 @@ window.PERFUMES = [
       "base": [
         "أمبروكسان",
         "مسك",
-        "نجيل"
+        "فيتيفر"
       ]
     },
     "longevity": 92,
     "projection": 88,
     "perfumer": "NYL Perfumes",
     "description": "من إن واي إل — ميرور لـ Tygar – Bvlgari. نوتاته: جريب فروت، زنجبيل، أمبروكسان، مسك، نجيل. مناسب لـ طول السنة.",
-    "officialUrl": "https://nylperfumes.com/"
+    "officialUrl": "https://nylperfumes.com/",
+    "notesSource": "https://nylperfumes.com/products/tiger-inspired-by-tygar-bvlgari"
   },
   {
     "id": "nyl-red-nyl-inspired-by-hibiscus-mahajad-maison-crivelli",
@@ -13833,7 +13835,7 @@ window.PERFUMES = [
       "ورد",
       "كشمش أسود",
       "قرفة",
-      "فانيلا",
+      "فانيليا",
       "جلد",
       "مسك",
       "أمبريت"
@@ -13848,7 +13850,7 @@ window.PERFUMES = [
         "قرفة"
       ],
       "base": [
-        "فانيلا",
+        "فانيليا",
         "جلد",
         "مسك",
         "أمبريت"
@@ -13858,7 +13860,8 @@ window.PERFUMES = [
     "projection": 88,
     "perfumer": "NYL Perfumes",
     "description": "من إن واي إل — ميرور لـ Hibiscus Mahajád – Maison Crivelli. نوتاته: كركديه، ورد، كشمش أسود، قرفة، فانيلا. مناسب لـ شتوي، خريفي.",
-    "officialUrl": "https://nylperfumes.com/"
+    "officialUrl": "https://nylperfumes.com/",
+    "notesSource": "https://nylperfumes.com/products/red-nyl-inspired-by-hibiscus-mahajad-maison-crivelli"
   },
   {
     "id": "nyl-musk-soul-inspired-by-musk-therapy-initio",
@@ -13886,7 +13889,7 @@ window.PERFUMES = [
       "ماغنوليا بيضاء",
       "كشمش أسود",
       "مسك أبيض",
-      "صندل"
+      "خشب الصندل"
     ],
     "pyramid": {
       "top": [
@@ -13899,14 +13902,15 @@ window.PERFUMES = [
       ],
       "base": [
         "مسك أبيض",
-        "صندل"
+        "خشب الصندل"
       ]
     },
     "longevity": 92,
     "projection": 68,
     "perfumer": "NYL Perfumes",
     "description": "من إن واي إل — ميرور لـ Musk Therapy – Initio. نوتاته: برغموت، يوسفي، ماغنوليا بيضاء، كشمش أسود، مسك أبيض. مناسب لـ ربيعي، صيفي.",
-    "officialUrl": "https://nylperfumes.com/"
+    "officialUrl": "https://nylperfumes.com/",
+    "notesSource": "https://nylperfumes.com/products/musk-soul-inspired-by-musk-therapy-initio"
   },
   {
     "id": "nyl-green-roma-inspired-by-valentino-born-in-roma-green-stravaganza",
@@ -14150,7 +14154,7 @@ window.PERFUMES = [
       "ليمون صقلي",
       "فواكه",
       "مسك أبيض",
-      "فانيلا مدغشقر",
+      "فانيليا مدغشقر",
       "عنبر"
     ],
     "pyramid": {
@@ -14164,7 +14168,7 @@ window.PERFUMES = [
       ],
       "base": [
         "مسك أبيض",
-        "فانيلا مدغشقر",
+        "فانيليا مدغشقر",
         "عنبر"
       ]
     },
@@ -14172,7 +14176,8 @@ window.PERFUMES = [
     "projection": 80,
     "perfumer": "NYL Perfumes",
     "description": "من إن واي إل — ميرور لـ Erba Pura. نوتاته: برتقال صقلي، برغموت كالابريا، ليمون صقلي، فواكه، مسك أبيض. مناسب لـ ربيعي، صيفي.",
-    "officialUrl": "https://nylperfumes.com/"
+    "officialUrl": "https://nylperfumes.com/",
+    "notesSource": "https://nylperfumes.com/products/pura-doola"
   },
   {
     "id": "nyl-mid-night-hash",
