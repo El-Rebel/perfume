@@ -14805,7 +14805,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "الصلاحي للعطور",
-    "description": "من الصلاحي للعطور — ميرور لـ Bleu de Chanel. نوتاته: جريب فروت، ليمون، نعناع، فلفل، ورد. مناسب لـ طول السنة."
+    "description": "من الصلاحي للعطور — ميرور لـ Bleu de Chanel. نوتاته: جريب فروت، ليمون، نعناع، فلفل، ورد. مناسب لـ طول السنة.",
+    "officialUrl": "https://alsalahyperfume.top/"
   },
   {
     "id": "sal-khamrah",
@@ -14841,7 +14842,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "الصلاحي للعطور",
-    "description": "من الصلاحي للعطور — ميرور لـ Khamrah. نوتاته: قرفة، جوزة الطيب، برغموت، تمر، برالين. مناسب لـ طول السنة."
+    "description": "من الصلاحي للعطور — ميرور لـ Khamrah. نوتاته: قرفة، جوزة الطيب، برغموت، تمر، برالين. مناسب لـ طول السنة.",
+    "officialUrl": "https://alsalahyperfume.top/"
   },
   {
     "id": "sal-imperial-valley",
@@ -14880,7 +14882,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "الصلاحي للعطور",
-    "description": "من الصلاحي للعطور — ميرور لـ Imperial valley. نوتاته: برغموت، دافانا، فلفل، ورد، إكليل الجبل. مناسب لـ طول السنة."
+    "description": "من الصلاحي للعطور — ميرور لـ Imperial valley. نوتاته: برغموت، دافانا، فلفل، ورد، إكليل الجبل. مناسب لـ طول السنة.",
+    "officialUrl": "https://alsalahyperfume.top/"
   },
   {
     "id": "sal-erba-pura",
@@ -14915,7 +14918,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "الصلاحي للعطور",
-    "description": "من الصلاحي للعطور — ميرور لـ Erba pura. نوتاته: حمضيات، فواكه، مسك، عنبر. مناسب لـ طول السنة."
+    "description": "من الصلاحي للعطور — ميرور لـ Erba pura. نوتاته: حمضيات، فواكه، مسك، عنبر. مناسب لـ طول السنة.",
+    "officialUrl": "https://alsalahyperfume.top/"
   },
   {
     "id": "sal-burberry-her",
@@ -14948,7 +14952,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "الصلاحي للعطور",
-    "description": "من الصلاحي للعطور — ميرور لـ Burberry her. نوتاته: كرز، عنبر. مناسب لـ طول السنة."
+    "description": "من الصلاحي للعطور — ميرور لـ Burberry her. نوتاته: كرز، عنبر. مناسب لـ طول السنة.",
+    "officialUrl": "https://alsalahyperfume.top/"
   },
   {
     "id": "sal-sauvage",
@@ -14986,7 +14991,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "الصلاحي للعطور",
-    "description": "من الصلاحي للعطور — ميرور لـ Sauvage. نوتاته: برغموت، حمضيات، فلفل، لافندر، عنبر. مناسب لـ طول السنة."
+    "description": "من الصلاحي للعطور — ميرور لـ Sauvage. نوتاته: برغموت، حمضيات، فلفل، لافندر، عنبر. مناسب لـ طول السنة.",
+    "officialUrl": "https://alsalahyperfume.top/"
   },
   {
     "id": "sal-kayali-marshmallow",
@@ -15022,7 +15028,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "الصلاحي للعطور",
-    "description": "من الصلاحي للعطور — ميرور لـ Kayali marshmallow. نوتاته: ورد، فراولة، جوز الهند، فريزيا، مسك. مناسب لـ طول السنة."
+    "description": "من الصلاحي للعطور — ميرور لـ Kayali marshmallow. نوتاته: ورد، فراولة، جوز الهند، فريزيا، مسك. مناسب لـ طول السنة.",
+    "officialUrl": "https://alsalahyperfume.top/"
   },
   {
     "id": "sal-bianco-latte",
@@ -15057,7 +15064,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "الصلاحي للعطور",
-    "description": "من الصلاحي للعطور — ميرور لـ Bianco Latte. نوتاته: كراميل، عسل، كومارين، مسك. مناسب لـ طول السنة."
+    "description": "من الصلاحي للعطور — ميرور لـ Bianco Latte. نوتاته: كراميل، عسل، كومارين، مسك. مناسب لـ طول السنة.",
+    "officialUrl": "https://alsalahyperfume.top/"
   },
   {
     "id": "sal-yara-candy",
@@ -15092,7 +15100,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "الصلاحي للعطور",
-    "description": "من الصلاحي للعطور — ميرور لـ Yara candy. نوتاته: فراولة، يوسفي، مسك، عنبر. مناسب لـ طول السنة."
+    "description": "من الصلاحي للعطور — ميرور لـ Yara candy. نوتاته: فراولة، يوسفي، مسك، عنبر. مناسب لـ طول السنة.",
+    "officialUrl": "https://alsalahyperfume.top/"
   },
   {
     "id": "sal-la-vie-est-belle",
@@ -15129,7 +15138,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "الصلاحي للعطور",
-    "description": "من الصلاحي للعطور — ميرور لـ La Vie Est Belle. نوتاته: كمثرى، ياسمين، زهر البرتقال، برتقال، برالين. مناسب لـ طول السنة."
+    "description": "من الصلاحي للعطور — ميرور لـ La Vie Est Belle. نوتاته: كمثرى، ياسمين، زهر البرتقال، برتقال، برالين. مناسب لـ طول السنة.",
+    "officialUrl": "https://alsalahyperfume.top/"
   },
   {
     "id": "sal-hudson-valley",
@@ -15164,7 +15174,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "الصلاحي للعطور",
-    "description": "من الصلاحي للعطور — ميرور لـ Hudson valley. نوتاته: زعفران، ورد، عنبر، باتشولي. مناسب لـ طول السنة."
+    "description": "من الصلاحي للعطور — ميرور لـ Hudson valley. نوتاته: زعفران، ورد، عنبر، باتشولي. مناسب لـ طول السنة.",
+    "officialUrl": "https://alsalahyperfume.top/"
   },
   {
     "id": "sal-altha-r",
@@ -15202,7 +15213,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "الصلاحي للعطور",
-    "description": "من الصلاحي للعطور — ميرور لـ Althaïr. نوتاته: قرفة، هيل، برغموت، زهر البرتقال، برتقال. مناسب لـ طول السنة."
+    "description": "من الصلاحي للعطور — ميرور لـ Althaïr. نوتاته: قرفة، هيل، برغموت، زهر البرتقال، برتقال. مناسب لـ طول السنة.",
+    "officialUrl": "https://alsalahyperfume.top/"
   },
   {
     "id": "diwan-elite",
@@ -15239,7 +15251,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Diwan Fragrances",
-    "description": "من ديوان — ميرور لـ COROMANDEL EAU DE PARFUM. نوتاته: روم، حمضيات، ورد، باتشولي، شوكولاتة. مناسب لـ طول السنة."
+    "description": "من ديوان — ميرور لـ COROMANDEL EAU DE PARFUM. نوتاته: روم، حمضيات، ورد، باتشولي، شوكولاتة. مناسب لـ طول السنة.",
+    "officialUrl": "https://diwanfragrances.com/"
   },
   {
     "id": "diwan-momento-x",
@@ -15273,7 +15286,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Diwan Fragrances",
-    "description": "من ديوان — ميرور لـ Y EAU DE TOILETTE. نوتاته: خشب الأرز. مناسب لـ طول السنة."
+    "description": "من ديوان — ميرور لـ Y EAU DE TOILETTE. نوتاته: خشب الأرز. مناسب لـ طول السنة.",
+    "officialUrl": "https://diwanfragrances.com/"
   },
   {
     "id": "diwan-legacy",
@@ -15311,7 +15325,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Diwan Fragrances",
-    "description": "من ديوان — ميرور لـ HERO ELIXIR DE PARFUM. نوتاته: جلد، فانيلا، تونكا، خشب الأرز، دخان. مناسب لـ شتوي، خريفي."
+    "description": "من ديوان — ميرور لـ HERO ELIXIR DE PARFUM. نوتاته: جلد، فانيلا، تونكا، خشب الأرز، دخان. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://diwanfragrances.com/"
   },
   {
     "id": "diwan-macho",
@@ -15371,7 +15386,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Diwan Fragrances",
-    "description": "من ديوان — ميرور لـ Le Male Le Parfum. نوتاته: لافندر، نعناع، هيل، برغموت، شيبة. مناسب لـ طول السنة."
+    "description": "من ديوان — ميرور لـ Le Male Le Parfum. نوتاته: لافندر، نعناع، هيل، برغموت، شيبة. مناسب لـ طول السنة.",
+    "officialUrl": "https://diwanfragrances.com/"
   },
   {
     "id": "diwan-sweet-desire",
@@ -15409,7 +15425,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Diwan Fragrances",
-    "description": "من ديوان — ميرور لـ Baccarat Rouge Extrait. نوتاته: لوز، زعفران، ياسمين، خشب الأرز، عنبر. مناسب لـ شتوي، خريفي."
+    "description": "من ديوان — ميرور لـ Baccarat Rouge Extrait. نوتاته: لوز، زعفران، ياسمين، خشب الأرز، عنبر. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://diwanfragrances.com/"
   },
   {
     "id": "diwan-elixir",
@@ -15467,7 +15484,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Diwan Fragrances",
-    "description": "من ديوان — ميرور لـ Sauvage Elixir. نوتاته: برغموت كالابريا، فلفل، فلفل سيتشوان، لافندر، فلفل وردي. مناسب لـ طول السنة."
+    "description": "من ديوان — ميرور لـ Sauvage Elixir. نوتاته: برغموت كالابريا، فلفل، فلفل سيتشوان، لافندر، فلفل وردي. مناسب لـ طول السنة.",
+    "officialUrl": "https://diwanfragrances.com/"
   },
   {
     "id": "diwan-hype",
@@ -15505,7 +15523,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Diwan Fragrances",
-    "description": "من ديوان — ميرور لـ STRONGER WITH YOU INTENSELY. نوتاته: سترون، رمان، توابل، فلفل، ورد. مناسب لـ شتوي، خريفي."
+    "description": "من ديوان — ميرور لـ STRONGER WITH YOU INTENSELY. نوتاته: سترون، رمان، توابل، فلفل، ورد. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://diwanfragrances.com/"
   },
   {
     "id": "diwan-farland",
@@ -15539,7 +15558,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Diwan Fragrances",
-    "description": "من ديوان — ميرور لـ Outlands Amouage. نوتاته: زهر البرتقال. مناسب لـ طول السنة."
+    "description": "من ديوان — ميرور لـ Outlands Amouage. نوتاته: زهر البرتقال. مناسب لـ طول السنة.",
+    "officialUrl": "https://diwanfragrances.com/"
   },
   {
     "id": "diwan-mouchi",
@@ -15576,7 +15596,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Diwan Fragrances",
-    "description": "من ديوان — ميرور لـ POWER OF YOU. نوتاته: رمان، باشن فروت، برتقال، ليمون، فرانجيباني. مناسب لـ طول السنة."
+    "description": "من ديوان — ميرور لـ POWER OF YOU. نوتاته: رمان، باشن فروت، برتقال، ليمون، فرانجيباني. مناسب لـ طول السنة.",
+    "officialUrl": "https://diwanfragrances.com/"
   },
   {
     "id": "diwan-checkmate",
@@ -15611,7 +15632,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Diwan Fragrances",
-    "description": "من ديوان — ميرور لـ PRADA L’HOMME. نوتاته: خشب الأرز. مناسب لـ شتوي، خريفي."
+    "description": "من ديوان — ميرور لـ PRADA L’HOMME. نوتاته: خشب الأرز. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://diwanfragrances.com/"
   },
   {
     "id": "diwan-hook",
@@ -15648,7 +15670,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Diwan Fragrances",
-    "description": "من ديوان — ميرور لـ STRONGER WITH YOU POWERFULLY. نوتاته: سترون، رمان، توابل، فانيلا، كرز. مناسب لـ طول السنة."
+    "description": "من ديوان — ميرور لـ STRONGER WITH YOU POWERFULLY. نوتاته: سترون، رمان، توابل، فانيلا، كرز. مناسب لـ طول السنة.",
+    "officialUrl": "https://diwanfragrances.com/"
   },
   {
     "id": "diwan-iconic",
@@ -15712,7 +15735,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Diwan Fragrances",
-    "description": "من ديوان — ميرور لـ BLEU DE CHANEL L&#8217;EXCLUSIF. نوتاته: جريب فروت، ليمون، نعناع، فلفل وردي، زنجبيل. مناسب لـ طول السنة."
+    "description": "من ديوان — ميرور لـ BLEU DE CHANEL L&#8217;EXCLUSIF. نوتاته: جريب فروت، ليمون، نعناع، فلفل وردي، زنجبيل. مناسب لـ طول السنة.",
+    "officialUrl": "https://diwanfragrances.com/"
   },
   {
     "id": "noses-between-us",
@@ -15748,7 +15772,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Noses",
-    "description": "من نوز — ميرور لـ vanilla powder. نوتاته: فانيلا، فانيلا مدغشقر، خلاصة الفانيلا، جوز الهند. مناسب لـ شتوي، خريفي."
+    "description": "من نوز — ميرور لـ vanilla powder. نوتاته: فانيلا، فانيلا مدغشقر، خلاصة الفانيلا، جوز الهند. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://noses.me/"
   },
   {
     "id": "noses-mon-cherry",
@@ -15783,7 +15808,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Noses",
-    "description": "من نوز — ميرور لـ French defense. نوتاته: إبرة الراعي. مناسب لـ شتوي، خريفي."
+    "description": "من نوز — ميرور لـ French defense. نوتاته: إبرة الراعي. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://noses.me/"
   },
   {
     "id": "noses-black-tie",
@@ -15832,7 +15858,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Noses",
-    "description": "من نوز — ميرور لـ Guerlain Néroli Outrenoir. نوتاته: برغموت، ليمون، يوسفي، جريب فروت، بيتيغرين. مناسب لـ طول السنة."
+    "description": "من نوز — ميرور لـ Guerlain Néroli Outrenoir. نوتاته: برغموت، ليمون، يوسفي، جريب فروت، بيتيغرين. مناسب لـ طول السنة.",
+    "officialUrl": "https://noses.me/"
   },
   {
     "id": "noses-golden-crust",
@@ -15866,7 +15893,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Noses",
-    "description": "من نوز — نوتاته: كراميل، قرفة، سكر. مناسب لـ طول السنة."
+    "description": "من نوز — نوتاته: كراميل، قرفة، سكر. مناسب لـ طول السنة.",
+    "officialUrl": "https://noses.me/"
   },
   {
     "id": "noses-vanilla-bloom",
@@ -15902,7 +15930,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Noses",
-    "description": "من نوز — نوتاته: فانيلا، أوركيد، جوز الهند، تمر. مناسب لـ شتوي، خريفي."
+    "description": "من نوز — نوتاته: فانيلا، أوركيد، جوز الهند، تمر. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://noses.me/"
   },
   {
     "id": "noses-crazy-pineapple",
@@ -15938,7 +15967,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Noses",
-    "description": "من نوز — نوتاته: أناناس، ياسمين، أوركيد، عنبر. مناسب لـ شتوي، خريفي."
+    "description": "من نوز — نوتاته: أناناس، ياسمين، أوركيد، عنبر. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://noses.me/"
   },
   {
     "id": "noses-crazy-marshmallow",
@@ -15972,7 +16002,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Noses",
-    "description": "من نوز — نوتاته: مارشميلو، فراولة، جوز الهند. مناسب لـ طول السنة."
+    "description": "من نوز — نوتاته: مارشميلو، فراولة، جوز الهند. مناسب لـ طول السنة.",
+    "officialUrl": "https://noses.me/"
   },
   {
     "id": "noses-blush-bloom",
@@ -16007,7 +16038,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Noses",
-    "description": "من نوز — نوتاته: ورد، فانيلا، كركديه. مناسب لـ شتوي، خريفي."
+    "description": "من نوز — نوتاته: ورد، فانيلا، كركديه. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://noses.me/"
   },
   {
     "id": "noses-coastal",
@@ -16043,7 +16075,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Noses",
-    "description": "من نوز — نوتاته: ملح، نوتات بحرية، ياسمين، كراميل. مناسب لـ ربيعي، صيفي."
+    "description": "من نوز — نوتاته: ملح، نوتات بحرية، ياسمين، كراميل. مناسب لـ ربيعي، صيفي.",
+    "officialUrl": "https://noses.me/"
   },
   {
     "id": "noses-no-regrets",
@@ -16079,7 +16112,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Noses",
-    "description": "من نوز — نوتاته: فواكه، توت العليق، يوسفي، هيل، جلد. مناسب لـ طول السنة."
+    "description": "من نوز — نوتاته: فواكه، توت العليق، يوسفي، هيل، جلد. مناسب لـ طول السنة.",
+    "officialUrl": "https://noses.me/"
   },
   {
     "id": "noses-blue-elixir",
@@ -16118,7 +16152,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Noses",
-    "description": "من نوز — نوتاته: برغموت، يوسفي أخضر، باتشولي. مناسب لـ طول السنة."
+    "description": "من نوز — نوتاته: برغموت، يوسفي أخضر، باتشولي. مناسب لـ طول السنة.",
+    "officialUrl": "https://noses.me/"
   },
   {
     "id": "noses-lush",
@@ -16151,7 +16186,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Noses",
-    "description": "من نوز — نوتاته: جوز الهند، مانجو. مناسب لـ طول السنة."
+    "description": "من نوز — نوتاته: جوز الهند، مانجو. مناسب لـ طول السنة.",
+    "officialUrl": "https://noses.me/"
   },
   {
     "id": "kq-king-qutuz",
@@ -17709,7 +17745,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Myth Perfume",
     "description": "من ميث — نوتاته: نيرولي، فانيلا، برغموت، بيتيغرين. مناسب لـ طول السنة.",
-    "notesSource": "https://myth-perfume.com/products/of-oedipus"
+    "notesSource": "https://myth-perfume.com/products/of-oedipus",
+    "officialUrl": "https://myth-perfume.com/",
+    "shopUrl": "https://myth-perfume.com/products/of-oedipus"
   },
   {
     "id": "myth-the-first-day",
@@ -17761,7 +17799,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Myth Perfume",
     "description": "من ميث — نوتاته: سرو، ريحان، نعناع، حمضيات، أعشاب. مناسب لـ ربيعي، صيفي.",
-    "notesSource": "https://myth-perfume.com/products/of-the-first-day"
+    "notesSource": "https://myth-perfume.com/products/of-the-first-day",
+    "officialUrl": "https://myth-perfume.com/",
+    "shopUrl": "https://myth-perfume.com/products/of-the-first-day"
   },
   {
     "id": "myth-the-knight",
@@ -17809,7 +17849,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Myth Perfume",
     "description": "من ميث — نوتاته: ورد، عود، عنبر. مناسب لـ شتوي، خريفي.",
-    "notesSource": "https://myth-perfume.com/products/of-the-knight"
+    "notesSource": "https://myth-perfume.com/products/of-the-knight",
+    "officialUrl": "https://myth-perfume.com/",
+    "shopUrl": "https://myth-perfume.com/products/of-the-knight"
   },
   {
     "id": "myth-pygmalion",
@@ -17843,7 +17885,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Myth Perfume",
-    "description": "من ميث — نوتاته: عنبر. مناسب لـ طول السنة."
+    "description": "من ميث — نوتاته: عنبر. مناسب لـ طول السنة.",
+    "officialUrl": "https://myth-perfume.com/"
   },
   {
     "id": "myth-the-rose-war",
@@ -17898,7 +17941,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Myth Perfume",
     "description": "من ميث — نوتاته: ورد، مسك، بخور، زعفران، برغموت. مناسب لـ طول السنة.",
-    "notesSource": "https://myth-perfume.com/products/of-the-rose-war"
+    "notesSource": "https://myth-perfume.com/products/of-the-rose-war",
+    "officialUrl": "https://myth-perfume.com/",
+    "shopUrl": "https://myth-perfume.com/products/of-the-rose-war"
   },
   {
     "id": "myth-ishtar",
@@ -17952,7 +17997,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Myth Perfume",
     "description": "من ميث — نوتاته: إيلنغ إيلنغ، زنجبيل، فلفل وردي، فلفل، أعشاب. مناسب لـ ربيعي، صيفي.",
-    "notesSource": "https://myth-perfume.com/products/of-ishtar"
+    "notesSource": "https://myth-perfume.com/products/of-ishtar",
+    "officialUrl": "https://myth-perfume.com/",
+    "shopUrl": "https://myth-perfume.com/products/of-ishtar"
   },
   {
     "id": "myth-the-alchemist",
@@ -18023,7 +18070,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Myth Perfume",
     "description": "من ميث — نوتاته: برغموت، ورد دمشقي، ورد، باتشولي، توابل. مناسب لـ طول السنة.",
-    "notesSource": "https://myth-perfume.com/products/of-the-alchemist"
+    "notesSource": "https://myth-perfume.com/products/of-the-alchemist",
+    "officialUrl": "https://myth-perfume.com/",
+    "shopUrl": "https://myth-perfume.com/products/of-the-alchemist"
   },
   {
     "id": "myth-eden",
@@ -18059,7 +18108,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Myth Perfume",
-    "description": "من ميث — نوتاته: برتقال، برغموت. مناسب لـ طول السنة."
+    "description": "من ميث — نوتاته: برتقال، برغموت. مناسب لـ طول السنة.",
+    "officialUrl": "https://myth-perfume.com/"
   },
   {
     "id": "myth-jazz",
@@ -18125,7 +18175,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Myth Perfume",
     "description": "من ميث — نوتاته: جلد. مناسب لـ شتوي، خريفي.",
-    "notesSource": "https://myth-perfume.com/products/of-jazz"
+    "notesSource": "https://myth-perfume.com/products/of-jazz",
+    "officialUrl": "https://myth-perfume.com/",
+    "shopUrl": "https://myth-perfume.com/products/of-jazz"
   },
   {
     "id": "myth-mozart",
@@ -18180,7 +18232,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Myth Perfume",
     "description": "من ميث — نوتاته: باتشولي، مسك. مناسب لـ شتوي، خريفي.",
-    "notesSource": "https://myth-perfume.com/products/of-mozart"
+    "notesSource": "https://myth-perfume.com/products/of-mozart",
+    "officialUrl": "https://myth-perfume.com/",
+    "shopUrl": "https://myth-perfume.com/products/of-mozart"
   },
   {
     "id": "myth-the-diplomat",
@@ -18242,7 +18296,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Myth Perfume",
     "description": "من ميث — مناسب لـ ربيعي، صيفي.",
-    "notesSource": "https://myth-perfume.com/products/of-the-diplomat"
+    "notesSource": "https://myth-perfume.com/products/of-the-diplomat",
+    "officialUrl": "https://myth-perfume.com/",
+    "shopUrl": "https://myth-perfume.com/products/of-the-diplomat"
   },
   {
     "id": "myth-the-midlife-crisis",
@@ -18307,7 +18363,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Myth Perfume",
     "description": "من ميث — مناسب لـ ربيعي، صيفي.",
-    "notesSource": "https://myth-perfume.com/products/of-the-midlife-crisis"
+    "notesSource": "https://myth-perfume.com/products/of-the-midlife-crisis",
+    "officialUrl": "https://myth-perfume.com/",
+    "shopUrl": "https://myth-perfume.com/products/of-the-midlife-crisis"
   },
   {
     "id": "sevilla-saffron-musk",
@@ -18341,7 +18399,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Sevilla Fragrances",
-    "description": "من سيفيا — نوتاته: زعفران، مسك، توابل. مناسب لـ طول السنة."
+    "description": "من سيفيا — نوتاته: زعفران، مسك، توابل. مناسب لـ طول السنة.",
+    "officialUrl": "https://www.sevillafragrances.com/"
   },
   {
     "id": "sevilla-spice-amber",
@@ -18376,7 +18435,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Sevilla Fragrances",
-    "description": "من سيفيا — نوتاته: عنبر، هيل، بنزوين، صندل. مناسب لـ طول السنة."
+    "description": "من سيفيا — نوتاته: عنبر، هيل، بنزوين، صندل. مناسب لـ طول السنة.",
+    "officialUrl": "https://www.sevillafragrances.com/"
   },
   {
     "id": "sevilla-raspberry-noir",
@@ -18413,7 +18473,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Sevilla Fragrances",
-    "description": "من سيفيا — نوتاته: زعفران، عود، مسك، جلد، توت العليق. مناسب لـ شتوي، خريفي."
+    "description": "من سيفيا — نوتاته: زعفران، عود، مسك، جلد، توت العليق. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://www.sevillafragrances.com/"
   },
   {
     "id": "sevilla-sparkles",
@@ -18466,7 +18527,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Sevilla Fragrances",
     "description": "من سيفيا — نوتاته: لايم، نوتات بحرية، لافندر. مناسب لـ طول السنة.",
-    "notesSource": "https://www.sevillafragrances.com/products/sparkles"
+    "notesSource": "https://www.sevillafragrances.com/products/sparkles",
+    "officialUrl": "https://www.sevillafragrances.com/",
+    "shopUrl": "https://www.sevillafragrances.com/products/sparkles"
   },
   {
     "id": "sevilla-tonka-bois",
@@ -18501,7 +18564,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Sevilla Fragrances",
-    "description": "من سيفيا — نوتاته: بخور، تونكا، نوتات خشبية. مناسب لـ شتوي، خريفي."
+    "description": "من سيفيا — نوتاته: بخور، تونكا، نوتات خشبية. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://www.sevillafragrances.com/"
   },
   {
     "id": "sevilla-iris-gloss",
@@ -18555,7 +18619,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Sevilla Fragrances",
     "description": "من سيفيا — نوتاته: توابل، سوسن (إيريس)، لوز، مسك، فانيلا. مناسب لـ شتوي، خريفي.",
-    "notesSource": "https://www.sevillafragrances.com/products/iris-gloss"
+    "notesSource": "https://www.sevillafragrances.com/products/iris-gloss",
+    "officialUrl": "https://www.sevillafragrances.com/",
+    "shopUrl": "https://www.sevillafragrances.com/products/iris-gloss"
   },
   {
     "id": "sevilla-crinoline",
@@ -18612,7 +18678,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Sevilla Fragrances",
     "description": "من سيفيا — نوتاته: يوسفي، ماغنوليا، برتقال، خشب الكشمير، مسك. مناسب لـ طول السنة.",
-    "notesSource": "https://www.sevillafragrances.com/products/crinoline"
+    "notesSource": "https://www.sevillafragrances.com/products/crinoline",
+    "officialUrl": "https://www.sevillafragrances.com/",
+    "shopUrl": "https://www.sevillafragrances.com/products/crinoline"
   },
   {
     "id": "sevilla-your-dragee",
@@ -18648,7 +18716,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Sevilla Fragrances",
-    "description": "من سيفيا — نوتاته: لوز، يانسون، فانيلا، بنزوين. مناسب لـ شتوي، خريفي."
+    "description": "من سيفيا — نوتاته: لوز، يانسون، فانيلا، بنزوين. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://www.sevillafragrances.com/"
   },
   {
     "id": "sevilla-rose-mood",
@@ -18699,7 +18768,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Sevilla Fragrances",
     "description": "من سيفيا — نوتاته: ريحان، برغموت، بخور، ورد. مناسب لـ طول السنة.",
-    "notesSource": "https://www.sevillafragrances.com/products/rose-mood"
+    "notesSource": "https://www.sevillafragrances.com/products/rose-mood",
+    "officialUrl": "https://www.sevillafragrances.com/",
+    "shopUrl": "https://www.sevillafragrances.com/products/rose-mood"
   },
   {
     "id": "sevilla-radiance",
@@ -18736,7 +18807,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Sevilla Fragrances",
-    "description": "من سيفيا — نوتاته: جوز الهند، لبن، عسل، عنبر، مسك. مناسب لـ شتوي، خريفي."
+    "description": "من سيفيا — نوتاته: جوز الهند، لبن، عسل، عنبر، مسك. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://www.sevillafragrances.com/"
   },
   {
     "id": "sevilla-spice-luban",
@@ -18770,7 +18842,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Sevilla Fragrances",
-    "description": "من سيفيا — نوتاته: توابل، بنزوين. مناسب لـ شتوي، خريفي."
+    "description": "من سيفيا — نوتاته: توابل، بنزوين. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://www.sevillafragrances.com/"
   },
   {
     "id": "sevilla-rum-vani",
@@ -18802,7 +18875,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Sevilla Fragrances",
-    "description": "من سيفيا — نوتاته: روم. مناسب لـ طول السنة."
+    "description": "من سيفيا — نوتاته: روم. مناسب لـ طول السنة.",
+    "officialUrl": "https://www.sevillafragrances.com/"
   },
   {
     "id": "daar-no-destination",
@@ -18836,7 +18910,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Daar of Vanilla",
-    "description": "من دار أوف فانيلا — نوتاته: كرز، تبغ. مناسب لـ شتوي، خريفي."
+    "description": "من دار أوف فانيلا — نوتاته: كرز، تبغ. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://www.daarofvanilla.com/"
   },
   {
     "id": "daar-vanilla-theory",
@@ -18869,7 +18944,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Daar of Vanilla",
-    "description": "من دار أوف فانيلا — نوتاته: فانيلا. مناسب لـ شتوي، خريفي."
+    "description": "من دار أوف فانيلا — نوتاته: فانيلا. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://www.daarofvanilla.com/"
   },
   {
     "id": "daar-khan-el-khalili",
@@ -18902,7 +18978,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Daar of Vanilla",
-    "description": "من دار أوف فانيلا — نوتاته: توابل. مناسب لـ شتوي، خريفي."
+    "description": "من دار أوف فانيلا — نوتاته: توابل. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://www.daarofvanilla.com/"
   },
   {
     "id": "daar-plumeria-rosa",
@@ -18932,7 +19009,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Daar of Vanilla",
-    "description": "من دار أوف فانيلا — مناسب لـ طول السنة."
+    "description": "من دار أوف فانيلا — مناسب لـ طول السنة.",
+    "officialUrl": "https://www.daarofvanilla.com/"
   },
   {
     "id": "daar-cookie-melt",
@@ -18965,7 +19043,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Daar of Vanilla",
-    "description": "من دار أوف فانيلا — نوتاته: لوز، فانيلا. مناسب لـ طول السنة."
+    "description": "من دار أوف فانيلا — نوتاته: لوز، فانيلا. مناسب لـ طول السنة.",
+    "officialUrl": "https://www.daarofvanilla.com/"
   },
   {
     "id": "daar-melon-aura",
@@ -18998,7 +19077,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Daar of Vanilla",
-    "description": "من دار أوف فانيلا — نوتاته: باتشولي، عنبر. مناسب لـ طول السنة."
+    "description": "من دار أوف فانيلا — نوتاته: باتشولي، عنبر. مناسب لـ طول السنة.",
+    "officialUrl": "https://www.daarofvanilla.com/"
   },
   {
     "id": "elghazaly-victory-ex",
@@ -19050,7 +19130,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Elghazaly",
-    "description": "من الغزالي — ميرور لـ Invictus Victory Elixir. نوتاته: نوتات بحرية، جريب فروت، يوسفي، ورق الغار، ياسمين. مناسب لـ طول السنة."
+    "description": "من الغزالي — ميرور لـ Invictus Victory Elixir. نوتاته: نوتات بحرية، جريب فروت، يوسفي، ورق الغار، ياسمين. مناسب لـ طول السنة.",
+    "officialUrl": "https://elghazalyperfume.com/"
   },
   {
     "id": "elghazaly-black-body",
@@ -19110,7 +19191,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Elghazaly",
-    "description": "من الغزالي — ميرور لـ Le Male Le Parfum. نوتاته: لافندر، نعناع، هيل، برغموت، شيبة. مناسب لـ طول السنة."
+    "description": "من الغزالي — ميرور لـ Le Male Le Parfum. نوتاته: لافندر، نعناع، هيل، برغموت، شيبة. مناسب لـ طول السنة.",
+    "officialUrl": "https://elghazalyperfume.com/"
   },
   {
     "id": "elghazaly-golden-body",
@@ -19170,7 +19252,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Elghazaly",
-    "description": "من الغزالي — ميرور لـ Le Male Elixir. نوتاته: لافندر، نعناع، هيل، برغموت، شيبة. مناسب لـ طول السنة."
+    "description": "من الغزالي — ميرور لـ Le Male Elixir. نوتاته: لافندر، نعناع، هيل، برغموت، شيبة. مناسب لـ طول السنة.",
+    "officialUrl": "https://elghazalyperfume.com/"
   },
   {
     "id": "elghazaly-lion",
@@ -19228,7 +19311,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Elghazaly",
-    "description": "من الغزالي — ميرور لـ Sauvage Elixir. نوتاته: برغموت كالابريا، فلفل، فلفل سيتشوان، لافندر، فلفل وردي. مناسب لـ طول السنة."
+    "description": "من الغزالي — ميرور لـ Sauvage Elixir. نوتاته: برغموت كالابريا، فلفل، فلفل سيتشوان، لافندر، فلفل وردي. مناسب لـ طول السنة.",
+    "officialUrl": "https://elghazalyperfume.com/"
   },
   {
     "id": "elghazaly-deep",
@@ -19287,7 +19371,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Elghazaly",
-    "description": "من الغزالي — ميرور لـ Sauvage EDT. نوتاته: برغموت كالابريا، فلفل، فلفل سيتشوان، لافندر، فلفل وردي. مناسب لـ ربيعي، صيفي."
+    "description": "من الغزالي — ميرور لـ Sauvage EDT. نوتاته: برغموت كالابريا، فلفل، فلفل سيتشوان، لافندر، فلفل وردي. مناسب لـ ربيعي، صيفي.",
+    "officialUrl": "https://elghazalyperfume.com/"
   },
   {
     "id": "elghazaly-wonder",
@@ -19321,7 +19406,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Elghazaly",
-    "description": "من الغزالي — ميرور لـ Wanderlust. نوتاته: ليمون، قرفة، عود. مناسب لـ طول السنة."
+    "description": "من الغزالي — ميرور لـ Wanderlust. نوتاته: ليمون، قرفة، عود. مناسب لـ طول السنة.",
+    "officialUrl": "https://elghazalyperfume.com/"
   },
   {
     "id": "elghazaly-exit",
@@ -19355,7 +19441,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Elghazaly",
-    "description": "من الغزالي — ميرور لـ Existence. نوتاته: ياسمين، ورد، تمر. مناسب لـ طول السنة."
+    "description": "من الغزالي — ميرور لـ Existence. نوتاته: ياسمين، ورد، تمر. مناسب لـ طول السنة.",
+    "officialUrl": "https://elghazalyperfume.com/"
   },
   {
     "id": "elghazaly-great-oud",
@@ -19402,7 +19489,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Elghazaly",
-    "description": "من الغزالي — ميرور لـ Oud for Greatness. نوتاته: زعفران، جوزة الطيب، لافندر، عود، باتشولي. مناسب لـ شتوي، خريفي."
+    "description": "من الغزالي — ميرور لـ Oud for Greatness. نوتاته: زعفران، جوزة الطيب، لافندر، عود، باتشولي. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://elghazalyperfume.com/"
   },
   {
     "id": "elghazaly-berbs",
@@ -19436,7 +19524,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Elghazaly",
-    "description": "من الغزالي — ميرور لـ Purpose. نوتاته: برغموت، توابل، تمر. مناسب لـ طول السنة."
+    "description": "من الغزالي — ميرور لـ Purpose. نوتاته: برغموت، توابل، تمر. مناسب لـ طول السنة.",
+    "officialUrl": "https://elghazalyperfume.com/"
   },
   {
     "id": "elghazaly-tabac",
@@ -19471,7 +19560,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Elghazaly",
-    "description": "من الغزالي — ميرور لـ Tobacco Mandarin. نوتاته: تبغ، برتقال، دخان، تمر. مناسب لـ طول السنة."
+    "description": "من الغزالي — ميرور لـ Tobacco Mandarin. نوتاته: تبغ، برتقال، دخان، تمر. مناسب لـ طول السنة.",
+    "officialUrl": "https://elghazalyperfume.com/"
   },
   {
     "id": "elghazaly-smoke",
@@ -19506,7 +19596,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Elghazaly",
-    "description": "من الغزالي — ميرور لـ Smoke. نوتاته: تبغ، دخان، تمر. مناسب لـ شتوي، خريفي."
+    "description": "من الغزالي — ميرور لـ Smoke. نوتاته: تبغ، دخان، تمر. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://elghazalyperfume.com/"
   },
   {
     "id": "elghazaly-c-caramel",
@@ -19540,7 +19631,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Elghazaly",
-    "description": "من الغزالي — ميرور لـ Sea Salt Caramel. نوتاته: ملح، كراميل، تمر. مناسب لـ طول السنة."
+    "description": "من الغزالي — ميرور لـ Sea Salt Caramel. نوتاته: ملح، كراميل، تمر. مناسب لـ طول السنة.",
+    "officialUrl": "https://elghazalyperfume.com/"
   },
   {
     "id": "sigma-lightbrown",
@@ -19592,7 +19684,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Sigma Perfumes",
-    "description": "من سيجما — ميرور لـ invictus Rabanne. نوتاته: نوتات بحرية، جريب فروت، يوسفي، ورق الغار، ياسمين. مناسب لـ طول السنة."
+    "description": "من سيجما — ميرور لـ invictus Rabanne. نوتاته: نوتات بحرية، جريب فروت، يوسفي، ورق الغار، ياسمين. مناسب لـ طول السنة.",
+    "officialUrl": "https://sigmaperfumes.com/"
   },
   {
     "id": "sigma-dark-black",
@@ -19648,7 +19741,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Sigma Perfumes",
-    "description": "من سيجما — ميرور لـ Scandal Pour Homme. نوتاته: برتقال دموي، يوسفي، عسل، غاردينيا، زهر البرتقال. مناسب لـ طول السنة."
+    "description": "من سيجما — ميرور لـ Scandal Pour Homme. نوتاته: برتقال دموي، يوسفي، عسل، غاردينيا، زهر البرتقال. مناسب لـ طول السنة.",
+    "officialUrl": "https://sigmaperfumes.com/"
   },
   {
     "id": "sigma-cold-blue",
@@ -19684,7 +19778,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Sigma Perfumes",
-    "description": "من سيجما — ميرور لـ Spicebomb. نوتاته: خشب الغاياك، طحلب البلوط. مناسب لـ طول السنة."
+    "description": "من سيجما — ميرور لـ Spicebomb. نوتاته: خشب الغاياك، طحلب البلوط. مناسب لـ طول السنة.",
+    "officialUrl": "https://sigmaperfumes.com/"
   },
   {
     "id": "sigma-extreme-red",
@@ -19744,7 +19839,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Sigma Perfumes",
-    "description": "من سيجما — ميرور لـ Le Male. نوتاته: لافندر، نعناع، هيل، برغموت، شيبة. مناسب لـ طول السنة."
+    "description": "من سيجما — ميرور لـ Le Male. نوتاته: لافندر، نعناع، هيل، برغموت، شيبة. مناسب لـ طول السنة.",
+    "officialUrl": "https://sigmaperfumes.com/"
   },
   {
     "id": "sigma-fruity-oud-extrait",
@@ -19779,7 +19875,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Sigma Perfumes",
-    "description": "من سيجما — نوتاته: عود، فواكه، زعفران. مناسب لـ شتوي، خريفي."
+    "description": "من سيجما — نوتاته: عود، فواكه، زعفران. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://sigmaperfumes.com/"
   },
   {
     "id": "sigma-sexy-morning-extrait",
@@ -19814,7 +19911,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Sigma Perfumes",
-    "description": "من سيجما — نوتاته: أناناس، جريب فروت، ياسمين، خشب الأرز. مناسب لـ طول السنة."
+    "description": "من سيجما — نوتاته: أناناس، جريب فروت، ياسمين، خشب الأرز. مناسب لـ طول السنة.",
+    "officialUrl": "https://sigmaperfumes.com/"
   },
   {
     "id": "sigma-caress-kiss-extrait",
@@ -19851,7 +19949,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Sigma Perfumes",
-    "description": "من سيجما — نوتاته: روم، كرز، فانيلا، ورد، عنبر. مناسب لـ شتوي، خريفي."
+    "description": "من سيجما — نوتاته: روم، كرز، فانيلا، ورد، عنبر. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://sigmaperfumes.com/"
   },
   {
     "id": "sigma-sexy-night-extrait",
@@ -19886,7 +19985,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Sigma Perfumes",
-    "description": "من سيجما — نوتاته: قهوة، روم، كراميل، سكر. مناسب لـ طول السنة."
+    "description": "من سيجما — نوتاته: قهوة، روم، كراميل، سكر. مناسب لـ طول السنة.",
+    "officialUrl": "https://sigmaperfumes.com/"
   },
   {
     "id": "sigma-hug-kiss-extrait",
@@ -19920,7 +20020,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Sigma Perfumes",
-    "description": "من سيجما — نوتاته: جوز الهند، كراميل، لبن. مناسب لـ طول السنة."
+    "description": "من سيجما — نوتاته: جوز الهند، كراميل، لبن. مناسب لـ طول السنة.",
+    "officialUrl": "https://sigmaperfumes.com/"
   },
   {
     "id": "sigma-shower-together-extrait",
@@ -19954,7 +20055,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Sigma Perfumes",
-    "description": "من سيجما — نوتاته: ليمون، مسك، تمر. مناسب لـ طول السنة."
+    "description": "من سيجما — نوتاته: ليمون، مسك، تمر. مناسب لـ طول السنة.",
+    "officialUrl": "https://sigmaperfumes.com/"
   },
   {
     "id": "sigma-x",
@@ -19989,7 +20091,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Sigma Perfumes",
-    "description": "من سيجما — نوتاته: فانيلا، توابل، عنبر. مناسب لـ شتوي، خريفي."
+    "description": "من سيجما — نوتاته: فانيلا، توابل، عنبر. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://sigmaperfumes.com/"
   },
   {
     "id": "sigma-gentle-man",
@@ -20024,7 +20127,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Sigma Perfumes",
-    "description": "من سيجما — نوتاته: فواكه، أعشاب، مسك. مناسب لـ شتوي، خريفي."
+    "description": "من سيجما — نوتاته: فواكه، أعشاب، مسك. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://sigmaperfumes.com/"
   },
   {
     "id": "niche-halo-eau-de-parfum",
@@ -20061,7 +20165,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Niche Essences",
-    "description": "من نيش إيسنسز — ميرور لـ Roja's Elysium. نوتاته: جريب فروت، ليمون، برغموت، لايم، لافندر. مناسب لـ طول السنة."
+    "description": "من نيش إيسنسز — ميرور لـ Roja's Elysium. نوتاته: جريب فروت، ليمون، برغموت، لايم، لافندر. مناسب لـ طول السنة.",
+    "officialUrl": "https://nicheessences.com/"
   },
   {
     "id": "niche-oud-seduction-eau-de-parfum",
@@ -20099,7 +20204,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Niche Essences",
-    "description": "من نيش إيسنسز — ميرور لـ Maison Crivelli’s Oud Maracuja. نوتاته: عود، باشن فروت، فواكه، نوتات فاكهية، زعفران. مناسب لـ شتوي، خريفي."
+    "description": "من نيش إيسنسز — ميرور لـ Maison Crivelli’s Oud Maracuja. نوتاته: عود، باشن فروت، فواكه، نوتات فاكهية، زعفران. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://nicheessences.com/"
   },
   {
     "id": "niche-sinful-eau-de-parfum",
@@ -20156,7 +20262,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Niche Essences",
-    "description": "من نيش إيسنسز — ميرور لـ Jean Paul Gaultier’s Scandal. نوتاته: برتقال دموي، يوسفي، عسل، غاردينيا، زهر البرتقال. مناسب لـ ربيعي، صيفي."
+    "description": "من نيش إيسنسز — ميرور لـ Jean Paul Gaultier’s Scandal. نوتاته: برتقال دموي، يوسفي، عسل، غاردينيا، زهر البرتقال. مناسب لـ ربيعي، صيفي.",
+    "officialUrl": "https://nicheessences.com/"
   },
   {
     "id": "niche-kinky-eau-de-parfum",
@@ -20192,7 +20299,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Niche Essences",
-    "description": "من نيش إيسنسز — ميرور لـ the sensual depth of Kirke. نوتاته: باشن فروت، خوخ، كمثرى، توت العليق، كشمش أسود. مناسب لـ طول السنة."
+    "description": "من نيش إيسنسز — ميرور لـ the sensual depth of Kirke. نوتاته: باشن فروت، خوخ، كمثرى، توت العليق، كشمش أسود. مناسب لـ طول السنة.",
+    "officialUrl": "https://nicheessences.com/"
   },
   {
     "id": "niche-mardi-gras-eau-de-parfum",
@@ -20227,7 +20335,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Niche Essences",
-    "description": "من نيش إيسنسز — ميرور لـ the at. نوتاته: عنبر، لابدانوم إسباني، لابدانوم، برتقال. مناسب لـ طول السنة."
+    "description": "من نيش إيسنسز — ميرور لـ the at. نوتاته: عنبر، لابدانوم إسباني، لابدانوم، برتقال. مناسب لـ طول السنة.",
+    "officialUrl": "https://nicheessences.com/"
   },
   {
     "id": "niche-magnum-eau-de-parfum",
@@ -20288,7 +20397,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Niche Essences",
-    "description": "من نيش إيسنسز — ميرور لـ the legendary Aventus profile. نوتاته: برغموت، كشمش أسود، تفاح، ليمون، فلفل وردي. مناسب لـ ربيعي، صيفي."
+    "description": "من نيش إيسنسز — ميرور لـ the legendary Aventus profile. نوتاته: برغموت، كشمش أسود، تفاح، ليمون، فلفل وردي. مناسب لـ ربيعي، صيفي.",
+    "officialUrl": "https://nicheessences.com/"
   },
   {
     "id": "niche-sweet-trouble-eau-de-parfum",
@@ -20323,7 +20433,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Niche Essences",
-    "description": "من نيش إيسنسز — نوتاته: فاوانيا، ورد، فانيلا، مسك. مناسب لـ طول السنة."
+    "description": "من نيش إيسنسز — نوتاته: فاوانيا، ورد، فانيلا، مسك. مناسب لـ طول السنة.",
+    "officialUrl": "https://nicheessences.com/"
   },
   {
     "id": "niche-maverick-eau-de-parfum",
@@ -20358,7 +20469,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Niche Essences",
-    "description": "من نيش إيسنسز — نوتاته: تفاح، برغموت، زنجبيل. مناسب لـ ربيعي، صيفي."
+    "description": "من نيش إيسنسز — نوتاته: تفاح، برغموت، زنجبيل. مناسب لـ ربيعي، صيفي.",
+    "officialUrl": "https://nicheessences.com/"
   },
   {
     "id": "niche-verdict-eau-de-parfum",
@@ -20393,7 +20505,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Niche Essences",
-    "description": "من نيش إيسنسز — نوتاته: أناناس، برغموت، جريب فروت. مناسب لـ ربيعي، صيفي."
+    "description": "من نيش إيسنسز — نوتاته: أناناس، برغموت، جريب فروت. مناسب لـ ربيعي، صيفي.",
+    "officialUrl": "https://nicheessences.com/"
   },
   {
     "id": "niche-kingpin-eau-de-parfum",
@@ -20428,7 +20541,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Niche Essences",
-    "description": "من نيش إيسنسز — نوتاته: برغموت، ليمون، لافندر. مناسب لـ ربيعي، صيفي."
+    "description": "من نيش إيسنسز — نوتاته: برغموت، ليمون، لافندر. مناسب لـ ربيعي، صيفي.",
+    "officialUrl": "https://nicheessences.com/"
   },
   {
     "id": "niche-musk-petale-eau-de-parfum",
@@ -20465,7 +20579,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Niche Essences",
-    "description": "من نيش إيسنسز — نوتاته: مسك، ورد بلغاري، ورد، ياسمين، برتقال. مناسب لـ طول السنة."
+    "description": "من نيش إيسنسز — نوتاته: مسك، ورد بلغاري، ورد، ياسمين، برتقال. مناسب لـ طول السنة.",
+    "officialUrl": "https://nicheessences.com/"
   },
   {
     "id": "niche-argento-vivo-eau-de-parfum",
@@ -20502,7 +20617,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Niche Essences",
-    "description": "من نيش إيسنسز — نوتاته: فواكه، مانجو، برغموت، يوسفي، برقوق. مناسب لـ ربيعي، صيفي."
+    "description": "من نيش إيسنسز — نوتاته: فواكه، مانجو، برغموت، يوسفي، برقوق. مناسب لـ ربيعي، صيفي.",
+    "officialUrl": "https://nicheessences.com/"
   },
   {
     "id": "ksv-ksv",
@@ -20537,7 +20653,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "KSV",
-    "description": "من كي إس في — نوتاته: مسك، ورد، مسك أبيض. مناسب لـ شتوي، خريفي."
+    "description": "من كي إس في — نوتاته: مسك، ورد، مسك أبيض. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://ksv-eg.com/"
   },
   {
     "id": "ksv-ksv-2",
@@ -20574,7 +20691,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "KSV",
-    "description": "من كي إس في — نوتاته: فاوانيا، ورد، سفرجل، عنبر، تين. مناسب لـ شتوي، خريفي."
+    "description": "من كي إس في — نوتاته: فاوانيا، ورد، سفرجل، عنبر، تين. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://ksv-eg.com/"
   },
   {
     "id": "ksv-ksv-3",
@@ -20609,7 +20727,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "KSV",
-    "description": "من كي إس في — نوتاته: ورد، روم، فراولة. مناسب لـ شتوي، خريفي."
+    "description": "من كي إس في — نوتاته: ورد، روم، فراولة. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://ksv-eg.com/"
   },
   {
     "id": "ksv-ksv-4",
@@ -20646,7 +20765,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "KSV",
-    "description": "من كي إس في — نوتاته: مسك، رمان، فواكه، عنبر، برغموت. مناسب لـ طول السنة."
+    "description": "من كي إس في — نوتاته: مسك، رمان، فواكه، عنبر، برغموت. مناسب لـ طول السنة.",
+    "officialUrl": "https://ksv-eg.com/"
   },
   {
     "id": "ksv-ksv-5",
@@ -20683,7 +20803,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "KSV",
-    "description": "من كي إس في — نوتاته: لوز، قهوة، برغموت، ليمون، مسك. مناسب لـ طول السنة."
+    "description": "من كي إس في — نوتاته: لوز، قهوة، برغموت، ليمون، مسك. مناسب لـ طول السنة.",
+    "officialUrl": "https://ksv-eg.com/"
   },
   {
     "id": "ksv-ksv-6",
@@ -20720,7 +20841,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "KSV",
-    "description": "من كي إس في — نوتاته: عسل، يوسفي، ورد، مسك، ياسمين. مناسب لـ طول السنة."
+    "description": "من كي إس في — نوتاته: عسل، يوسفي، ورد، مسك، ياسمين. مناسب لـ طول السنة.",
+    "officialUrl": "https://ksv-eg.com/"
   },
   {
     "id": "ksv-ksv-7",
@@ -20757,7 +20879,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "KSV",
-    "description": "من كي إس في — نوتاته: فواكه، كرز، حمضيات، لبن، بنفسج. مناسب لـ طول السنة."
+    "description": "من كي إس في — نوتاته: فواكه، كرز، حمضيات، لبن، بنفسج. مناسب لـ طول السنة.",
+    "officialUrl": "https://ksv-eg.com/"
   },
   {
     "id": "ksv-ksv-8",
@@ -20795,7 +20918,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "KSV",
-    "description": "من كي إس في — نوتاته: فواكه، تين، فريزيا، خوخ، صندل. مناسب لـ شتوي، خريفي."
+    "description": "من كي إس في — نوتاته: فواكه، تين، فريزيا، خوخ، صندل. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://ksv-eg.com/"
   },
   {
     "id": "ksv-ksv-9",
@@ -20832,7 +20956,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "KSV",
-    "description": "من كي إس في — نوتاته: برغموت، لافندر، عنبر، مسك، بتولا. مناسب لـ طول السنة."
+    "description": "من كي إس في — نوتاته: برغموت، لافندر، عنبر، مسك، بتولا. مناسب لـ طول السنة.",
+    "officialUrl": "https://ksv-eg.com/"
   },
   {
     "id": "ksv-ksv-10",
@@ -20869,7 +20994,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "KSV",
-    "description": "من كي إس في — نوتاته: توابل، كمثرى، لافندر، نعناع، برغموت. مناسب لـ طول السنة."
+    "description": "من كي إس في — نوتاته: توابل، كمثرى، لافندر، نعناع، برغموت. مناسب لـ طول السنة.",
+    "officialUrl": "https://ksv-eg.com/"
   },
   {
     "id": "ksv-ksv-11",
@@ -20907,7 +21033,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "KSV",
-    "description": "من كي إس في — نوتاته: برتقال، يوسفي، عسل، غاردينيا، زهر البرتقال. مناسب لـ ربيعي، صيفي."
+    "description": "من كي إس في — نوتاته: برتقال، يوسفي، عسل، غاردينيا، زهر البرتقال. مناسب لـ ربيعي، صيفي.",
+    "officialUrl": "https://ksv-eg.com/"
   },
   {
     "id": "ksv-ksv-3-2",
@@ -20944,7 +21071,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "KSV",
-    "description": "من كي إس في — نوتاته: برغموت، فلفل، ورد، هيل، إبرة الراعي. مناسب لـ طول السنة."
+    "description": "من كي إس في — نوتاته: برغموت، فلفل، ورد، هيل، إبرة الراعي. مناسب لـ طول السنة.",
+    "officialUrl": "https://ksv-eg.com/"
   },
   {
     "id": "royalenoir-sweet-fire-intense-extrait-de-parfum",
@@ -22165,7 +22293,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Auralia",
-    "description": "من أوراليا — نوتاته: جلد، توابل، ورد، بخور، باتشولي. مناسب لـ طول السنة."
+    "description": "من أوراليا — نوتاته: جلد، توابل، ورد، بخور، باتشولي. مناسب لـ طول السنة.",
+    "officialUrl": "https://auraliaperfume.com/"
   },
   {
     "id": "auralia-al-quds-the-captive",
@@ -22203,7 +22332,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Auralia",
-    "description": "من أوراليا — نوتاته: بخور، عود، راتنجات، تين، نجيل. مناسب لـ شتوي، خريفي."
+    "description": "من أوراليا — نوتاته: بخور، عود، راتنجات، تين، نجيل. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://auraliaperfume.com/"
   },
   {
     "id": "auralia-amber-tea",
@@ -22240,7 +22370,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Auralia",
-    "description": "من أوراليا — نوتاته: عنبر، شاي، برتقال، زهر البرتقال، فانيلا. مناسب لـ طول السنة."
+    "description": "من أوراليا — نوتاته: عنبر، شاي، برتقال، زهر البرتقال، فانيلا. مناسب لـ طول السنة.",
+    "officialUrl": "https://auraliaperfume.com/"
   },
   {
     "id": "auralia-1o1-amber",
@@ -22277,7 +22408,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Auralia",
-    "description": "من أوراليا — نوتاته: عنبر، دخان، لابدانوم، فانيلا، صندل. مناسب لـ طول السنة."
+    "description": "من أوراليا — نوتاته: عنبر، دخان، لابدانوم، فانيلا، صندل. مناسب لـ طول السنة.",
+    "officialUrl": "https://auraliaperfume.com/"
   },
   {
     "id": "auralia-1o1-indian-oud",
@@ -22312,7 +22444,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Auralia",
-    "description": "من أوراليا — نوتاته: عود، نوتات خشبية، إيزو إي سوبر. مناسب لـ شتوي، خريفي."
+    "description": "من أوراليا — نوتاته: عود، نوتات خشبية، إيزو إي سوبر. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://auraliaperfume.com/"
   },
   {
     "id": "auralia-1o1-taif-rose",
@@ -22349,7 +22482,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Auralia",
-    "description": "من أوراليا — نوتاته: ورد الطائف، ورد، نوتات خشبية، إيزو إي سوبر، أمبروكسان. مناسب لـ شتوي، خريفي."
+    "description": "من أوراليا — نوتاته: ورد الطائف، ورد، نوتات خشبية، إيزو إي سوبر، أمبروكسان. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://auraliaperfume.com/"
   },
   {
     "id": "auralia-1o1-saffron",
@@ -22387,7 +22521,8 @@ window.PERFUMES = [
     "longevity": 92,
     "projection": 70,
     "perfumer": "Auralia",
-    "description": "من أوراليا — نوتاته: زعفران، جلد، ورد، بتولا، لابدانوم. مناسب لـ شتوي، خريفي."
+    "description": "من أوراليا — نوتاته: زعفران، جلد، ورد، بتولا، لابدانوم. مناسب لـ شتوي، خريفي.",
+    "officialUrl": "https://auraliaperfume.com/"
   },
   {
     "id": "auralia-61-the-first-day-chapter-1",
@@ -22424,7 +22559,8 @@ window.PERFUMES = [
     "longevity": 82,
     "projection": 70,
     "perfumer": "Auralia",
-    "description": "من أوراليا — نوتاته: برغموت، سترون، ملح، فلفل وردي، فلفل. مناسب لـ طول السنة."
+    "description": "من أوراليا — نوتاته: برغموت، سترون، ملح، فلفل وردي، فلفل. مناسب لـ طول السنة.",
+    "officialUrl": "https://auraliaperfume.com/"
   },
   {
     "id": "mau-araby-perfume",
@@ -23016,7 +23152,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Kyphi Perfume",
-    "description": "من كيفي — مناسب لـ طول السنة."
+    "description": "من كيفي — مناسب لـ طول السنة.",
+    "officialUrl": "https://kyphiperfume.com/"
   },
   {
     "id": "kyphi-al-samy",
@@ -23073,7 +23210,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Kyphi Perfume",
     "description": "من كيفي — نوتاته: دافانا. مناسب لـ طول السنة.",
-    "notesSource": "https://kyphiperfume.com/en/shop/al-samy/"
+    "notesSource": "https://kyphiperfume.com/en/shop/al-samy/",
+    "officialUrl": "https://kyphiperfume.com/",
+    "shopUrl": "https://kyphiperfume.com/en/shop/al-samy/"
   },
   {
     "id": "kyphi-kyphi-close",
@@ -23126,7 +23265,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Kyphi Perfume",
     "description": "من كيفي — نوتاته: توت العليق، ليتشي. مناسب لـ طول السنة.",
-    "notesSource": "https://kyphiperfume.com/en/shop/kyphi-close/"
+    "notesSource": "https://kyphiperfume.com/en/shop/kyphi-close/",
+    "officialUrl": "https://kyphiperfume.com/",
+    "shopUrl": "https://kyphiperfume.com/en/shop/kyphi-close/"
   },
   {
     "id": "kyphi-kyphi-dark",
@@ -23195,7 +23336,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Kyphi Perfume",
     "description": "من كيفي — نوتاته: توت العليق، ليتشي. مناسب لـ طول السنة.",
-    "notesSource": "https://kyphiperfume.com/en/shop/kyphi-dark/"
+    "notesSource": "https://kyphiperfume.com/en/shop/kyphi-dark/",
+    "officialUrl": "https://kyphiperfume.com/",
+    "shopUrl": "https://kyphiperfume.com/en/shop/kyphi-dark/"
   },
   {
     "id": "kyphi-kyphi-deep",
@@ -23248,7 +23391,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Kyphi Perfume",
     "description": "من كيفي — نوتاته: كرز، بنفسج. مناسب لـ طول السنة.",
-    "notesSource": "https://kyphiperfume.com/en/shop/kyphi-deep/"
+    "notesSource": "https://kyphiperfume.com/en/shop/kyphi-deep/",
+    "officialUrl": "https://kyphiperfume.com/",
+    "shopUrl": "https://kyphiperfume.com/en/shop/kyphi-deep/"
   },
   {
     "id": "kyphi-kyphi-prime",
@@ -23303,7 +23448,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Kyphi Perfume",
     "description": "من كيفي — مناسب لـ طول السنة.",
-    "notesSource": "https://kyphiperfume.com/en/shop/kyphi-prime/"
+    "notesSource": "https://kyphiperfume.com/en/shop/kyphi-prime/",
+    "officialUrl": "https://kyphiperfume.com/",
+    "shopUrl": "https://kyphiperfume.com/en/shop/kyphi-prime/"
   },
   {
     "id": "kyphi-lord-lord",
@@ -23359,7 +23506,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Kyphi Perfume",
     "description": "من كيفي — نوتاته: لبان، جزر. مناسب لـ طول السنة.",
-    "notesSource": "https://kyphiperfume.com/en/shop/lord/"
+    "notesSource": "https://kyphiperfume.com/en/shop/lord/",
+    "officialUrl": "https://kyphiperfume.com/",
+    "shopUrl": "https://kyphiperfume.com/en/shop/lord/"
   },
   {
     "id": "kyphi-yaseento-yaseento",
@@ -23411,7 +23560,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Kyphi Perfume",
     "description": "من كيفي — نوتاته: برغموت، برتقال. مناسب لـ ربيعي، صيفي.",
-    "notesSource": "https://kyphiperfume.com/en/shop/yaseento/"
+    "notesSource": "https://kyphiperfume.com/en/shop/yaseento/",
+    "officialUrl": "https://kyphiperfume.com/",
+    "shopUrl": "https://kyphiperfume.com/en/shop/yaseento/"
   },
   {
     "id": "kyphi-vanor-02",
@@ -23465,7 +23616,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Kyphi Perfume",
     "description": "من كيفي — نوتاته: ليمون، جريب فروت. مناسب لـ ربيعي، صيفي.",
-    "notesSource": "https://kyphiperfume.com/en/shop/vanor-01-and-02/"
+    "notesSource": "https://kyphiperfume.com/en/shop/vanor-01-and-02/",
+    "officialUrl": "https://kyphiperfume.com/",
+    "shopUrl": "https://kyphiperfume.com/en/shop/vanor-01-and-02/"
   },
   {
     "id": "kyphi-kyphi-rare",
@@ -23524,7 +23677,9 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Kyphi Perfume",
     "description": "من كيفي — نوتاته: زعفران، هيل. مناسب لـ طول السنة.",
-    "notesSource": "https://kyphiperfume.com/en/shop/kyphi-rare/"
+    "notesSource": "https://kyphiperfume.com/en/shop/kyphi-rare/",
+    "officialUrl": "https://kyphiperfume.com/",
+    "shopUrl": "https://kyphiperfume.com/en/shop/kyphi-rare/"
   },
   {
     "id": "diwan-seduction",
@@ -23561,7 +23716,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Diwan Fragrances",
-    "description": "من ديوان — ميرور لـ Ultra Male. نوتاته: نعناع، برغموت، ليمون، قرفة، مريمية. مناسب لـ طول السنة."
+    "description": "من ديوان — ميرور لـ Ultra Male. نوتاته: نعناع، برغموت، ليمون، قرفة، مريمية. مناسب لـ طول السنة.",
+    "officialUrl": "https://diwanfragrances.com/"
   },
   {
     "id": "elghazaly-blue-body",
@@ -23595,7 +23751,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Elghazaly",
-    "description": "من الغزالي — ميرور لـ Ultra Male. نوتاته: لافندر، نعناع، توابل. مناسب لـ طول السنة."
+    "description": "من الغزالي — ميرور لـ Ultra Male. نوتاته: لافندر، نعناع، توابل. مناسب لـ طول السنة.",
+    "officialUrl": "https://elghazalyperfume.com/"
   },
   {
     "id": "elghazaly-marine-body",
@@ -23628,7 +23785,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Elghazaly",
-    "description": "من الغزالي — ميرور لـ Le Male Lover. نوتاته: فلفل، مسك. مناسب لـ طول السنة."
+    "description": "من الغزالي — ميرور لـ Le Male Lover. نوتاته: فلفل، مسك. مناسب لـ طول السنة.",
+    "officialUrl": "https://elghazalyperfume.com/"
   },
   {
     "id": "niche-l-homme-fatal-eau-de-parfum",
@@ -23658,7 +23816,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 70,
     "perfumer": "Niche Essences",
-    "description": "من نيش إيسنسز — ميرور لـ Le Male Elixir. مناسب لـ طول السنة."
+    "description": "من نيش إيسنسز — ميرور لـ Le Male Elixir. مناسب لـ طول السنة.",
+    "officialUrl": "https://nicheessences.com/"
   },
   {
     "id": "frankel-elysium",
@@ -23717,7 +23876,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 65,
     "perfumer": "حميد مراتي كاشاني",
-    "description": "من أساف — Frankel Collection، بيت عطور سعودي بيتباع في مصر. تركيبة حمضية عشبية بخشب ومسك في القاعدة. العطار: حميد مراتي كاشاني. السعر المعلن في مصر 1,650 ج.م لـ 100 مل (وفي متاجر تانية بيوصل 2,900). الثبات والفوحان تقديري."
+    "description": "من أساف — Frankel Collection، بيت عطور سعودي بيتباع في مصر. تركيبة حمضية عشبية بخشب ومسك في القاعدة. العطار: حميد مراتي كاشاني. السعر المعلن في مصر 1,650 ج.م لـ 100 مل (وفي متاجر تانية بيوصل 2,900). الثبات والفوحان تقديري.",
+    "officialUrl": "https://assaf.ae/"
   },
   {
     "id": "frankel-silver",
@@ -23769,7 +23929,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 65,
     "perfumer": "Assaf",
-    "description": "من أساف — Frankel Collection. منعش ونضيف، شاي أخضر وحمضيات فوق قاعدة مسك وصندل. بيتوفر 200 مل و 100 مل. السعر مش متأكد بالجنيه المصري فسايبه فاضي."
+    "description": "من أساف — Frankel Collection. منعش ونضيف، شاي أخضر وحمضيات فوق قاعدة مسك وصندل. بيتوفر 200 مل و 100 مل. السعر مش متأكد بالجنيه المصري فسايبه فاضي.",
+    "officialUrl": "https://assaf.ae/"
   },
   {
     "id": "frankel-silver-elixir",
@@ -23799,7 +23960,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 65,
     "perfumer": "Assaf",
-    "description": "من أساف — Frankel Collection، نسخة الإكسير من Silver بتركيز أعلى. النوتات مش موثقة من مصدر موثوق، فسيبتها فاضية."
+    "description": "من أساف — Frankel Collection، نسخة الإكسير من Silver بتركيز أعلى. النوتات مش موثقة من مصدر موثوق، فسيبتها فاضية.",
+    "officialUrl": "https://assaf.ae/"
   },
   {
     "id": "frankel-blue-elixir",
@@ -23829,7 +23991,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 65,
     "perfumer": "Assaf",
-    "description": "من أساف — Frankel Collection، تركيز 30% إكسير زي ما مكتوب على صفحة البراند. الحجم والنوتات مش موثقين، فسيبتهم فاضيين."
+    "description": "من أساف — Frankel Collection، تركيز 30% إكسير زي ما مكتوب على صفحة البراند. الحجم والنوتات مش موثقين، فسيبتهم فاضيين.",
+    "officialUrl": "https://assaf.ae/"
   },
   {
     "id": "frankel-ascot",
@@ -23893,7 +24056,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 65,
     "perfumer": "Assaf",
-    "description": "من أساف — Frankel Collection، 200 مل. النوتات مش موثقة من مصدر موثوق، فسيبتها فاضية."
+    "description": "من أساف — Frankel Collection، 200 مل. النوتات مش موثقة من مصدر موثوق، فسيبتها فاضية.",
+    "officialUrl": "https://assaf.ae/"
   },
   {
     "id": "frankel-afternoon",
@@ -23923,7 +24087,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 65,
     "perfumer": "Assaf",
-    "description": "من أساف — Frankel Collection، 200 مل. النوتات مش موثقة من مصدر موثوق، فسيبتها فاضية."
+    "description": "من أساف — Frankel Collection، 200 مل. النوتات مش موثقة من مصدر موثوق، فسيبتها فاضية.",
+    "officialUrl": "https://assaf.ae/"
   },
   {
     "id": "frankel-beach-afternoon",
@@ -23970,7 +24135,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 65,
     "perfumer": "Assaf",
-    "description": "من أساف — Frankel Collection، 200 مل. حمضيات وياسمين على مسك وصندل. النوتات من Parfumo."
+    "description": "من أساف — Frankel Collection، 200 مل. حمضيات وياسمين على مسك وصندل. النوتات من Parfumo.",
+    "officialUrl": "https://assaf.ae/"
   },
   {
     "id": "frankel-imagination",
@@ -24027,7 +24193,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 65,
     "perfumer": "Assaf",
-    "description": "من أساف — Frankel Collection، 200 مل. حمضيات وشاي أسود وتوابل على جاياك وباتشولي. النوتات من Parfumo."
+    "description": "من أساف — Frankel Collection، 200 مل. حمضيات وشاي أسود وتوابل على جاياك وباتشولي. النوتات من Parfumo.",
+    "officialUrl": "https://assaf.ae/"
   },
   {
     "id": "frankel-aventus-strike",
@@ -24057,7 +24224,8 @@ window.PERFUMES = [
     "longevity": 70,
     "projection": 65,
     "perfumer": "Assaf",
-    "description": "من أساف — Frankel Collection، 200 مل. النوتات مش موثقة من مصدر موثوق، فسيبتها فاضية."
+    "description": "من أساف — Frankel Collection، 200 مل. النوتات مش موثقة من مصدر موثوق، فسيبتها فاضية.",
+    "officialUrl": "https://assaf.ae/"
   }
 ];
 
@@ -24068,6 +24236,38 @@ window.CATEGORY_META = {
 };
 
 /* تاريخ آخر تحديث لبيانات الكتالوج — بيتغير كل مرة البيانات تتحدث */
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
 window.CATALOG_UPDATED = "2026-12-31";
 
 window.CATALOG_UPDATED = "2026-12-31";

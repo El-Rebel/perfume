@@ -32,6 +32,8 @@
     ".buy-btns{display:flex;gap:8px;flex-wrap:wrap}",
     ".buy-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--brand-accent);background:#fff;color:var(--brand-accent-deep);font-family:inherit;font-size:12.5px;font-weight:600;text-decoration:none}",
     ".buy-btn:hover{background:var(--brand-accent);color:var(--brand-ink)}",
+    ".buy-btn.is-brand{background:var(--brand-accent);color:var(--brand-ink);font-weight:700}",
+    ".buy-btn.is-brand:hover{background:var(--brand-accent-deep);color:#fff}",
     ".buy-note{margin:0;font-size:11px;line-height:1.7;color:var(--muted-light)}"
   ].join("\n");
 
@@ -74,7 +76,15 @@
 
   function buildBlock(p) {
     var q = queryFor(p);
-    var btns = STORES.map(function (s) {
+    var brandBtn = "";
+    if (p.shopUrl) {
+      brandBtn =
+        '<a class="buy-btn is-brand" href="' + esc(p.shopUrl) + '" target="_blank" rel="noopener noreferrer">اشتريه من موقع البراند</a>';
+    } else if (p.officialUrl) {
+      brandBtn =
+        '<a class="buy-btn is-brand" href="' + esc(p.officialUrl) + '" target="_blank" rel="noopener noreferrer">موقع البراند الرسمي</a>';
+    }
+    var btns = brandBtn + STORES.map(function (s) {
       return (
         '<a class="buy-btn" href="' + esc(s.href(q)) + '" target="_blank" rel="noopener noreferrer">' +
         esc(s.label) + "</a>"
@@ -91,7 +101,9 @@
       '<div class="buy-block" data-buy-block="1">' +
       '<p class="buy-title">فين أشتريه</p>' +
       '<div class="buy-btns">' + btns + "</div>" +
-      '<p class="buy-note">دي لينكات بحث في متاجر، مش عرض سعر منّنا — السعر اللي فوق تقدير من الكتالوج، والسعر الحقيقي هو اللي المتجر بيقوله وقت الشراء.</p>' +
+      (p.officialUrl
+        ? '<p class="buy-note">اللينك الأول بيوديك على موقع البراند نفسه' + (p.shopUrl ? " (صفحة العطر)" : "") + '، والباقي لينكات بحث في متاجر مصرية. السعر اللي فوق تقدير من الكتالوج، والسعر الحقيقي هو اللي المتجر بيقوله وقت الشراء.</p>'
+        : '<p class="buy-note">دي لينكات بحث في متاجر، مش عرض سعر منّنا — السعر اللي فوق تقدير من الكتالوج، والسعر الحقيقي هو اللي المتجر بيقوله وقت الشراء.</p>') +
       extra +
       "</div>"
     );
