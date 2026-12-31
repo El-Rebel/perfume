@@ -288,8 +288,12 @@ function matchText(text, index, opts) {
       // اسمين قريبين جداً من بعض ومفيش فرق واضح → منفتحش صفحة غلط، نعرض اختيارات
       if (gap < 0.05 && !secondIsPrefix) score = Math.min(score, 0.78);
     }
-    // عطر اسمه جزء من اسم عطر تاني، والليبل مكتوب عليه الجزء الأقصر بس
-    if (i === 0 && s.item.hasLongerSibling && s.phrase) score = Math.min(score, 0.79);
+    // عطر اسمه جزء من اسم عطر تاني، والنص اللي اتقرا قصير (يعني الليبل
+    // ممكن يكون فيه كلمة ناقصة) → نعرض اختيارات بدل ما نفتح صفحة غلط.
+    // لو النص طويل ومقروء كويس، منقصرش الثقة.
+    if (i === 0 && s.item.hasLongerSibling && s.phrase && ctx.list.length <= 4) {
+      score = Math.min(score, 0.79);
+    }
     out.push({
       id: s.item.id,
       name: s.item.name,
