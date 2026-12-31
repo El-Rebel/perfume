@@ -15885,17 +15885,27 @@ window.PERFUMES = [
    "إبرة الراعي"
   ],
   "pyramid": {
-   "top": [],
-   "heart": [
-    "إبرة الراعي"
+   "top": [
+    "كرز",
+    "ورق البنفسج"
    ],
-   "base": []
+   "heart": [
+    "ورد",
+    "جيرانيوم",
+    "ميموزا"
+   ],
+   "base": [
+    "عنبر",
+    "خشب أشقر",
+    "خشب الأرز"
+   ]
   },
   "longevity": 70,
   "projection": 70,
   "perfumer": "Noses",
   "description": "من نوز — ميرور لـ French defense. نوتاته: إبرة الراعي. مناسب لـ شتوي، خريفي.",
-  "officialUrl": "https://noses.me/"
+  "officialUrl": "https://noses.me/",
+  "notesSource": "https://noses.me/product/mon-cherry/"
  },
  {
   "id": "noses-black-tie",
@@ -18005,17 +18015,26 @@ window.PERFUMES = [
    "عنبر"
   ],
   "pyramid": {
-   "top": [],
-   "heart": [
-    "عنبر"
+   "top": [
+    "كمثرى",
+    "برغموت"
    ],
-   "base": []
+   "heart": [
+    "فاوانيا",
+    "إيلنغ إيلنغ"
+   ],
+   "base": [
+    "عنبر",
+    "تونكا",
+    "فانيلا"
+   ]
   },
   "longevity": 70,
   "projection": 70,
   "perfumer": "Myth Perfume",
   "description": "من ميث — نوتاته: عنبر. مناسب لـ طول السنة.",
-  "officialUrl": "https://myth-perfume.com/"
+  "officialUrl": "https://myth-perfume.com/",
+  "notesSource": "https://myth-perfume.com/products/pygmalion"
  },
  {
   "id": "myth-the-rose-war",
