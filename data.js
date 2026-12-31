@@ -26999,6 +26999,1060 @@ window.PERFUMES = [
   "description": "Cassili من بارفام دو مارلي — يفتح بـكشمش، برقوق، خوخ وقلبه ورد، ميموزا، زهور بيضاء وقاعدته صندل، تونكا، فانيلا.",
   "officialUrl": "https://parfums-de-marly.com/products/cassili",
   "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/CASSILI-PERFUME-75-PACK1-1X1_CENTERED_8330a36f-0f47-45fa-baff-e990e433b101.png?v=1759501491"
+ },
+ {
+  "id": "afnan-entitled-under-the-stars",
+  "name": "Entitled Under The Stars",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/afnan-entitled-under-the-stars.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "أناناس",
+   "كيوي",
+   "زهر البرتقال",
+   "ياسمين",
+   "هيليوتروب",
+   "خشب الأرز",
+   "عنبر",
+   "مسك",
+   "فانيلا"
+  ],
+  "pyramid": {
+   "top": [
+    "أناناس",
+    "كيوي"
+   ],
+   "heart": [
+    "زهر البرتقال",
+    "ياسمين",
+    "هيليوتروب"
+   ],
+   "base": [
+    "خشب الأرز",
+    "عنبر",
+    "مسك",
+    "فانيلا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Pineapple",
+    "Kiwi"
+   ],
+   "heart": [
+    "Orange Blossom",
+    "Jasmine",
+    "Heliotrope"
+   ],
+   "base": [
+    "Cedarwood",
+    "Amber",
+    "Musk",
+    "Vanilla"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Entitled Under The Stars من أفنان — يفتح بـأناناس، كيوي وقلبه زهر البرتقال، ياسمين، هيليوتروب وقاعدته خشب الأرز، عنبر، مسك.",
+  "officialUrl": "https://afnan.com/products/entitled-under-the-stars",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/PDP_under_the_stars.jpg?v=1798461137"
+ },
+ {
+  "id": "afnan-entitled-beyond-ordinary",
+  "name": "Entitled Beyond Ordinary",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/afnan-entitled-beyond-ordinary.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "ماندرين",
+   "فلفل وردي",
+   "لافندر",
+   "زيت الأمبريت",
+   "بنفسج",
+   "مريمية",
+   "زهر البرتقال",
+   "زيت الفيتيفر",
+   "غلاف الفانيلا",
+   "خشب الأرز"
+  ],
+  "pyramid": {
+   "top": [
+    "ماندرين",
+    "فلفل وردي",
+    "لافندر"
+   ],
+   "heart": [
+    "زيت الأمبريت",
+    "بنفسج",
+    "مريمية",
+    "زهر البرتقال"
+   ],
+   "base": [
+    "زيت الفيتيفر",
+    "غلاف الفانيلا",
+    "خشب الأرز"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Mandarin",
+    "Pink pepper",
+    "Lavender"
+   ],
+   "heart": [
+    "Ambrette Oil",
+    "Violet",
+    "Sage",
+    "Orange Blossom"
+   ],
+   "base": [
+    "Vetiver Oil",
+    "Vanilla Bean",
+    "Cedarwood"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Entitled Beyond Ordinary من أفنان — يفتح بـماندرين، فلفل وردي، لافندر وقلبه زيت الأمبريت، بنفسج، مريمية وقاعدته زيت الفيتيفر، غلاف الفانيلا، خشب الأرز.",
+  "officialUrl": "https://afnan.com/products/entitled-beyond-ordinary",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/PDP_Beyond_ordinary.jpg?v=1798461135"
+ },
+ {
+  "id": "afnan-malak",
+  "name": "Malak",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Oil",
+  "image": "assets/afnan-malak.jpg",
+  "price": null,
+  "sizeMl": 20,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "مارشميلو",
+   "ليمون",
+   "تفاح",
+   "زهور بيضاء",
+   "مسك",
+   "جوز الهند",
+   "زهر البرتقال",
+   "عنبر",
+   "فانيلا",
+   "سكر"
+  ],
+  "pyramid": {
+   "top": [
+    "مارشميلو",
+    "ليمون",
+    "تفاح",
+    "زهور بيضاء"
+   ],
+   "heart": [
+    "مسك",
+    "جوز الهند",
+    "زهر البرتقال"
+   ],
+   "base": [
+    "عنبر",
+    "فانيلا",
+    "سكر"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Marshmallow",
+    "Lemon",
+    "Apple",
+    "White Floral"
+   ],
+   "heart": [
+    "Musk",
+    "Coconut",
+    "Orange Blossom"
+   ],
+   "base": [
+    "Amber",
+    "Vanilla",
+    "Sugar"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Malak من أفنان — يفتح بـمارشميلو، ليمون، تفاح وقلبه مسك، جوز الهند، زهر البرتقال وقاعدته عنبر، فانيلا، سكر.",
+  "officialUrl": "https://afnan.com/products/malak-perfume-oil",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/87.png?v=1776686000"
+ },
+ {
+  "id": "afnan-kiaana-vibes",
+  "name": "Kiaana Vibes",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-kiaana-vibes.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "بيتايـا",
+   "كمثرى",
+   "فاوانيا",
+   "فرانجيباني",
+   "مسك",
+   "باتشولي",
+   "فانيلا",
+   "عنبر"
+  ],
+  "pyramid": {
+   "top": [
+    "بيتايـا",
+    "كمثرى"
+   ],
+   "heart": [
+    "فاوانيا",
+    "فرانجيباني",
+    "مسك"
+   ],
+   "base": [
+    "باتشولي",
+    "فانيلا",
+    "عنبر"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Pitahaya",
+    "Pear"
+   ],
+   "heart": [
+    "Peony",
+    "Frangipani - Musk"
+   ],
+   "base": [
+    "Patchouli",
+    "Vanilla - Amber"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Kiaana Vibes من أفنان — يفتح بـبيتايـا، كمثرى وقلبه فاوانيا، فرانجيباني، مسك وقاعدته باتشولي، فانيلا، عنبر.",
+  "officialUrl": "https://afnan.com/products/kiaana-vibes-perfume",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/84.png?v=1776685998"
+ },
+ {
+  "id": "afnan-ebdaa-concentrated-perfume-oil",
+  "name": "Ebdaa Concentrated Perfume Oil",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Oil",
+  "image": "assets/afnan-ebdaa-concentrated-perfume-oil.jpg",
+  "price": null,
+  "sizeMl": 20,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "ماندرين",
+   "برغموت",
+   "مسك",
+   "كشمش أسود",
+   "عنبر",
+   "توت العليق",
+   "نوتات بودرية",
+   "أرز",
+   "فانيلا"
+  ],
+  "pyramid": {
+   "top": [
+    "ماندرين",
+    "برغموت",
+    "مسك"
+   ],
+   "heart": [
+    "كشمش أسود",
+    "عنبر",
+    "توت العليق"
+   ],
+   "base": [
+    "نوتات بودرية",
+    "أرز",
+    "فانيلا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Mandarin",
+    "Bergamot",
+    "Musk"
+   ],
+   "heart": [
+    "Black Currant",
+    "Amber",
+    "Raspberry"
+   ],
+   "base": [
+    "Powdery Notes",
+    "Cedar",
+    "Vanilla"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Ebdaa Concentrated Perfume Oil من أفنان — يفتح بـماندرين، برغموت، مسك وقلبه كشمش أسود، عنبر، توت العليق وقاعدته نوتات بودرية، أرز، فانيلا.",
+  "officialUrl": "https://afnan.com/products/ebdaa-perfume-oil",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/81.png?v=1776685996"
+ },
+ {
+  "id": "afnan-historic-sahara",
+  "name": "Historic Sahara",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/afnan-historic-sahara.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "قرفة",
+   "حبهان",
+   "إيلمي",
+   "فانيلا",
+   "سكر",
+   "مسك",
+   "لوز",
+   "تونكا",
+   "أخشاب",
+   "برالين",
+   "أمبروكسان"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "قرفة",
+    "حبهان"
+   ],
+   "heart": [
+    "إيلمي",
+    "فانيلا",
+    "سكر"
+   ],
+   "base": [
+    "مسك",
+    "لوز",
+    "تونكا",
+    "أخشاب",
+    "برالين",
+    "أمبروكسان"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Cinnamon",
+    "Cardamom"
+   ],
+   "heart": [
+    "Elemi",
+    "Vanilla",
+    "Sugar"
+   ],
+   "base": [
+    "Musk",
+    "Almond",
+    "Tonka",
+    "Wood",
+    "Praline",
+    "Ambroxan"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Historic Sahara من أفنان — يفتح بـبرغموت، قرفة، حبهان وقلبه إيلمي، فانيلا، سكر وقاعدته مسك، لوز، تونكا.",
+  "officialUrl": "https://afnan.com/products/historic-sahara",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/HistoricSahara.png?v=1744872870"
+ },
+ {
+  "id": "afnan-supremacy-collector-s-edition",
+  "name": "Supremacy Collector's Edition",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-supremacy-collector-s-edition.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "أناناس",
+   "برغموت",
+   "تفاح",
+   "زهور بيضاء",
+   "زهر البرتقال",
+   "بتولا",
+   "عنبر",
+   "طحلب البلوط",
+   "مسك",
+   "عنبر رمادي"
+  ],
+  "pyramid": {
+   "top": [
+    "أناناس",
+    "برغموت",
+    "تفاح",
+    "زهور بيضاء"
+   ],
+   "heart": [
+    "زهر البرتقال",
+    "بتولا",
+    "عنبر"
+   ],
+   "base": [
+    "طحلب البلوط",
+    "مسك",
+    "عنبر رمادي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Pineapple",
+    "Bergamot",
+    "Apple",
+    "White Floral"
+   ],
+   "heart": [
+    "Orange Blossom",
+    "Birch",
+    "Amber"
+   ],
+   "base": [
+    "Oak Moss",
+    "Musk",
+    "Ambergris"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Supremacy Collector'S Edition من أفنان — يفتح بـأناناس، برغموت، تفاح وقلبه زهر البرتقال، بتولا، عنبر وقاعدته طحلب البلوط، مسك، عنبر رمادي.",
+  "officialUrl": "https://afnan.com/products/supremacy-collectors-edition",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/SupremacyCollectionsEditionFront_Gray.png?v=1729755757"
+ },
+ {
+  "id": "afnan-supremacy-not-only-intense-150ml",
+  "name": "Supremacy Not Only Intense 150ml",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/afnan-supremacy-not-only-intense-150ml.jpg",
+  "price": null,
+  "sizeMl": 150,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "تفاح",
+   "كشمش أسود",
+   "لافندر",
+   "باتشولي",
+   "طحلب البلوط",
+   "زعفران",
+   "مسك",
+   "عنبر رمادي"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "تفاح",
+    "كشمش أسود"
+   ],
+   "heart": [
+    "لافندر",
+    "باتشولي",
+    "طحلب البلوط"
+   ],
+   "base": [
+    "زعفران",
+    "مسك",
+    "عنبر رمادي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Apple",
+    "Black Currant"
+   ],
+   "heart": [
+    "Lavender",
+    "Patchouli",
+    "Oak Moss"
+   ],
+   "base": [
+    "Saffron",
+    "Musk",
+    "Ambergris"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Supremacy Not Only Intense - Luxury Collection - 150 Ml من أفنان — يفتح بـبرغموت، تفاح، كشمش أسود وقلبه لافندر، باتشولي، طحلب البلوط وقاعدته زعفران، مسك، عنبر رمادي.",
+  "officialUrl": "https://afnan.com/products/supremacy-not-only-intense-luxury-collection-150-ml",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/SupremacyIntenseFront_915b8ec0-5095-4040-8544-18547c50ed2a.png?v=1727708940"
+ },
+ {
+  "id": "afnan-supremacy-silver",
+  "name": "Supremacy Silver",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-supremacy-silver.jpg",
+  "price": null,
+  "sizeMl": 150,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "تفاح",
+   "برغموت",
+   "طحلب البلوط",
+   "أناناس",
+   "باتشولي",
+   "ياسمين",
+   "مسك",
+   "عنبر رمادي",
+   "بتولا"
+  ],
+  "pyramid": {
+   "top": [
+    "تفاح",
+    "برغموت",
+    "طحلب البلوط"
+   ],
+   "heart": [
+    "أناناس",
+    "باتشولي",
+    "ياسمين"
+   ],
+   "base": [
+    "مسك",
+    "عنبر رمادي",
+    "بتولا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Apple",
+    "Bergamot",
+    "Oak Moss"
+   ],
+   "heart": [
+    "Pineapple",
+    "Patchouli",
+    "Jasmine "
+   ],
+   "base": [
+    "Musk",
+    "Ambergris",
+    "Birch"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Supremacy Silver - 150 Ml من أفنان — يفتح بـتفاح، برغموت، طحلب البلوط وقلبه أناناس، باتشولي، ياسمين وقاعدته مسك، عنبر رمادي، بتولا.",
+  "officialUrl": "https://afnan.com/products/supremacy-silver-150ml",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/SupremacySilverFront_1.png?v=1727708928"
+ },
+ {
+  "id": "afnan-9am-dive",
+  "name": "9AM Dive",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-9am-dive.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "ليمون",
+   "فلفل وردي",
+   "نعناع",
+   "كشمش أسود",
+   "تفاح",
+   "بخور",
+   "أرز",
+   "باتشولي",
+   "ياسمين",
+   "زنجبيل",
+   "صندل"
+  ],
+  "pyramid": {
+   "top": [
+    "ليمون",
+    "فلفل وردي",
+    "نعناع",
+    "كشمش أسود"
+   ],
+   "heart": [
+    "تفاح",
+    "بخور",
+    "أرز"
+   ],
+   "base": [
+    "باتشولي",
+    "ياسمين",
+    "زنجبيل",
+    "صندل"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Lemon",
+    "Pink Pepper",
+    "Mint",
+    "Black Currant"
+   ],
+   "heart": [
+    "Apple",
+    "Incense",
+    "Cedar"
+   ],
+   "base": [
+    "Patchouli",
+    "Jasmine",
+    "Ginger",
+    "Sandalwood"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "9 Am Dive من أفنان — يفتح بـليمون، فلفل وردي، نعناع وقلبه تفاح، بخور، أرز وقاعدته باتشولي، ياسمين، زنجبيل.",
+  "officialUrl": "https://afnan.com/products/9-am-dive",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/9AM-Dive-01_d4bc61ac-c620-48b5-984b-c18d267d8e82.jpg?v=1727709066"
+ },
+ {
+  "id": "afnan-turathi-blue",
+  "name": "Turathi Blue",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-turathi-blue.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "ماندرين",
+   "عنبر",
+   "خشبي",
+   "مسك",
+   "باتشولي",
+   "حار منعش"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "ماندرين"
+   ],
+   "heart": [
+    "عنبر",
+    "خشبي"
+   ],
+   "base": [
+    "مسك",
+    "باتشولي",
+    "حار منعش"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Mandarin"
+   ],
+   "heart": [
+    "Amber",
+    "Woody"
+   ],
+   "base": [
+    "Musk",
+    "Patchouli",
+    "Fresh Spicy"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Turathi Blue من أفنان — يفتح بـبرغموت، ماندرين وقلبه عنبر، خشبي وقاعدته مسك، باتشولي، حار منعش.",
+  "officialUrl": "https://afnan.com/products/turathi-blue-homme",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Turathi_Blue-1.png?v=1742203702"
+ },
+ {
+  "id": "afnan-supremacy-not-only-intense-100ml",
+  "name": "Supremacy Not Only Intense 100ml",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/afnan-supremacy-not-only-intense-100ml.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "تفاح",
+   "كشمش أسود",
+   "لافندر",
+   "باتشولي",
+   "طحلب البلوط",
+   "زعفران",
+   "مسك",
+   "عنبر رمادي"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "تفاح",
+    "كشمش أسود"
+   ],
+   "heart": [
+    "لافندر",
+    "باتشولي",
+    "طحلب البلوط"
+   ],
+   "base": [
+    "زعفران",
+    "مسك",
+    "عنبر رمادي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Apple",
+    "Black Currant"
+   ],
+   "heart": [
+    "Lavender",
+    "Patchouli",
+    "Oak Moss"
+   ],
+   "base": [
+    "Saffron",
+    "Musk",
+    "Ambergris"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Supremacy Not Only Intense - Luxury Collection من أفنان — يفتح بـبرغموت، تفاح، كشمش أسود وقلبه لافندر، باتشولي، طحلب البلوط وقاعدته زعفران، مسك، عنبر رمادي.",
+  "officialUrl": "https://afnan.com/products/supremacy-not-only-intense",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/SupremacyIntense-Product-01.jpg?v=1727708391"
+ },
+ {
+  "id": "afnan-tribute-blue",
+  "name": "Tribute Blue",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-tribute-blue.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "فلفل إكليل",
+   "جوزة الطيب",
+   "خشب الكشمير",
+   "عنبر",
+   "فيتيفر",
+   "بخور",
+   "مسك"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "فلفل إكليل",
+    "جوزة الطيب"
+   ],
+   "heart": [
+    "خشب الكشمير",
+    "عنبر"
+   ],
+   "base": [
+    "فيتيفر",
+    "بخور",
+    "مسك"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Pimento",
+    "Nutmeg"
+   ],
+   "heart": [
+    "Cashmere Wood",
+    "Amber"
+   ],
+   "base": [
+    "Vetiver",
+    "Incense",
+    "Musk"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Tribute Blue من أفنان — يفتح بـبرغموت، فلفل إكليل، جوزة الطيب وقلبه خشب الكشمير، عنبر وقاعدته فيتيفر، بخور، مسك.",
+  "officialUrl": "https://afnan.com/products/tribute-blue",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/TributeBlue-Product-01.jpg?v=1727708287"
+ },
+ {
+  "id": "afnan-supremacy-in-heaven",
+  "name": "Supremacy In Heaven",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-supremacy-in-heaven.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "ماندرين",
+   "شاي أخضر",
+   "كشمش أسود",
+   "مسك",
+   "صندل",
+   "أخشاب"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "ماندرين"
+   ],
+   "heart": [
+    "شاي أخضر",
+    "كشمش أسود"
+   ],
+   "base": [
+    "مسك",
+    "صندل",
+    "أخشاب"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Mandarin"
+   ],
+   "heart": [
+    "Green Tea",
+    "Black Currant"
+   ],
+   "base": [
+    "Musk",
+    "Sandalwood",
+    "Wood"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Supremacy In Heaven من أفنان — يفتح بـبرغموت، ماندرين وقلبه شاي أخضر، كشمش أسود وقاعدته مسك، صندل، أخشاب.",
+  "officialUrl": "https://afnan.com/products/supremacy-in-heaven",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/SupremacyHeaven-Product-01.jpg?v=1727708198"
+ },
+ {
+  "id": "afnan-mirsaal-with-love",
+  "name": "Mirsaal With Love",
+  "brand": "أفنان",
+  "brandEn": "Afnan",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/afnan-mirsaal-with-love.jpg",
+  "price": null,
+  "sizeMl": 90,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "زعفران",
+   "ياسمين",
+   "كراميل",
+   "أخشاب",
+   "عود",
+   "عنبر رمادي",
+   "خشب عنبري",
+   "خشب الأرز",
+   "مسك"
+  ],
+  "pyramid": {
+   "top": [
+    "زعفران",
+    "ياسمين",
+    "كراميل"
+   ],
+   "heart": [
+    "أخشاب",
+    "عود",
+    "عنبر رمادي"
+   ],
+   "base": [
+    "خشب عنبري",
+    "خشب الأرز",
+    "مسك"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Saffron",
+    "Jasmine",
+    "Caramel"
+   ],
+   "heart": [
+    "Wood",
+    "Oud",
+    "Ambergris"
+   ],
+   "base": [
+    "Amberwood",
+    "Cedarwood",
+    "Musk"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [],
+  "description": "Mirsaal With Love من أفنان — يفتح بـزعفران، ياسمين، كراميل وقلبه أخشاب، عود، عنبر رمادي وقاعدته خشب عنبري، خشب الأرز، مسك.",
+  "officialUrl": "https://afnan.com/products/mirsaal-with-love",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/Mirsaal-Love-Product-01.jpg?v=1727708080"
  }
 ];
 
