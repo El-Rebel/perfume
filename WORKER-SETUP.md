@@ -41,6 +41,16 @@ Cloudflare بياخد الصورة، يقرا الاسم منها بموديل �
    - `ai_binding: false` → الخطوة 4 ناقصة أو الاسم مش `AI`.
    - `catalog: null` → السيرفر مش قادر يجيب `data.js` من الموقع (نادر).
 
+5ب. **اتأكد إن الموديل بيقرا فعلاً**: افتح
+
+   ```
+   https://qaroura-vision.<اسم-حسابك>.workers.dev/debug
+   ```
+
+   المفروض ترجع `"ok": true` وفيها `"text": "LE MALE ELIXIR ..."` وفيها
+   `"matches"` فيها Le Male Elixir. لو رجعت `"ok": false`، ابعتلي الرد زي ما هو
+   وفيه `attempts` بيقول كل شكل جرّبه وإيه اللي حصل.
+
 6. **ابعت الرابط** (الجزء اللي قبل `/match`، يعني
    `https://qaroura-vision.<اسم-حسابك>.workers.dev`) — بيتحط في سطر واحد في
    `vision-config.js` والموقع يبقى شغال بيه.

@@ -18,7 +18,7 @@
  * The model (moondream 3.1) is listed by Cloudflare as zero data retention.
  */
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const MODEL = "@cf/moondream/moondream3.1-9B-A2B";
 const CATALOG_URL = "https://el-rebel.github.io/perfume/data.js";
 const CATALOG_TTL_SECONDS = 1800;
@@ -44,6 +44,10 @@ const PROMPT =
   "Read the text printed on this perfume bottle or its box. " +
   "Output only the words you can actually see, one line per line, exactly as printed. " +
   "Do not guess, do not translate, do not describe the photo, do not add anything.";
+
+/* صورة اختبار صغيرة (420x140) مكتوب عليها «LE MALE ELIXIR» — بتستخدمها /debug */
+const DEBUG_IMAGE_B64 =
+  "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/wAALCACMAaQBAREA/8QAGwABAAMBAQEBAAAAAAAAAAAAAAUGBwQDAgH/xABNEAABBAECAwQCCwoLCQAAAAABAAIDBAUGERIhMQcTFEEiUQgVFzI2YXF0gbHTFiM3QlWElLPCwyYzOFJWV2J1kZKhJCVDcoKistHh/9oACAEBAAA/ANxRERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERFnB1PmfdqGnfGf7p8L3nh+6Z77u+Lfi24uvxrR1Ru2HP5PTekPH4W14a14qOPvO7a/0SHbjZwI8goDH4vtav0K1yLV+MayxEyVrXVWbgOAI3+8/GrNo3Ga6pZSWTVmfpZCiYC1kUELWOEnE3Z24jby2Dh181clRu2HP5PTekPH4W14a14qOPvO7a/0SHbjZwI8guTsf1Zk9QU8lR1FMJcrRmBc7gaziiePROzQB1B57dCFMdp+pZdLaPtXqjwy9I5sFQ8Id98d57HkdgHH6FW+xfU2os/b1DV1Nc8RLj3wxtb3MbOBxMgcPQaN/ejr6louWyEGJxdvI2jtBVhdK/5Gjfb5VjfZp2jakv6tp1dT2OKhlopDSBhYxrXBxA2LQCRuxzefnstvWcaL1Pmcn2manw9653uPpcXh4e6Y3g2eB1A3PI+ZK0dZr20amzmnYMMNP3hUktzvjkcYmPB5N29807dfJePtD2uf0xxX6Kz7FWjRNDV1Hxv3YZmrkuPg8N4eJrO724uLfZjd992+vorQs17aNTZzTsGGGn7wqSW53xyOMTHg8m7e+aduvkvH2h7XP6Y4r9FZ9irRomhq6j437sMzVyXHweG8PE1nd7cXFvsxu++7fX0UBovU+ZyfaZqfD3rne4+lxeHh7pjeDZ4HUDc8j5krR1nHbFqfM6bGC9pbnhvFWnRzfemP4mjh5ekDt1PRXHVNfLWcFaZp674PJhvFBIWMeHOH4pDgRsem/kq92Wayk1Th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jmPM0bmCV7mgjcnhI5789gFJDFwDB+0/HJ4fwvheLccfBw8O++22+3xLg0dpajpDEHF4yWzLAZXS8VhzXO3O2/QAbcvUuvUeEpajwtnE5JrjWsN2cWEBzSDuHNJB2IIB6L50zhIdOYWviatmzYgrgiN9lzXPDSd9twByG/LkpREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREReNwltSdzSQRG4gjy5LHNI3sVd0/j5stntaOvyxjvjDNdcwu3PQtBG3yFXvXMlu9Pi9NYu7Yp2chI6SazXeWyQwRDdxBHMbuLG/SVF387dtdkWRumeWvlqdaSvZfE8tfHPGeBxBHMEkb/IVOaptWIOzrJWoJ5Y7LMW97ZmPIe13d78QI5g7+al8BI+XA42SV7nyPqROc9x3LiWDck+tUvG4yXP6u1U23mc1DHTtRRwR1chJExgMTSdmg7dfiXZg7+SxufzGmMjflvNgpNu0bcoAl7sktLXkAAkOHI9VTdI3sVd0/j5stntaOvyxjvjDNdcwu3PQtBG3yFbSOQ2WJsytH2pz9u/rPJ1c1Bettq1mZN5PovPdtEJJBBOw226epW3K3MxmMNpnBmzYx2XysLZ701cmOSCONgc88ubSXljfpIX1NnLlvsnydx80kGVp054LL43lr47EQLXEEcwdxxfSFXq2Tgrz6adpjVOQymTs2YGXKL77rbDE4ffXOBJ4OH18tlMdot1sOrsBWuZHMVaEtay6VuMkma97hwcO4j5nbc+S8ctajp6Rgs4LKZ1zZMxWjdJfmnEuxe0OaO82dwkHp0PNWDtQt2aOkZZ6ViavMLVZokheWO2MzARuPWCQq5qfL5LF9pQuMvWRiqNWs65V713dd3LI+N0hbvtu0ljt/UCmrsvkp9d4ltC9Zgx1HKVaM8cMrmssSyh0jw4A7ODWtjGx/nFaeqDkKlvFdpGnSzNZWeHJSXXS1ZrH3lobHxNa1gAGw35b7nkOasubwLsxYje/MZSnDGzbuaNjuQ47++c4DiPyb7KpYe5mLektYV6V65kWVDYgxN4HeeUiPoHN2Li1/IOHUry0lYr0czja+Yfq6nkJoy2JuWuPkrWJOD0gBxuG/UgHby81o1ubw9Wafh4u7jc/h3232G+yosXaLaGDpaguabngwk/AJbIste+IuPDuI+HdzeI7b8ieuymKOp7xz1PF5jBvxwvskfTlNlspeWDic17QPQdw8+pHI814aL+EOsf7zZ+ojVuREREREREREREREREXlaY6SrMxg3c5jgB6zsqDo+zqnT+mcfiZtGW5pKsXA6RmQrAO5k8t3/Guv7lLGe1RlMvnfHUmMbHVx7at0xOMIHE9xMbujnnof5o5LmZoqzA7UmCrGc4bMUxJHann710Vrm1wPEeJ24DHb/FtuvzIR6xyumHaalwENaWeAVZskbrHQhm3C57WD0ySN9gQOvVXylWZTpwVYySyGNsbSeuzRsPqVIps1Fg9Uajs1tNTZCtkbEUsMzLkEY2bGGncOduOfxLuwWDysmUy2oc6yCK/drNrV6kEnG2vC3c8JeQOJxcdz5KL0fZ1Tp/TOPxM2jLc0lWLgdIzIVgHcyeW7/jWhNJLQXN4SRzHqVW0Hg58VTyHtlTjisS5OzPG48LiY3P3adxvtuPLquJ2k5s7qrK5bNm9UjYGVcd4W66JzoWjic4mN3Rzz0PP0RyUdc0jk8dV1XicPBPax+Vx5lgfPaDnC2QWOaS9254hwniPLl1UpmtM2TpzG2sNVih1Di2RSQFvC0yOaAHxOd0LXDccztvsV13cbkLettPZcVHMrV6dhtjikZvE94Zs0gHn0PMbjkurXGEsZ/T0tSjJHHcjljsV3Se87yNwcA7byO230qCzMGpdWwVcVewDcVU8TFNcsSXY5eJrHB3DGG8ySQOZ22XdZ05NkNYZqW7X3xV/Dx0+84m+k7ifxDbfcbBwO+y4LWjLGPxmnaWNdLefVz0d+7Zmc1r3jZ/E87kb7btGw57AK+rP9R/dJY1lhsjT0rYnq4l9kcYu129+JGcILQX7jpvzXRrh2qMjDRo4zDWTQsRh+SNe3DHMB5wtc5wA+Nw35dFKYizk6+Cliq6VOPfUY1lSjJbi4ZR5gOYXBv0+airdXUWqcthvbHCtw+Pxt1t175bbJpJXsBDWtDNwB6XMk/8A245CN81CzFGN3vic1o36kg7Kk3NO5WTslpYJlTfJRQ1Gvg7xnIsljc70t+HkGk9fJTeexly3qvS96vDx1qMtl1h/EBwB8Lmt5E7nckDluv3TGMuUczqSxah7uK7ebLXdxA8bBExu/I8uYPVWJERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERF//2Q==";
 
 /* ------------------------------------------------------------------ *
  * نص: تطبيع عربي/لاتيني
@@ -442,35 +446,58 @@ function readAnswer(res) {
   return String(res.answer || res.response || res.caption || res.description || res.text || "");
 }
 
+function shapeInputs(bytes, dataUri) {
+  var q = PROMPT;
+  return [
+    { id: "binary+question", make: function () { return { image: new Uint8Array(bytes), task: "query", question: q, max_tokens: 220 }; } },
+    { id: "array+question", make: function () { return { image: bytes, task: "query", question: q, max_tokens: 220 }; } },
+    { id: "binary+prompt", make: function () { return { image: new Uint8Array(bytes), prompt: q, max_tokens: 220 }; } },
+    { id: "array+prompt", make: function () { return { image: bytes, prompt: q, max_tokens: 220 }; } },
+    { id: "binary+messages", make: function () { return { image: new Uint8Array(bytes), messages: [{ role: "user", content: q }], max_tokens: 220 }; } },
+    { id: "datauri+question", make: function () { return { image: dataUri, task: "query", question: q, max_tokens: 220 }; } }
+  ];
+}
+
+let workingShape = null;
+
+/**
+ * الـ binding بيقبل الصورة كـ binary أو array (مش data URI كنص)، وشكل المخرجات
+ * بيختلف من موديل لموديل. بنجرب الأشكال بالترتيب، وأول شكل يرجّع نص بنفتكره
+ * ونستخدمه بعد كده على طول.
+ */
 async function runVision(env, dataUri) {
-  const base = {
-    task: "query",
-    question: PROMPT,
-    reasoning: false,
-    temperature: 0.1,
-    max_tokens: 220
-  };
-  let lastErr = null;
-  // الشكل الموثّق: data URI كنص. لو الـ binding رفضه، بنجرب مصفوفة بايتات.
-  try {
-    const res = await env.AI.run(MODEL, Object.assign({ image: dataUri }, base));
-    const text = readAnswer(res).trim();
-    if (text) return { text, shape: "datauri", raw: res };
-    lastErr = new Error("empty answer");
-  } catch (err) {
-    lastErr = err;
+  const bytes = dataUriBytes(dataUri);
+  let shapes = shapeInputs(bytes, dataUri);
+  if (workingShape) {
+    shapes = shapes.slice().sort(function (a, b) {
+      return (a.id === workingShape ? 0 : 1) - (b.id === workingShape ? 0 : 1);
+    });
   }
-  try {
-    const bytes = dataUriBytes(dataUri);
-    if (bytes.length <= 900000) {
-      const res2 = await env.AI.run(MODEL, Object.assign({ image: bytes }, base));
-      const text2 = readAnswer(res2).trim();
-      if (text2) return { text: text2, shape: "bytes", raw: res2 };
+  const attempts = [];
+  for (const s of shapes) {
+    let input;
+    try {
+      input = s.make();
+    } catch (e) {
+      attempts.push({ shape: s.id, ok: false, error: "build: " + String((e && e.message) || e).slice(0, 120) });
+      continue;
     }
-  } catch (err) {
-    lastErr = err;
+    try {
+      const res = await env.AI.run(MODEL, input);
+      const text = readAnswer(res).trim();
+      const keys = res && typeof res === "object" ? Object.keys(res).slice(0, 8) : [];
+      attempts.push({ shape: s.id, ok: !!text, keys: keys, preview: text.slice(0, 90) });
+      if (text) {
+        workingShape = s.id;
+        return { text: text, shape: s.id, attempts: attempts };
+      }
+    } catch (err) {
+      attempts.push({ shape: s.id, ok: false, error: String((err && err.message) || err).slice(0, 160) });
+    }
   }
-  throw lastErr || new Error("model failed");
+  const err = new Error(attempts.map(function (a) { return a.shape + ": " + (a.error || "empty answer"); }).join(" | ").slice(0, 400));
+  err.attempts = attempts;
+  throw err;
 }
 
 /* ------------------------------------------------------------------ *
@@ -531,6 +558,30 @@ export default {
           catalogError
         }, 200, cors);
       }
+      if (url.pathname === "/debug") {
+        // اختبار سريع: صورة ثابتة مكتوب عليها «LE MALE ELIXIR»
+        const started = Date.now();
+        let vision = null, err = null;
+        try {
+          vision = await runVision(env, "data:image/jpeg;base64," + DEBUG_IMAGE_B64);
+        } catch (e) {
+          err = e;
+        }
+        let index = null;
+        try { index = await getIndex(env); } catch (e) { /* ignore */ }
+        const matches = vision && index ? matchText(vision.text, index, { limit: 3 }) : [];
+        return json({
+          ok: !!vision,
+          version: VERSION,
+          model: MODEL,
+          shape: vision ? vision.shape : null,
+          text: vision ? vision.text.slice(0, 200) : null,
+          matches: matches,
+          attempts: (vision ? vision.attempts : err && err.attempts) || [],
+          error: err ? String(err.message).slice(0, 300) : null,
+          ms: Date.now() - started
+        }, vision ? 200 : 502, cors);
+      }
       return new Response(PAGE, { status: 200, headers: Object.assign({ "content-type": "text/html; charset=utf-8" }, cors) });
     }
 
@@ -585,7 +636,8 @@ export default {
       return json({
         ok: false,
         error: "model_failed",
-        message: String((err && err.message) || err).slice(0, 300)
+        message: String((err && err.message) || err).slice(0, 400),
+        attempts: (err && err.attempts) || null
       }, 502, cors);
     }
 
@@ -606,6 +658,7 @@ export default {
       ok: true,
       version: VERSION,
       model: MODEL,
+      shape: vision.shape,
       text: vision.text.slice(0, 600),
       matches,
       catalog: index.items.length,

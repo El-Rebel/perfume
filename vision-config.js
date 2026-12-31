@@ -10,6 +10,6 @@
  *   endpoint: "https://qaroura-vision.username.workers.dev"
  */
 window.QAROURA_VISION = {
-  endpoint: "https://qaroura-vision.ahmedragaey889.workers.dev",
+  endpoint: "",
   model: "moondream 3.1"
 };
