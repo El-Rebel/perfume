@@ -10,6 +10,6 @@
  *   endpoint: "https://qaroura-vision.username.workers.dev"
  */
 window.QAROURA_VISION = {
-  endpoint: "",
+  endpoint: "https://qaroura-vision.ahmedragaey889.workers.dev",
   model: "llama 3.2 vision"
 };
