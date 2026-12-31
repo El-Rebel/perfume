@@ -13,6 +13,7 @@
 
   var lastId = null;
   var busy = false;
+  var pendingPermission = null;
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -127,12 +128,13 @@
         if (sub) return sub;
         var perm = Notification.permission;
         if (perm === "denied") return null;
-        var ask = perm === "granted" ? Promise.resolve("granted") : Promise.resolve("default");
-        if (perm === "default") {
-          if (!askPermission) return null;
-          ask = Notification.requestPermission();
-        }
+        var ask;
+        if (perm === "granted") ask = Promise.resolve("granted");
+        else if (pendingPermission) ask = pendingPermission;
+        else if (askPermission) ask = Notification.requestPermission();
+        else return null;
         return ask.then(function (result) {
+          pendingPermission = null;
           if (result !== "granted") return null;
           return reg.pushManager
             .subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(PUSH.publicKey) })
@@ -278,6 +280,13 @@
           return;
         }
         busy = true;
+        if (turningOn && "Notification" in window && Notification.permission === "default") {
+          try {
+            pendingPermission = Notification.requestPermission();
+          } catch (e) {
+            pendingPermission = null;
+          }
+        }
         var job = turningOn ? subscribeOnServer(p, true) : unsubscribeOnServer(p);
         job.then(function (res) {
           busy = false;

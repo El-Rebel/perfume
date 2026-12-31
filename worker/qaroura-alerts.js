@@ -469,6 +469,75 @@ async function runPriceCheck(env, cron) {
   return report;
 }
 
+
+/* ------------------------------------------------------------------ *
+ * صفحة تشخيص: بتسجّل اشتراك حقيقي وبتورّي أي إشعار بيوصل للخدمة.
+ * مفيدة للتأكد إن الإشعارات بتوصل فعلًا من غير ما نفتح الموقع.
+ * ------------------------------------------------------------------ */
+
+const PROBE_SW = `
+self.addEventListener("install", function () { self.skipWaiting(); });
+self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
+self.addEventListener("push", function (event) {
+  var data = null;
+  try { data = event.data ? event.data.json() : null; } catch (e) { try { data = { raw: event.data.text() }; } catch (e2) { data = null; } }
+  event.waitUntil(Promise.all([
+    self.registration.showNotification((data && data.title) || "probe", { body: (data && data.body) || "", tag: "probe" }),
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+      list.forEach(function (c) { c.postMessage({ type: "push", data: data }); });
+    })
+  ]));
+});
+`;
+
+const PROBE_HTML = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qaroura push probe</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:18px;background:#fdf8ec;color:#241914}
+button{font:inherit;padding:10px 16px;border-radius:999px;border:1px solid #b89448;background:#fff;margin:0 6px 10px 0}
+pre{background:#241914;color:#fdf8ec;padding:12px;border-radius:10px;white-space:pre-wrap;font-size:12px;line-height:1.7}</style>
+<h2>Qaroura push probe</h2>
+<p id="perm"></p>
+<div><button id="sub">1) subscribe</button><button id="send">2) send test push</button></div>
+<pre id="log">…</pre>
+<script>
+var log = function (m) { var el = document.getElementById("log"); el.textContent = (el.textContent === "…" ? "" : el.textContent) + m + "\\n"; };
+var endpoint = null;
+function show() { document.getElementById("perm").textContent = "permission=" + (window.Notification ? Notification.permission : "none") + " | endpoint=" + (endpoint ? endpoint.slice(0, 48) + "…" : "—"); }
+navigator.serviceWorker.addEventListener("message", function (e) { if (e.data && e.data.type === "push") log("PUSH RECEIVED: " + JSON.stringify(e.data.data)); });
+navigator.serviceWorker.register("/probe-sw.js", { scope: "/" }).then(function (reg) {
+  log("sw registered scope=" + reg.scope);
+  show();
+  return reg.pushManager.getSubscription().then(function (s) { if (s) { endpoint = s.endpoint; show(); } });
+});
+document.getElementById("sub").addEventListener("click", function () {
+  navigator.serviceWorker.ready.then(function (reg) {
+    var p = Notification.permission === "granted" ? Promise.resolve("granted") : Notification.requestPermission();
+    return p.then(function (res) {
+      log("requestPermission → " + res);
+      if (res !== "granted") { show(); return; }
+      return fetch("/probe-key").then(function (r) { return r.json(); }).then(function (k) {
+        var raw = atob(k.publicKey.replace(/-/g, "+").replace(/_/g, "/"));
+        var arr = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+        return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: arr });
+      }).then(function (s) {
+        endpoint = s.endpoint;
+        log("subscribed");
+        show();
+        window._sub = s.toJSON();
+      });
+    });
+  }).catch(function (err) { log("ERROR " + err); });
+});
+document.getElementById("send").addEventListener("click", function () {
+  if (!window._sub) { log("subscribe first"); return; }
+  fetch("/test", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: window._sub.endpoint, p256dh: window._sub.keys.p256dh, auth: window._sub.keys.auth }) })
+    .then(function (r) { return r.json(); }).then(function (j) { log("server: " + JSON.stringify(j)); })
+    .catch(function (err) { log("ERROR " + err); });
+});
+</script></html>`;
+
 /* ------------------------------------------------------------------ *
  * الدخول
  * ------------------------------------------------------------------ */
@@ -482,6 +551,16 @@ async function handleRequest(req, env) {
   }
 
   if (url.pathname === "/health" && req.method === "GET") return handleHealth(env, origin);
+
+  if (url.pathname === "/probe" && req.method === "GET") {
+    return new Response(PROBE_HTML, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+  }
+  if (url.pathname === "/probe-sw.js" && req.method === "GET") {
+    return new Response(PROBE_SW, { status: 200, headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "no-store" } });
+  }
+  if (url.pathname === "/probe-key" && req.method === "GET") {
+    return json({ publicKey: env.VAPID_PUBLIC }, 200, origin);
+  }
   if (url.pathname === "/list" && req.method === "GET") return handleList(url, env, origin);
   if (url.pathname === "/subscribe" && req.method === "POST") return handleSubscribe(req, env, origin);
   if (url.pathname === "/unsubscribe" && req.method === "POST") return handleUnsubscribe(req, env, origin);
