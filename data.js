@@ -34066,6 +34066,308 @@ window.PERFUMES = [
   "description": "Qaed Al Fursan Unlimited من لطافة — يفتح بـجوز الهند، حمضيات، أناناس وقلبه إيلنغ إيلنغ، فرانجيباني، ياسمين وقاعدته فانيلا، صندل، مسك أبيض.",
   "officialUrl": "https://lattafa-usa.com/products/qaed-al-fursan-unlimited-1",
   "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/1_17a352a1-63bf-4da9-8d37-34b8736451b3.png?v=1750265544"
+ },
+ {
+  "id": "lattafa-beyond-precious",
+  "name": "Beyond Precious",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-beyond-precious.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "كمثرى",
+   "نيرولي",
+   "ياسمين",
+   "أنجيليكا",
+   "زهر البرتقال",
+   "تونكا",
+   "إمورتيل",
+   "فانيلا"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "كمثرى",
+    "نيرولي"
+   ],
+   "heart": [
+    "ياسمين",
+    "أنجيليكا",
+    "زهر البرتقال"
+   ],
+   "base": [
+    "تونكا",
+    "إمورتيل",
+    "فانيلا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Pear",
+    "Neroli"
+   ],
+   "heart": [
+    "Jasmine",
+    "Angelica",
+    "Orange Flower"
+   ],
+   "base": [
+    "Tonka Bean",
+    "Immortelle",
+    "Vanilla"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Beyond Precious من لطافة — يفتح بـبرغموت، كمثرى، نيرولي وقلبه ياسمين، أنجيليكا، زهر البرتقال وقاعدته تونكا، إمورتيل، فانيلا.",
+  "officialUrl": "https://lattafa-usa.com/products/lattafa-beyond-precious-eau-de-parfum-100ml",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/lattafa-beyond-precious-edp-2.jpg?v=1791565586"
+ },
+ {
+  "id": "lattafa-raneen",
+  "name": "Raneen",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-raneen.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "فاكهة التنين",
+   "كمثرى",
+   "ماندرين",
+   "ياسمين",
+   "فريزيا",
+   "زهر البرتقال",
+   "فانيلا",
+   "مسك",
+   "تونكا",
+   "عنبر"
+  ],
+  "pyramid": {
+   "top": [
+    "فاكهة التنين",
+    "كمثرى",
+    "ماندرين"
+   ],
+   "heart": [
+    "ياسمين",
+    "فريزيا",
+    "زهر البرتقال"
+   ],
+   "base": [
+    "فانيلا",
+    "مسك",
+    "تونكا",
+    "عنبر"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Dragon Fruit",
+    "Pear",
+    "Mandarin Orange"
+   ],
+   "heart": [
+    "Jasmine",
+    "Freesia",
+    "Orange Flower"
+   ],
+   "base": [
+    "Vanilla",
+    "Musk",
+    "Tonka Bean",
+    "Ambe        "
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Raneen من لطافة — يفتح بـفاكهة التنين، كمثرى، ماندرين وقلبه ياسمين، فريزيا، زهر البرتقال وقاعدته فانيلا، مسك، تونكا.",
+  "officialUrl": "https://lattafa-usa.com/products/raneen",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/32.png?v=1777592525"
+ },
+ {
+  "id": "lattafa-mishlah",
+  "name": "Mishlah",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-mishlah.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "فلفل أسود",
+   "لافندر",
+   "بيتيتجرين",
+   "إيريس",
+   "مسك",
+   "خشب الأرز",
+   "عنبر",
+   "لبان"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "فلفل أسود",
+    "لافندر"
+   ],
+   "heart": [
+    "بيتيتجرين",
+    "إيريس"
+   ],
+   "base": [
+    "مسك",
+    "خشب الأرز",
+    "عنبر",
+    "لبان"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Black Pepper",
+    "Lavender"
+   ],
+   "heart": [
+    "Petitgrain",
+    "Iris"
+   ],
+   "base": [
+    "Musk",
+    "Cedarwood",
+    "Amber",
+    "Olibanum"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Mishlah من لطافة — يفتح بـبرغموت، فلفل أسود، لافندر وقلبه بيتيتجرين، إيريس وقاعدته مسك، خشب الأرز، عنبر.",
+  "officialUrl": "https://lattafa-usa.com/products/mishlah",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/6463AB70-3C3B-4A2B-A59F-83F9B3FFA84F.png?v=1769929242"
+ },
+ {
+  "id": "lattafa-asad-elixir",
+  "name": "Asad Elixir",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/lattafa-asad-elixir.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "فلفل وردي",
+   "زعفران",
+   "جريب فروت",
+   "تبغ",
+   "خشب الأرز",
+   "فانيلا",
+   "باتشولي",
+   "لبان",
+   "كشميران",
+   "عنبر جاف"
+  ],
+  "pyramid": {
+   "top": [
+    "فلفل وردي",
+    "زعفران",
+    "جريب فروت"
+   ],
+   "heart": [
+    "تبغ",
+    "خشب الأرز",
+    "فانيلا"
+   ],
+   "base": [
+    "باتشولي",
+    "لبان",
+    "كشميران",
+    "عنبر جاف"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Pink Pepper",
+    "Saffron",
+    "Grapefruit"
+   ],
+   "heart": [
+    "Tobacco",
+    "Cedarwood",
+    "Vanilla"
+   ],
+   "base": [
+    "Patchouli",
+    "Olibanum",
+    "Cashmeran",
+    "Dry Amber"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لطافة",
+   "لطافه",
+   "Lattafa"
+  ],
+  "description": "Asad Elixir من لطافة — يفتح بـفلفل وردي، زعفران، جريب فروت وقلبه تبغ، خشب الأرز، فانيلا وقاعدته باتشولي، لبان، كشميران.",
+  "officialUrl": "https://lattafa-usa.com/products/asad-elixir",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/ASADELIXIRBOTTLE.png?v=1760805808"
  }
 ];
 
