@@ -4,55 +4,59 @@
   "description": "قارورة — كتالوج عطور بالعربي: دوّر، قارن، احفظ مفضلتك ورفوفك، واعرف كل عطر قبل ما تشتريه.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/perfume/",
+  "scope": "/perfume/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#fdf8ec",
   "theme_color": "#3b2d26",
-  "categories": ["shopping", "lifestyle"],
+  "categories": [
+    "shopping",
+    "lifestyle"
+  ],
   "icons": [
     {
-      "src": "icons/icon-16.png",
+      "src": "/perfume/icons/icon-16.png",
       "sizes": "16x16",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-32.png",
+      "src": "/perfume/icons/icon-32.png",
       "sizes": "32x32",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-48.png",
+      "src": "/perfume/icons/icon-48.png",
       "sizes": "48x48",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-180.png",
+      "src": "/perfume/icons/icon-180.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-192.png",
+      "src": "/perfume/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "/perfume/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-maskable-512.png",
+      "src": "/perfume/icons/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "/perfume/"
 }
