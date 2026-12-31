@@ -1,14 +1,18 @@
 /* متابعة السعر: «آخر تحديث للكتالوج» + «بلّغني لو السعر اتغير».
-   المتابعة بتتخزن على الجهاز ده (localStorage)، وبنقارن السعر المخزّن
-   بالسعر الحالي كل مرة الصفحة تفتح — لو اتغير بنقول له. */
+   المتابعة بتتخزن على الجهاز ده (localStorage) وبتتسجّل على السيرفر كمان،
+   فأول ما السعر يتغير بيوصل إشعار على الموبايل حتى لو الموقع مقفول.
+   لو الإشعارات مش مسموحة أو السيرفر مش راضي، بيفضل شغال زي الأول:
+   مقارنة وقت فتح الصفحة ورسالة فوق. */
 (function () {
   var KEY = "qaroura.priceWatch.v1";
+  var SERVER_KEY = "qaroura.priceWatch.server.v1";
   var MONTHS = [
     "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
     "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
   ];
 
   var lastId = null;
+  var busy = false;
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -32,6 +36,29 @@
     } catch (e) {
       /* التخزين مقفول — بنكمل من غير متابعة */
     }
+  }
+
+  function readServer() {
+    try {
+      return JSON.parse(localStorage.getItem(SERVER_KEY) || "{}") || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function writeServer(obj) {
+    try {
+      localStorage.setItem(SERVER_KEY, JSON.stringify(obj));
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function markServer(id, on) {
+    var all = readServer();
+    if (on) all[id] = Date.now();
+    else delete all[id];
+    writeServer(all);
   }
 
   function fmtDate(iso) {
@@ -60,10 +87,111 @@
     return content.querySelector(".detail-body");
   }
 
+  /* ------------------------------------------------------------------ *
+   * إشعارات السيرفر (Web Push)
+   * ------------------------------------------------------------------ */
+
+  var PUSH = window.QAROURA_PUSH || {};
+
+  function pushConfigured() {
+    return !!(PUSH.endpoint && PUSH.publicKey);
+  }
+
+  function pushSupported() {
+    return pushConfigured() && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  }
+
+  function b64ToBytes(base64) {
+    var pad = "=".repeat((4 - (base64.length % 4)) % 4);
+    var s = (base64 + pad).replace(/-/g, "+").replace(/_/g, "/");
+    var raw = atob(s);
+    var out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+
+  function registration() {
+    if (!("serviceWorker" in navigator)) return Promise.resolve(null);
+    return navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (reg) return reg;
+      return navigator.serviceWorker.register("sw.js").catch(function () {
+        return null;
+      });
+    });
+  }
+
+  function ensureSubscription(askPermission) {
+    return registration().then(function (reg) {
+      if (!reg) return null;
+      return reg.pushManager.getSubscription().then(function (sub) {
+        if (sub) return sub;
+        var perm = Notification.permission;
+        if (perm === "denied") return null;
+        var ask = perm === "granted" ? Promise.resolve("granted") : Promise.resolve("default");
+        if (perm === "default") {
+          if (!askPermission) return null;
+          ask = Notification.requestPermission();
+        }
+        return ask.then(function (result) {
+          if (result !== "granted") return null;
+          return reg.pushManager
+            .subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(PUSH.publicKey) })
+            .catch(function () {
+              return null;
+            });
+        });
+      });
+    });
+  }
+
+  function api(path, body) {
+    return fetch(PUSH.endpoint + path, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body)
+    })
+      .then(function (res) {
+        return res.json().catch(function () {
+          return null;
+        });
+      })
+      .catch(function () {
+        return null;
+      });
+  }
+
+  function subscribeOnServer(p, askPermission) {
+    return ensureSubscription(askPermission).then(function (sub) {
+      if (!sub) return { ok: false, reason: "no_permission" };
+      return api("/subscribe", {
+        subscription: sub.toJSON(),
+        perfume: { id: p.id, name: p.name, price: p.price || 0 }
+      }).then(function (res) {
+        if (res && res.ok) {
+          markServer(p.id, true);
+          return { ok: true };
+        }
+        return { ok: false, reason: "server" };
+      });
+    });
+  }
+
+  function unsubscribeOnServer(p) {
+    return ensureSubscription(false).then(function (sub) {
+      if (!sub) return null;
+      return api("/unsubscribe", { endpoint: sub.endpoint, id: p.id }).then(function () {
+        markServer(p.id, false);
+        return null;
+      });
+    });
+  }
+
   var CSS = [
     ".pw-block{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--muted-light)}",
     ".pw-btn{border:1px solid var(--border);background:#fff;color:var(--espresso);font-family:inherit;font-size:11.5px;height:32px;padding:0 12px;border-radius:999px;cursor:pointer}",
     ".pw-btn.is-on{border-color:var(--brand-accent);background:var(--brand-accent-soft);color:var(--brand-accent-deep);font-weight:600}",
+    ".pw-btn.pw-test{height:28px;font-size:11px;color:var(--brand-accent-deep)}",
+    ".pw-note{font-size:11px;line-height:1.6;color:var(--muted-light)}",
     ".pw-banner{position:fixed;top:10px;left:10px;right:10px;z-index:9999;background:var(--espresso);color:#fdf8ec;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:12.5px;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.28);display:flex;gap:10px;align-items:flex-start}",
     ".pw-banner b{font-weight:700}",
     ".pw-banner button{margin-inline-start:auto;background:none;border:0;color:#fdf8ec;font-size:18px;line-height:1;cursor:pointer;padding:0 2px}"
@@ -77,19 +205,46 @@
     document.head.appendChild(st);
   }
 
+  var transient = {};
+
+  function setNote(block, text) {
+    var el = block.querySelector("[data-pw-note]");
+    if (!el) {
+      el = document.createElement("span");
+      el.className = "pw-note";
+      el.setAttribute("data-pw-note", "1");
+      block.appendChild(el);
+    }
+    el.textContent = text;
+  }
+
   function buildBlock(p) {
     var w = read()[p.id];
     var on = !!w;
+    var onServer = !!readServer()[p.id];
     var updated = fmtDate(window.CATALOG_UPDATED);
     var label = updated ? "بيانات الكتالوج آخر تحديث: " + updated : "";
+    var note = transient[p.id] || "";
+    if (!note && on && onServer) note = "هيجيلك إشعار على الموبايل أول ما السعر يتغير.";
+    else if (!note && on && pushConfigured()) note = "متابعة على الجهاز ده بس لحد ما الإشعارات تتفعّل.";
     return (
       '<div class="pw-block" data-pw-block="1">' +
       (label ? "<span>" + esc(label) + "</span>" : "") +
       '<button type="button" class="pw-btn' + (on ? " is-on" : "") + '" data-pw-toggle="1" aria-pressed="' + (on ? "true" : "false") + '">' +
       (on ? "متابع السعر ✓" : "بلّغني لو السعر اتغير") +
       "</button>" +
+      (on && onServer ? '<button type="button" class="pw-btn pw-test" data-pw-test="1">ابعت إشعار تجربة</button>' : "") +
+      (note ? '<span class="pw-note" data-pw-note="1">' + esc(note) + "</span>" : "") +
       "</div>"
     );
+  }
+
+  function refresh(block, p) {
+    var tmp = document.createElement("div");
+    tmp.innerHTML = buildBlock(p);
+    var fresh = tmp.firstChild;
+    if (block.parentNode) block.parentNode.replaceChild(fresh, block);
+    bind(fresh, p);
   }
 
   function inject() {
@@ -109,17 +264,59 @@
 
   function bind(block, p) {
     var btn = block.querySelector("[data-pw-toggle]");
-    if (!btn) return;
-    btn.addEventListener("click", function () {
-      var all = read();
-      if (all[p.id]) delete all[p.id];
-      else all[p.id] = { price: p.price || 0, at: Date.now(), name: p.name };
-      write(all);
-      var on = !!all[p.id];
-      btn.classList.toggle("is-on", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-      btn.textContent = on ? "متابع السعر ✓" : "بلّغني لو السعر اتغير";
-    });
+    if (btn) {
+      btn.addEventListener("click", function () {
+        if (busy) return;
+        var all = read();
+        var turningOn = !all[p.id];
+        delete transient[p.id];
+        if (turningOn) all[p.id] = { price: p.price || 0, at: Date.now(), name: p.name };
+        else delete all[p.id];
+        write(all);
+        if (!pushConfigured()) {
+          refresh(block, p);
+          return;
+        }
+        busy = true;
+        var job = turningOn ? subscribeOnServer(p, true) : unsubscribeOnServer(p);
+        job.then(function (res) {
+          busy = false;
+          if (turningOn && res && res.reason === "no_permission") {
+            transient[p.id] = "الإشعارات مقفولة من إعدادات المتصفح. المتابعة شغالة على الجهاز ده بس.";
+          } else if (turningOn && res && res.reason === "server") {
+            transient[p.id] = "السيرفر مش راضي دلوقتي، هنحاول تاني لما تفتح الصفحة.";
+          }
+          refresh(block, p);
+          if (turningOn && res && res.ok) {
+            banner("<div><b>تمام، متابع السعر</b></div><div>أول ما سعر " + esc(p.name) + " يتغير هيجيلك إشعار على الموبايل.</div>");
+          }
+        });
+      });
+    }
+
+    var test = block.querySelector("[data-pw-test]");
+    if (test) {
+      test.addEventListener("click", function () {
+        test.disabled = true;
+        test.textContent = "بيبعت…";
+        ensureSubscription(false).then(function (sub) {
+          if (!sub) {
+            test.disabled = false;
+            test.textContent = "ابعت إشعار تجربة";
+            return;
+          }
+          return api("/test", { endpoint: sub.endpoint }).then(function (res) {
+            test.disabled = false;
+            test.textContent = "ابعت إشعار تجربة";
+            if (res && res.ok) {
+              banner("<div><b>الإشعار في السكة</b></div><div>استنى ثانية، ولو مجاش اتفقّد إعدادات الإشعارات في المتصفح.</div>");
+            } else {
+              banner("<div><b>الإشعار مجاش</b></div><div>جرّب تفتح الموقع من الأيقونة على الشاشة الرئيسية.</div>");
+            }
+          });
+        });
+      });
+    }
   }
 
   function banner(html) {
@@ -163,6 +360,23 @@
     write(all);
   }
 
+  /* لو فيه متابعات قديمة على الجهاز مش مسجّلة على السيرفر، بنسجّلها بهدوء */
+  function syncPending() {
+    if (!pushSupported()) return;
+    if (Notification.permission !== "granted") return;
+    var all = read();
+    var onServer = readServer();
+    Object.keys(all)
+      .filter(function (id) {
+        return !onServer[id];
+      })
+      .slice(0, 5)
+      .forEach(function (id) {
+        var p = perfumeById(id);
+        if (p) subscribeOnServer(p, false);
+      });
+  }
+
   function watch() {
     var content = document.getElementById("detailContent");
     if (!content) return;
@@ -188,6 +402,7 @@
     injectCss();
     watch();
     checkChanges();
+    syncPending();
     var dlg = document.getElementById("detailDialog");
     if (dlg && dlg.open) inject();
   }

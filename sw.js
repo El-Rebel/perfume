@@ -1,7 +1,7 @@
 /* كتالوج العطور — Service Worker
    بيخلي الموقع يفتح بسرعة من الشاشة الرئيسية ويشتغل لو النت قطع.
    لما الكود يتحدث، غيّر رقم VERSION عشان المتصفح ينزّل النسخة الجديدة. */
-var VERSION = "2026-12-31-86";
+var VERSION = "2027-01-01-1";
 
 
 
@@ -23,6 +23,7 @@ var PRECACHE = [
   "perfume-ocr.js",
   "buy-links.js",
   "price-watch.js",
+  "push-config.js",
   "manifest.json",
   "icons/icon-192.png",
   "icons/icon-512.png"
@@ -132,4 +133,54 @@ self.addEventListener("fetch", function (event) {
   if (/\.(?:js|css|json)$/i.test(url.pathname)) {
     event.respondWith(staleWhileRevalidate(req));
   }
+});
+
+/* ------------------------------------------------------------------ *
+ * إشعارات السعر: الخدمة دي بتستقبل الإشعار من السيرفر وهي مقفولة،
+ * وبتفتح العطر نفسه لما المستخدم يدوس عليه.
+ * ------------------------------------------------------------------ */
+
+self.addEventListener("push", function (event) {
+  var data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    try {
+      data = { body: event.data ? event.data.text() : "" };
+    } catch (e2) {
+      data = {};
+    }
+  }
+  var title = data.title || "قارورة Qaroura";
+  var body = data.body || "في جديد في الأسعار";
+  var url = data.url || "./";
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: body,
+      dir: "rtl",
+      lang: "ar",
+      icon: "icons/icon-192.png",
+      badge: "icons/icon-192.png",
+      tag: data.tag || "qaroura-price",
+      renotify: false,
+      data: { url: url }
+    })
+  );
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  var target = (event.notification.data && event.notification.data.url) || "./";
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var c = list[i];
+        if (c.url.indexOf(target.split("#")[0]) === 0) {
+          if (c.navigate) return c.navigate(target).then(function () { return c.focus(); });
+          return c.focus();
+        }
+      }
+      if (self.clients.openWindow) return self.clients.openWindow(target);
+    })
+  );
 });

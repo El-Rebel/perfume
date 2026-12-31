@@ -1,0 +1,517 @@
+/**
+ * قارورة Qaroura — إشعارات السعر الحقيقية
+ * Cloudflare Worker · ملف واحد · من غير imports ومن غير build step.
+ *
+ * الوظائف:
+ *   POST /subscribe    { subscription, perfume:{id,name,price} }  → يخزّن المتابعة
+ *   POST /unsubscribe  { endpoint, id }                            → يشيل المتابعة
+ *   GET  /list?endpoint=…                                          → إيه اللي متابع على الجهاز ده
+ *   POST /test         { endpoint }                                → إشعار تجربة فوري
+ *   GET  /health                                                   → حالة الخدمة
+ *   scheduled()        cron كل ٦ ساعات: يقرا أسعار data.js ويبعت إشعار لو سعر اتغير
+ *
+ * التخزين: KV باسم WATCH_KV. المفاتيح:
+ *   s:<sha256(endpoint)> → { endpoint, p256dh, auth, watches:{id:{name,price}}, created, last }
+ *   meta:lastrun         → آخر تشغيل للـ cron
+ *
+ * الأسرار: VAPID_PRIVATE (مفتاح خاص base64url)، VAPID_PUBLIC، VAPID_SUB
+ */
+
+const CATALOG_URL = "https://el-rebel.github.io/perfume/data.js";
+const SITE_URL = "https://el-rebel.github.io/perfume/";
+const VERSION = "2027-01-01-1";
+const CATALOG_TTL = 1800;
+const MAX_WATCHES_PER_DEVICE = 300;
+const MAX_DEVICES = 5000;
+
+const ALLOWED_ORIGINS = [
+  "https://el-rebel.github.io",
+  "http://localhost:8080",
+  "http://127.0.0.1:8080"
+];
+
+/* ------------------------------------------------------------------ *
+ * أدوات صغيرة
+ * ------------------------------------------------------------------ */
+
+function corsHeaders(origin) {
+  const allow = ALLOWED_ORIGINS.indexOf(origin) !== -1 ? origin : ALLOWED_ORIGINS[0];
+  return {
+    "access-control-allow-origin": allow,
+    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-allow-headers": "content-type",
+    "access-control-max-age": "86400",
+    "vary": "Origin"
+  };
+}
+
+function json(obj, status, origin, extra) {
+  const headers = Object.assign(
+    { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    corsHeaders(origin || ""),
+    extra || {}
+  );
+  return new Response(JSON.stringify(obj), { status: status || 200, headers });
+}
+
+function b64uToBytes(s) {
+  s = String(s || "").replace(/-/g, "+").replace(/_/g, "/");
+  while (s.length % 4) s += "=";
+  const bin = atob(s);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function bytesToB64u(bytes) {
+  let bin = "";
+  const arr = new Uint8Array(bytes);
+  for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function concatBytes() {
+  let len = 0;
+  for (let i = 0; i < arguments.length; i++) len += arguments[i].length;
+  const out = new Uint8Array(len);
+  let off = 0;
+  for (let i = 0; i < arguments.length; i++) {
+    out.set(arguments[i], off);
+    off += arguments[i].length;
+  }
+  return out;
+}
+
+function utf8(s) {
+  return new TextEncoder().encode(s);
+}
+
+async function sha256Hex(s) {
+  const d = await crypto.subtle.digest("SHA-256", utf8(s));
+  return Array.from(new Uint8Array(d)).map(function (b) {
+    return b.toString(16).padStart(2, "0");
+  }).join("");
+}
+
+function deviceKey(endpoint) {
+  return sha256Hex(endpoint).then(function (h) {
+    return "s:" + h.slice(0, 40);
+  });
+}
+
+function validEndpoint(url) {
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && /(\.googleapis\.com|\.mozilla\.com|\.windows\.com|\.apple\.com|\.push\.services|notify\.windows\.com)$/.test(u.hostname) ? true : u.protocol === "https:";
+  } catch (e) {
+    return false;
+  }
+}
+
+function cleanPrice(v) {
+  const n = Number(v);
+  if (!isFinite(n) || n < 0) return 0;
+  return Math.round(n);
+}
+
+/* ------------------------------------------------------------------ *
+ * كتالوج الموقع: الأسعار الحالية من data.js
+ * ------------------------------------------------------------------ */
+
+let priceCache = { at: 0, map: null, updated: null, count: 0 };
+
+function extractPerfumes(js) {
+  const at = js.indexOf("window.PERFUMES");
+  if (at === -1) throw new Error("PERFUMES not found");
+  const start = js.indexOf("[", at);
+  if (start === -1) throw new Error("array not found");
+  let depth = 0, inStr = false, quote = "", esc = false, end = -1;
+  for (let i = start; i < js.length; i++) {
+    const ch = js[i];
+    if (inStr) {
+      if (esc) esc = false;
+      else if (ch === "\\") esc = true;
+      else if (ch === quote) inStr = false;
+      continue;
+    }
+    if (ch === '"' || ch === "'") { inStr = true; quote = ch; continue; }
+    if (ch === "[") depth++;
+    else if (ch === "]") { depth--; if (depth === 0) { end = i + 1; break; } }
+  }
+  if (end === -1) throw new Error("array not closed");
+  return JSON.parse(js.slice(start, end));
+}
+
+async function getPrices() {
+  if (priceCache.map && Date.now() - priceCache.at < CATALOG_TTL * 1000) return priceCache;
+  const js = await (await fetch(CATALOG_URL, { cf: { cacheTtl: CATALOG_TTL } })).text();
+  const list = extractPerfumes(js);
+  const map = {};
+  for (const p of list) {
+    if (!p || !p.id) continue;
+    map[p.id] = { price: cleanPrice(p.price), name: String(p.name || p.id), brand: String(p.brandEn || p.brand || "") };
+  }
+  const m = /window\.CATALOG_UPDATED\s*=\s*"([^"]+)"/.exec(js);
+  priceCache = { at: Date.now(), map, updated: m ? m[1] : null, count: list.length };
+  return priceCache;
+}
+
+/* ------------------------------------------------------------------ *
+ * Web Push: VAPID + aes128gcm (RFC 8291 / 8292)
+ * ------------------------------------------------------------------ */
+
+let vapidKeyCache = null;
+
+async function vapidKey(env) {
+  if (vapidKeyCache) return vapidKeyCache;
+  const pub = b64uToBytes(env.VAPID_PUBLIC); // 65 بايت: 0x04 || X || Y
+  if (pub.length !== 65 || pub[0] !== 4) throw new Error("bad VAPID_PUBLIC");
+  const jwk = {
+    kty: "EC",
+    crv: "P-256",
+    d: String(env.VAPID_PRIVATE),
+    x: bytesToB64u(pub.slice(1, 33)),
+    y: bytesToB64u(pub.slice(33, 65))
+  };
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  vapidKeyCache = { key, pub: env.VAPID_PUBLIC };
+  return vapidKeyCache;
+}
+
+async function vapidHeader(endpoint, env) {
+  const { key, pub } = await vapidKey(env);
+  const aud = new URL(endpoint).origin;
+  const header = bytesToB64u(utf8(JSON.stringify({ typ: "JWT", alg: "ES256" })));
+  const payload = bytesToB64u(utf8(JSON.stringify({
+    aud,
+    exp: Math.floor(Date.now() / 1000) + 12 * 3600,
+    sub: env.VAPID_SUB || "mailto:ahmedragaey889@gmail.com"
+  })));
+  const signingInput = utf8(header + "." + payload);
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, signingInput);
+  const jwt = header + "." + payload + "." + bytesToB64u(sig);
+  return "vapid t=" + jwt + ", k=" + pub;
+}
+
+async function hkdf(salt, ikm, info, len) {
+  const base = await crypto.subtle.importKey("raw", ikm, "HKDF", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "HKDF", hash: "SHA-256", salt, info }, base, len * 8);
+  return new Uint8Array(bits);
+}
+
+async function encryptPayload(sub, payloadObj) {
+  const uaPub = b64uToBytes(sub.p256dh);
+  const authSecret = b64uToBytes(sub.auth);
+  if (uaPub.length !== 65) throw new Error("bad p256dh");
+  if (!authSecret.length) throw new Error("bad auth");
+
+  const uaKey = await crypto.subtle.importKey(
+    "jwk",
+    { kty: "EC", crv: "P-256", x: bytesToB64u(uaPub.slice(1, 33)), y: bytesToB64u(uaPub.slice(33, 65)) },
+    { name: "ECDH", namedCurve: "P-256" },
+    false,
+    []
+  );
+  const eph = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+  let ephPub;
+  try {
+    ephPub = new Uint8Array(await crypto.subtle.exportKey("raw", eph.publicKey));
+  } catch (e) {
+    const j = await crypto.subtle.exportKey("jwk", eph.publicKey);
+    ephPub = concatBytes(new Uint8Array([4]), b64uToBytes(j.x), b64uToBytes(j.y));
+  }
+  const shared = new Uint8Array(await crypto.subtle.deriveBits({ name: "ECDH", public: uaKey }, eph.privateKey, 256));
+
+  const ikm = await hkdf(authSecret, shared, concatBytes(utf8("WebPush: info\x00"), uaPub, ephPub), 32);
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const cek = await hkdf(salt, ikm, utf8("Content-Encoding: aes128gcm\x00"), 16);
+  const nonce = await hkdf(salt, ikm, utf8("Content-Encoding: nonce\x00"), 12);
+
+  const plaintext = utf8(JSON.stringify(payloadObj));
+  const record = concatBytes(plaintext, new Uint8Array([2]));
+
+  const aesKey = await crypto.subtle.importKey("raw", cek, "AES-GCM", false, ["encrypt"]);
+  const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce, tagLength: 128 }, aesKey, record));
+
+  const rs = new Uint8Array(4);
+  new DataView(rs.buffer).setUint32(0, 4096, false);
+  const header = concatBytes(salt, rs, new Uint8Array([ephPub.length]), ephPub);
+  return concatBytes(header, cipher);
+}
+
+async function sendPush(sub, payloadObj, env, ttl) {
+  const body = await encryptPayload(sub, payloadObj);
+  const auth = await vapidHeader(sub.endpoint, env);
+  const res = await fetch(sub.endpoint, {
+    method: "POST",
+    headers: {
+      "authorization": auth,
+      "content-encoding": "aes128gcm",
+      "content-type": "application/octet-stream",
+      "ttl": String(ttl || 86400),
+      "urgency": "normal"
+    },
+    body
+  });
+  const text = res.status === 201 || res.status === 200 || res.status === 202 ? "" : await res.text().catch(function () { return ""; });
+  return { status: res.status, ok: res.status >= 200 && res.status < 300, gone: res.status === 404 || res.status === 410, body: text.slice(0, 300) };
+}
+
+/* ------------------------------------------------------------------ *
+ * التخزين
+ * ------------------------------------------------------------------ */
+
+async function readDevice(env, endpoint) {
+  const key = await deviceKey(endpoint);
+  const raw = await env.WATCH_KV.get(key);
+  if (!raw) return { key, rec: null };
+  try {
+    return { key, rec: JSON.parse(raw) };
+  } catch (e) {
+    return { key, rec: null };
+  }
+}
+
+async function writeDevice(env, key, rec) {
+  await env.WATCH_KV.put(key, JSON.stringify(rec));
+}
+
+async function countDevices(env) {
+  let cursor = undefined, total = 0, watches = 0;
+  for (let page = 0; page < 40; page++) {
+    const res = await env.WATCH_KV.list({ prefix: "s:", cursor });
+    for (const k of res.keys) {
+      total++;
+      try {
+        const raw = await env.WATCH_KV.get(k.name);
+        if (raw) watches += Object.keys(JSON.parse(raw).watches || {}).length;
+      } catch (e) { /* skip */ }
+    }
+    if (res.list_complete) break;
+    cursor = res.cursor;
+  }
+  return { devices: total, watches };
+}
+
+/* ------------------------------------------------------------------ *
+ * المسارات
+ * ------------------------------------------------------------------ */
+
+async function handleSubscribe(req, env, origin) {
+  let body;
+  try { body = await req.json(); } catch (e) { return json({ ok: false, error: "bad_json" }, 400, origin); }
+  const sub = body && body.subscription;
+  const perfume = body && body.perfume;
+  if (!sub || !sub.endpoint || !sub.keys || !sub.keys.p256dh || !sub.keys.auth) {
+    return json({ ok: false, error: "bad_subscription" }, 400, origin);
+  }
+  if (!validEndpoint(sub.endpoint)) return json({ ok: false, error: "bad_endpoint" }, 400, origin);
+  if (!perfume || !perfume.id) return json({ ok: false, error: "bad_perfume" }, 400, origin);
+
+  const { key, rec } = await readDevice(env, sub.endpoint);
+  const now = Date.now();
+  const device = rec || { endpoint: sub.endpoint, p256dh: sub.keys.p256dh, auth: sub.keys.auth, watches: {}, created: now, last: now };
+  device.p256dh = sub.keys.p256dh;
+  device.auth = sub.keys.auth;
+  device.last = now;
+  device.watches = device.watches || {};
+  if (!device.watches[perfume.id] && Object.keys(device.watches).length >= MAX_WATCHES_PER_DEVICE) {
+    return json({ ok: false, error: "too_many_watches" }, 429, origin);
+  }
+  device.watches[perfume.id] = {
+    name: String(perfume.name || perfume.id).slice(0, 120),
+    price: cleanPrice(perfume.price),
+    at: now
+  };
+  await writeDevice(env, key, device);
+  return json({ ok: true, id: perfume.id, watching: Object.keys(device.watches).length }, 200, origin);
+}
+
+async function handleUnsubscribe(req, env, origin) {
+  let body;
+  try { body = await req.json(); } catch (e) { return json({ ok: false, error: "bad_json" }, 400, origin); }
+  const endpoint = body && body.endpoint;
+  const id = body && body.id;
+  if (!endpoint) return json({ ok: false, error: "bad_endpoint" }, 400, origin);
+  const { key, rec } = await readDevice(env, endpoint);
+  if (!rec) return json({ ok: true, watching: 0 }, 200, origin);
+  if (id && rec.watches && rec.watches[id]) {
+    delete rec.watches[id];
+    if (Object.keys(rec.watches).length === 0) await env.WATCH_KV.delete(key);
+    else await writeDevice(env, key, rec);
+  }
+  return json({ ok: true, watching: rec.watches ? Object.keys(rec.watches).length : 0 }, 200, origin);
+}
+
+async function handleList(url, env, origin) {
+  const endpoint = url.searchParams.get("endpoint");
+  if (!endpoint) return json({ ok: false, error: "bad_endpoint" }, 400, origin);
+  const { rec } = await readDevice(env, endpoint);
+  const watches = rec && rec.watches ? rec.watches : {};
+  const out = Object.keys(watches).map(function (id) {
+    return { id, name: watches[id].name, price: watches[id].price };
+  });
+  return json({ ok: true, watches: out }, 200, origin);
+}
+
+async function handleTest(req, env, origin) {
+  let body;
+  try { body = await req.json(); } catch (e) { return json({ ok: false, error: "bad_json" }, 400, origin); }
+  const endpoint = body && body.endpoint;
+  if (!endpoint) return json({ ok: false, error: "bad_endpoint" }, 400, origin);
+  const { rec } = await readDevice(env, endpoint);
+  const sub = rec || { endpoint, p256dh: body && body.p256dh, auth: body && body.auth };
+  if (!sub.p256dh || !sub.auth) return json({ ok: false, error: "unknown_device" }, 404, origin);
+  const result = await sendPush(sub, {
+    title: "قارورة Qaroura",
+    body: "الإشعارات شغالة. أول ما سعر عطر متابع يتغير هتلاقي الخبر هنا.",
+    url: SITE_URL,
+    tag: "qaroura-test"
+  }, env, 3600);
+  return json({ ok: result.ok, status: result.status, gone: result.gone, detail: result.body }, result.ok ? 200 : 502, origin);
+}
+
+async function handleHealth(env, origin) {
+  let counts = { devices: 0, watches: 0 };
+  try { counts = await countDevices(env); } catch (e) { /* KV مش مربوط */ }
+  let lastrun = null;
+  try { lastrun = await env.WATCH_KV.get("meta:lastrun"); } catch (e) { /* skip */ }
+  return json({
+    ok: true,
+    service: "qaroura-alerts",
+    version: VERSION,
+    kv: typeof env.WATCH_KV !== "undefined",
+    devices: counts.devices,
+    watches: counts.watches,
+    catalogUpdated: priceCache.updated,
+    catalogCount: priceCache.count,
+    lastRun: lastrun ? JSON.parse(lastrun) : null
+  }, 200, origin);
+}
+
+/* ------------------------------------------------------------------ *
+ * الفحص الدوري: cron
+ * ------------------------------------------------------------------ */
+
+function money(n) {
+  return Number(n).toLocaleString("en-US");
+}
+
+function changeLine(watch, now) {
+  const was = cleanPrice(watch.price);
+  const name = watch.name || "عطر";
+  if (!was) return name + ": السعر بقى " + money(now) + " ج.م";
+  if (now < was) return name + ": نزل من " + money(was) + " لـ " + money(now) + " ج.م";
+  return name + ": طلع من " + money(was) + " لـ " + money(now) + " ج.م";
+}
+
+async function runPriceCheck(env, cron) {
+  const started = Date.now();
+  const prices = await getPrices();
+  const map = prices.map || {};
+  const report = { at: new Date(started).toISOString(), cron: cron || "", devices: 0, changed: 0, sent: 0, failed: 0, gone: 0, catalog: prices.count };
+
+  let cursor = undefined;
+  for (let page = 0; page < 40; page++) {
+    const res = await env.WATCH_KV.list({ prefix: "s:", cursor });
+    for (const k of res.keys) {
+      let rec = null;
+      try { rec = JSON.parse(await env.WATCH_KV.get(k.name)); } catch (e) { continue; }
+      if (!rec || !rec.watches) continue;
+      report.devices++;
+
+      const lines = [];
+      const changedIds = [];
+      const newPrices = {};
+      for (const id of Object.keys(rec.watches)) {
+        const watch = rec.watches[id];
+        const live = map[id];
+        if (!live || !live.price) continue;
+        const was = cleanPrice(watch.price);
+        if (was === live.price) continue;
+        lines.push(changeLine(watch, live.price));
+        changedIds.push(id);
+        newPrices[id] = live.price;
+      }
+      if (!lines.length) continue;
+      report.changed += lines.length;
+
+      const first = changedIds[0];
+      const payload = {
+        title: lines.length === 1 ? "سعر اتغير في قارورة" : lines.length + " عطور اتغير سعرها",
+        body: lines.slice(0, 4).join("\n"),
+        url: SITE_URL + (first ? "#p=" + encodeURIComponent(first) : ""),
+        tag: "qaroura-price-" + (first || "multi"),
+        count: lines.length
+      };
+
+      const result = await sendPush(rec, payload, env, 86400);
+      if (result.ok) {
+        report.sent++;
+        for (const id of Object.keys(newPrices)) {
+          if (rec.watches[id]) rec.watches[id].price = newPrices[id];
+        }
+        try { await writeDevice(env, k.name, rec); } catch (e) { /* skip */ }
+      } else if (result.gone) {
+        report.gone++;
+        try { await env.WATCH_KV.delete(k.name); } catch (e) { /* skip */ }
+      } else {
+        report.failed++;
+        console.log("push failed", result.status, result.body);
+      }
+    }
+    if (res.list_complete) break;
+    cursor = res.cursor;
+  }
+
+  report.ms = Date.now() - started;
+  try { await env.WATCH_KV.put("meta:lastrun", JSON.stringify(report)); } catch (e) { /* skip */ }
+  return report;
+}
+
+/* ------------------------------------------------------------------ *
+ * الدخول
+ * ------------------------------------------------------------------ */
+
+async function handleRequest(req, env) {
+  const url = new URL(req.url);
+  const origin = req.headers.get("origin") || "";
+
+  if (req.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsHeaders(origin) });
+  }
+
+  if (url.pathname === "/health" && req.method === "GET") return handleHealth(env, origin);
+  if (url.pathname === "/list" && req.method === "GET") return handleList(url, env, origin);
+  if (url.pathname === "/subscribe" && req.method === "POST") return handleSubscribe(req, env, origin);
+  if (url.pathname === "/unsubscribe" && req.method === "POST") return handleUnsubscribe(req, env, origin);
+  if (url.pathname === "/test" && req.method === "POST") return handleTest(req, env, origin);
+
+  if (url.pathname === "/run" && req.method === "POST") {
+    // تشغيل الفحص يدوي بمفتاح CRON_KEY (للاختبار بس)
+    if (!env.CRON_KEY || req.headers.get("x-cron-key") !== env.CRON_KEY) {
+      return json({ ok: false, error: "forbidden" }, 403, origin);
+    }
+    const report = await runPriceCheck(env, "manual");
+    return json({ ok: true, report }, 200, origin);
+  }
+
+  if (url.pathname === "/" && req.method === "GET") {
+    return json({ ok: true, service: "qaroura-alerts", version: VERSION, routes: ["/subscribe", "/unsubscribe", "/list", "/test", "/health"] }, 200, origin);
+  }
+
+  return json({ ok: false, error: "not_found" }, 404, origin);
+}
+
+export default {
+  async fetch(request, env) {
+    try {
+      return await handleRequest(request, env);
+    } catch (err) {
+      return json({ ok: false, error: String(err && err.message || err) }, 500, request.headers.get("origin") || "");
+    }
+  },
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(runPriceCheck(env, controller && controller.cron));
+  }
+};
