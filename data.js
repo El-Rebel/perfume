@@ -18899,8 +18899,9 @@ window.PERFUMES = [
       "خريفي"
     ],
     "notes": [
-      "كرز",
-      "تبغ"
+      "جلد وصندل",
+      "كرز عنبري",
+      "تبغ حلو"
     ],
     "pyramid": {
       "top": [],
@@ -18911,7 +18912,8 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Daar of Vanilla",
     "description": "من دار أوف فانيلا — نوتاته: كرز، تبغ. مناسب لـ شتوي، خريفي.",
-    "officialUrl": "https://www.daarofvanilla.com/"
+    "officialUrl": "https://www.daarofvanilla.com/",
+    "notesSource": "https://www.daarofvanilla.com/products/no-destination"
   },
   {
     "id": "daar-vanilla-theory",
@@ -18934,7 +18936,9 @@ window.PERFUMES = [
       "خريفي"
     ],
     "notes": [
-      "فانيلا"
+      "فانيليا جورماند",
+      "صندل فواكهي",
+      "كمثرى حار"
     ],
     "pyramid": {
       "top": [],
@@ -18945,7 +18949,8 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Daar of Vanilla",
     "description": "من دار أوف فانيلا — نوتاته: فانيلا. مناسب لـ شتوي، خريفي.",
-    "officialUrl": "https://www.daarofvanilla.com/"
+    "officialUrl": "https://www.daarofvanilla.com/",
+    "notesSource": "https://www.daarofvanilla.com/products/vanilla-theory"
   },
   {
     "id": "daar-khan-el-khalili",
@@ -18968,7 +18973,9 @@ window.PERFUMES = [
       "خريفي"
     ],
     "notes": [
-      "توابل"
+      "بهارات راتنجية",
+      "أخشاب عنبرية",
+      "فانيليا جلدية"
     ],
     "pyramid": {
       "top": [],
@@ -18979,7 +18986,8 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Daar of Vanilla",
     "description": "من دار أوف فانيلا — نوتاته: توابل. مناسب لـ شتوي، خريفي.",
-    "officialUrl": "https://www.daarofvanilla.com/"
+    "officialUrl": "https://www.daarofvanilla.com/",
+    "notesSource": "https://www.daarofvanilla.com/products/khan-el-khalili"
   },
   {
     "id": "daar-plumeria-rosa",
@@ -19000,7 +19008,11 @@ window.PERFUMES = [
     "seasons": [
       "طول السنة"
     ],
-    "notes": [],
+    "notes": [
+      "بلوميريا حلوة",
+      "مسك بودري",
+      "عنبر خشبي"
+    ],
     "pyramid": {
       "top": [],
       "heart": [],
@@ -19010,7 +19022,8 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Daar of Vanilla",
     "description": "من دار أوف فانيلا — مناسب لـ طول السنة.",
-    "officialUrl": "https://www.daarofvanilla.com/"
+    "officialUrl": "https://www.daarofvanilla.com/",
+    "notesSource": "https://www.daarofvanilla.com/products/plumeria-rosa"
   },
   {
     "id": "daar-cookie-melt",
@@ -19032,8 +19045,9 @@ window.PERFUMES = [
       "طول السنة"
     ],
     "notes": [
-      "لوز",
-      "فانيلا"
+      "كوكيز شوكولاتة",
+      "لوز بودري",
+      "فانيليا فريش"
     ],
     "pyramid": {
       "top": [],
@@ -19044,7 +19058,8 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Daar of Vanilla",
     "description": "من دار أوف فانيلا — نوتاته: لوز، فانيلا. مناسب لـ طول السنة.",
-    "officialUrl": "https://www.daarofvanilla.com/"
+    "officialUrl": "https://www.daarofvanilla.com/",
+    "notesSource": "https://www.daarofvanilla.com/products/cookie-melt"
   },
   {
     "id": "daar-melon-aura",
@@ -19066,8 +19081,9 @@ window.PERFUMES = [
       "طول السنة"
     ],
     "notes": [
-      "باتشولي",
-      "عنبر"
+      "بطيخ فريش",
+      "باتشولي حلو",
+      "عنبر مسكي"
     ],
     "pyramid": {
       "top": [],
@@ -19078,7 +19094,8 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "Daar of Vanilla",
     "description": "من دار أوف فانيلا — نوتاته: باتشولي، عنبر. مناسب لـ طول السنة.",
-    "officialUrl": "https://www.daarofvanilla.com/"
+    "officialUrl": "https://www.daarofvanilla.com/",
+    "notesSource": "https://www.daarofvanilla.com/products/melon-aura"
   },
   {
     "id": "elghazaly-victory-ex",
@@ -20677,11 +20694,11 @@ window.PERFUMES = [
       "خريفي"
     ],
     "notes": [
-      "فاوانيا",
-      "ورد",
-      "سفرجل",
+      "بيوني",
+      "أكورد بروسيكو",
+      "أماريتو",
       "عنبر",
-      "تين"
+      "سفرجل"
     ],
     "pyramid": {
       "top": [],
@@ -20692,7 +20709,8 @@ window.PERFUMES = [
     "projection": 70,
     "perfumer": "KSV",
     "description": "من كي إس في — نوتاته: فاوانيا، ورد، سفرجل، عنبر، تين. مناسب لـ شتوي، خريفي.",
-    "officialUrl": "https://ksv-eg.com/"
+    "officialUrl": "https://ksv-eg.com/",
+    "notesSource": "https://ksv-eg.com/products/ksv-princess-eau-de-parfum-100-ml"
   },
   {
     "id": "ksv-ksv-3",
@@ -20792,19 +20810,57 @@ window.PERFUMES = [
       "قهوة",
       "برغموت",
       "ليمون",
+      "مسك الروم",
+      "ياسمين سامباك",
+      "زهر البرتقال",
+      "ورد بلغاري",
+      "سوسن (إيريس)",
+      "تونكا",
+      "كاكاو",
+      "فانيليا",
+      "برالين",
+      "خشب الصندل",
       "مسك",
-      "مسك الروم"
+      "عنبر",
+      "خشب الكشمير",
+      "باتشولي",
+      "قرفة",
+      "خشب الأرز"
     ],
     "pyramid": {
-      "top": [],
-      "heart": [],
-      "base": []
+      "top": [
+        "لوز",
+        "قهوة",
+        "برغموت",
+        "ليمون"
+      ],
+      "heart": [
+        "مسك الروم",
+        "ياسمين سامباك",
+        "زهر البرتقال",
+        "ورد بلغاري",
+        "سوسن (إيريس)"
+      ],
+      "base": [
+        "تونكا",
+        "كاكاو",
+        "فانيليا",
+        "برالين",
+        "خشب الصندل",
+        "مسك",
+        "عنبر",
+        "خشب الكشمير",
+        "باتشولي",
+        "قرفة",
+        "خشب الأرز"
+      ]
     },
     "longevity": 82,
     "projection": 70,
     "perfumer": "KSV",
     "description": "من كي إس في — نوتاته: لوز، قهوة، برغموت، ليمون، مسك. مناسب لـ طول السنة.",
-    "officialUrl": "https://ksv-eg.com/"
+    "officialUrl": "https://ksv-eg.com/",
+    "notesSource": "https://ksv-eg.com/products/ksv-paradise-for-women-eau-de-parfum-100ml"
   },
   {
     "id": "ksv-ksv-6",
@@ -20943,21 +20999,43 @@ window.PERFUMES = [
     "notes": [
       "برغموت",
       "لافندر",
-      "عنبر",
+      "كشمش أسود",
+      "فانيليا",
+      "خشب البتولا",
+      "فلفل وردي",
+      "فيتيفر",
+      "أمبروكسان",
+      "خشب الأرز",
       "مسك",
-      "بتولا",
-      "فلفل"
+      "باتشولي",
+      "عنبر"
     ],
     "pyramid": {
-      "top": [],
-      "heart": [],
-      "base": []
+      "top": [
+        "برغموت",
+        "لافندر",
+        "كشمش أسود",
+        "فانيليا"
+      ],
+      "heart": [
+        "خشب البتولا",
+        "فلفل وردي",
+        "فيتيفر"
+      ],
+      "base": [
+        "أمبروكسان",
+        "خشب الأرز",
+        "مسك",
+        "باتشولي",
+        "عنبر"
+      ]
     },
     "longevity": 82,
     "projection": 70,
     "perfumer": "KSV",
     "description": "من كي إس في — نوتاته: برغموت، لافندر، عنبر، مسك، بتولا. مناسب لـ طول السنة.",
-    "officialUrl": "https://ksv-eg.com/"
+    "officialUrl": "https://ksv-eg.com/",
+    "notesSource": "https://ksv-eg.com/products/ksv-legend-for-men-eau-de-parfum-100ml"
   },
   {
     "id": "ksv-ksv-10",
@@ -24236,6 +24314,198 @@ window.CATEGORY_META = {
 };
 
 /* تاريخ آخر تحديث لبيانات الكتالوج — بيتغير كل مرة البيانات تتحدث */
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
+window.CATALOG_UPDATED = "2026-12-31";
+
 window.CATALOG_UPDATED = "2026-12-31";
 
 window.CATALOG_UPDATED = "2026-12-31";
