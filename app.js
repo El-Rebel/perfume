@@ -245,15 +245,17 @@
   function fuzzySearchHit(q, p) {
     const qs = skeleton(q);
     if (qs.length < 2) return false;
-    /* بنقارن على اسم العطر والبراند بس — مش على النوتات والمواسم،
-       عشان البحث ميرجعش نتايج ملهاش علاقة */
-    const words = [p.name, p.brand, p.brandEn, ...brandAliases(p), ...(p.aliases || [])]
-      .filter(Boolean)
-      .join(" ")
-      .split(/[^\p{L}\p{N}]+/u)
-      .map(skeleton)
-      .filter((w) => w.length >= 2);
-    return words.some((w) => {
+    const skel = (v) =>
+      String(v || "")
+        .split(/[^\p{L}\p{N}]+/u)
+        .map(skeleton)
+        .filter((w) => w.length >= 2);
+    /* اسم البراند وبدائله: بنقبل عليه مطابقة قصيرة (عساف/أساف/Assaf كلها "sf") */
+    const brandWords = skel([p.brand, p.brandEn, ...brandAliases(p)].filter(Boolean).join(" "));
+    if (qs.length >= 2 && brandWords.indexOf(qs) >= 0) return true;
+    /* اسم العطر: مطابقة أطول عشان البحث ميرجعش نتايج ملهاش علاقة */
+    const nameWords = skel([p.name, ...(p.aliases || [])].filter(Boolean).join(" "));
+    return nameWords.some((w) => {
       if (qs === w) return true;
       if (qs.length >= 3 && w[0] === qs[0] && (w.indexOf(qs) >= 0 || qs.indexOf(w) >= 0)) return true;
       if (qs.length >= 3 && w[0] === qs[0] && subseq(qs, w)) return true;
