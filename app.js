@@ -188,6 +188,35 @@
     return out;
   }
 
+  /* تطبيع عربي: همزات وألف مقصورة وتاء مربوطة وحركات — عشان «اساف» تلاقي «أساف»
+     و«عساف» تلاقي نفس البراند مهما اتكتبت الهمزة */
+  function normAr(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/[\u064b-\u0652\u0640\u0670]/g, "")
+      .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
+      .replace(/\u0649/g, "\u064a")
+      .replace(/\u0624/g, "\u0648")
+      .replace(/\u0626/g, "\u064a")
+      .replace(/\u0629/g, "\u0647")
+      .replace(/\u0621/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  /* بدائل اسم البراند: العربي والإنجليزي والتهجئة اللاتينية، عشان البحث يوصل
+     للبراند مهما كتبه المستخدم (عساف / أساف / اساف / Assaf) */
+  function brandAliases(p) {
+    const out = [];
+    const ar = p.brand || "";
+    const en = p.brandEn || "";
+    if (ar) {
+      out.push(ar, normAr(ar), normAr(ar).replace(/^\u0627\u0644/, ""), translitArabic(ar));
+    }
+    if (en) out.push(en, en.replace(/[^a-z]/gi, ""));
+    return out.filter(Boolean);
+  }
+
   /* هيكل الكلمة: من غير حروف علة، والبدائل المتعارف عليها (v→f, c→k, ph→f) */
   function skeleton(str) {
     let s = translitArabic(str)
@@ -215,18 +244,21 @@
 
   function fuzzySearchHit(q, p) {
     const qs = skeleton(q);
-    if (qs.length < 3) return false;
+    if (qs.length < 2) return false;
     /* بنقارن على اسم العطر والبراند بس — مش على النوتات والمواسم،
        عشان البحث ميرجعش نتايج ملهاش علاقة */
-    const words = [p.name, p.brand, p.brandEn, ...(p.aliases || [])]
+    const words = [p.name, p.brand, p.brandEn, ...brandAliases(p), ...(p.aliases || [])]
       .filter(Boolean)
       .join(" ")
       .split(/[^\p{L}\p{N}]+/u)
       .map(skeleton)
-      .filter((w) => w.length >= 3);
-    return words.some(
-      (w) => w[0] === qs[0] && (qs === w || subseq(qs, w) || subseq(w, qs))
-    );
+      .filter((w) => w.length >= 2);
+    return words.some((w) => {
+      if (qs === w) return true;
+      if (qs.length >= 3 && w[0] === qs[0] && (w.indexOf(qs) >= 0 || qs.indexOf(w) >= 0)) return true;
+      if (qs.length >= 3 && w[0] === qs[0] && subseq(qs, w)) return true;
+      return false;
+    });
   }
 
   function getFilteredPerfumes() {
@@ -275,7 +307,7 @@
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
-        if (!haystack.includes(q) && !fuzzySearchHit(q, p)) return false;
+        if (!normAr(haystack).includes(normAr(q)) && !fuzzySearchHit(q, p)) return false;
       }
 
       return true;
