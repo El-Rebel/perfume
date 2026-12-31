@@ -84,12 +84,17 @@
       brandBtn =
         '<a class="buy-btn is-brand" href="' + esc(p.officialUrl) + '" target="_blank" rel="noopener noreferrer">موقع البراند الرسمي</a>';
     }
-    var btns = brandBtn + STORES.map(function (s) {
-      return (
-        '<a class="buy-btn" href="' + esc(s.href(q)) + '" target="_blank" rel="noopener noreferrer">' +
-        esc(s.label) + "</a>"
-      );
-    }).join("");
+    /* البراندات المصرية والمحلية: جوميا ونون مش بيبيعوها فعليًا، فبنشيل لينكات البحث
+       ونسيب موقع البراند نفسه بس. لو مفيش موقع متحقق، منحطش لينكات خالص. */
+    var isLocal = !!p.isEgyptian;
+    var btns = isLocal
+      ? brandBtn
+      : brandBtn + STORES.map(function (s) {
+          return (
+            '<a class="buy-btn" href="' + esc(s.href(q)) + '" target="_blank" rel="noopener noreferrer">' +
+            esc(s.label) + "</a>"
+          );
+        }).join("");
 
     var extra = "";
     if (p.inEgypt === false) {
@@ -101,9 +106,13 @@
       '<div class="buy-block" data-buy-block="1">' +
       '<p class="buy-title">فين أشتريه</p>' +
       '<div class="buy-btns">' + btns + "</div>" +
-      (p.officialUrl
-        ? '<p class="buy-note">اللينك الأول بيوديك على موقع البراند نفسه' + (p.shopUrl ? " (صفحة العطر)" : "") + '، والباقي لينكات بحث في متاجر مصرية. السعر اللي فوق تقدير من الكتالوج، والسعر الحقيقي هو اللي المتجر بيقوله وقت الشراء.</p>'
-        : '<p class="buy-note">دي لينكات بحث في متاجر، مش عرض سعر منّنا — السعر اللي فوق تقدير من الكتالوج، والسعر الحقيقي هو اللي المتجر بيقوله وقت الشراء.</p>') +
+      (isLocal
+        ? (brandBtn
+            ? '<p class="buy-note">بيتباع من موقع البراند نفسه' + (p.shopUrl ? " (صفحة العطر)" : "") + '، ومفيش متاجر تانية موثوقة للبراند ده. السعر اللي فوق تقدير من الكتالوج.</p>'
+            : '<p class="buy-note">براند مصري بيبيع مباشرة — مفيش لينك شراء متحقق نضيفه، فمنحطش لينكات بحث لمتاجر مش بتبيعه.</p>')
+        : (p.officialUrl
+            ? '<p class="buy-note">اللينك الأول بيوديك على موقع البراند نفسه' + (p.shopUrl ? " (صفحة العطر)" : "") + '، والباقي لينكات بحث في متاجر مصرية. السعر اللي فوق تقدير من الكتالوج، والسعر الحقيقي هو اللي المتجر بيقوله وقت الشراء.</p>'
+            : '<p class="buy-note">دي لينكات بحث في متاجر، مش عرض سعر منّنا — السعر اللي فوق تقدير من الكتالوج، والسعر الحقيقي هو اللي المتجر بيقوله وقت الشراء.</p>')) +
       extra +
       "</div>"
     );
