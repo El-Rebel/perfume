@@ -13930,25 +13930,26 @@ window.PERFUMES = [
     ],
     "notes": [
       "برغموت كالابريا",
-      "قهوة",
-      "نجيل"
+      "أكورد القهوة",
+      "فيتيفر"
     ],
     "pyramid": {
       "top": [
         "برغموت كالابريا"
       ],
       "heart": [
-        "قهوة"
+        "أكورد القهوة"
       ],
       "base": [
-        "نجيل"
+        "فيتيفر"
       ]
     },
     "longevity": 92,
     "projection": 68,
     "perfumer": "NYL Perfumes",
     "description": "من إن واي إل — ميرور لـ Valentino Born In Roma Green Stravaganza. نوتاته: برغموت كالابريا، قهوة، نجيل. مناسب لـ ربيعي، صيفي.",
-    "officialUrl": "https://nylperfumes.com/"
+    "officialUrl": "https://nylperfumes.com/",
+    "notesSource": "https://nylperfumes.com/products/green-roma-inspired-by-valentino-born-in-roma-green-stravaganza"
   },
   {
     "id": "nyl-gone-girl-inspired-by-good-girl-gone-bad-by-kilian",
@@ -13971,25 +13972,25 @@ window.PERFUMES = [
       "صيفي"
     ],
     "notes": [
-      "عثمانثوس",
+      "أوسمانثوس",
       "خوخ",
       "نيرولي",
       "برغموت",
       "يوسفي",
       "قرفة",
-      "Indian Tuberose",
+      "مسك الروم الهندي",
       "ياسمين",
       "نرجس",
       "ورد مايو",
       "عنبر",
       "خشب الأرز",
-      "صندل",
-      "نجيل",
+      "خشب الصندل",
+      "فيتيفر",
       "باتشولي"
     ],
     "pyramid": {
       "top": [
-        "عثمانثوس",
+        "أوسمانثوس",
         "خوخ",
         "نيرولي",
         "برغموت",
@@ -13997,7 +13998,7 @@ window.PERFUMES = [
         "قرفة"
       ],
       "heart": [
-        "Indian Tuberose",
+        "مسك الروم الهندي",
         "ياسمين",
         "نرجس",
         "ورد مايو"
@@ -14005,8 +14006,8 @@ window.PERFUMES = [
       "base": [
         "عنبر",
         "خشب الأرز",
-        "صندل",
-        "نجيل",
+        "خشب الصندل",
+        "فيتيفر",
         "باتشولي"
       ]
     },
@@ -14014,7 +14015,8 @@ window.PERFUMES = [
     "projection": 68,
     "perfumer": "NYL Perfumes",
     "description": "من إن واي إل — ميرور لـ Good Girl Gone Bad – By Kilian. نوتاته: عثمانثوس، خوخ، نيرولي، برغموت، يوسفي. مناسب لـ ربيعي، صيفي.",
-    "officialUrl": "https://nylperfumes.com/"
+    "officialUrl": "https://nylperfumes.com/",
+    "notesSource": "https://nylperfumes.com/products/gone-girl-inspired-by-good-girl-gone-bad-by-kilian"
   },
   {
     "id": "nyl-decision-maker-inspired-by-decision-amouage",
@@ -14040,12 +14042,12 @@ window.PERFUMES = [
       "فلفل وردي",
       "برغموت",
       "هيل",
-      "Frankincense",
-      "حب العرعر",
+      "لبان",
+      "ثمار العرعر",
       "مُرّ",
       "خشب الأرز",
       "باتشولي",
-      "فانيلا"
+      "فانيليا"
     ],
     "pyramid": {
       "top": [
@@ -14054,21 +14056,22 @@ window.PERFUMES = [
         "هيل"
       ],
       "heart": [
-        "Frankincense",
-        "حب العرعر",
+        "لبان",
+        "ثمار العرعر",
         "مُرّ"
       ],
       "base": [
         "خشب الأرز",
         "باتشولي",
-        "فانيلا"
+        "فانيليا"
       ]
     },
     "longevity": 92,
     "projection": 88,
     "perfumer": "NYL Perfumes",
     "description": "من إن واي إل — ميرور لـ Decision – Amouage. نوتاته: فلفل وردي، برغموت، هيل، Frankincense، حب العرعر. مناسب لـ شتوي، خريفي.",
-    "officialUrl": "https://nylperfumes.com/"
+    "officialUrl": "https://nylperfumes.com/",
+    "notesSource": "https://nylperfumes.com/products/decision-maker-inspired-by-decision-amouage"
   },
   {
     "id": "nyl-chares",
@@ -14093,11 +14096,11 @@ window.PERFUMES = [
     "notes": [
       "كونياك",
       "قرفة",
-      "تونكا",
-      "بلوط",
+      "حبوب التونكا",
+      "خشب البلوط",
       "برالين",
-      "فانيلا",
-      "صندل"
+      "فانيليا",
+      "خشب الصندل"
     ],
     "pyramid": {
       "top": [
@@ -14105,20 +14108,21 @@ window.PERFUMES = [
       ],
       "heart": [
         "قرفة",
-        "تونكا",
-        "بلوط"
+        "حبوب التونكا",
+        "خشب البلوط"
       ],
       "base": [
         "برالين",
-        "فانيلا",
-        "صندل"
+        "فانيليا",
+        "خشب الصندل"
       ]
     },
     "longevity": 92,
     "projection": 80,
     "perfumer": "NYL Perfumes",
     "description": "من إن واي إل — ميرور لـ Angels' Share. نوتاته: كونياك، قرفة، تونكا، بلوط، برالين. مناسب لـ شتوي، خريفي.",
-    "officialUrl": "https://nylperfumes.com/"
+    "officialUrl": "https://nylperfumes.com/",
+    "notesSource": "https://nylperfumes.com/products/chares"
   },
   {
     "id": "nyl-pura-doola",
