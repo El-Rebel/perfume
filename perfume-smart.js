@@ -598,9 +598,9 @@
       case "notes":
         return esc((p.notes || []).slice(0, 5).join(" · ") || "—");
       case "longevity":
-        return (p.longevity || 0) + "%";
+        return p.longevity == null ? "غير معروف" : p.longevity + "%";
       case "projection":
-        return (p.projection || 0) + "%";
+        return p.projection == null ? "غير معروف" : p.projection + "%";
       case "egypt":
         return p.inEgypt ? "أيوه" : "لأ";
       case "local":

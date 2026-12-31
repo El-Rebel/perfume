@@ -704,14 +704,15 @@
           ${renderPyramid(p, renderTagBtns)}
 
           <div class="meters">
+            ${p.longevity == null && p.projection == null ? "" : `
             <div>
-              <div class="meter-label"><span>الثبات (تقديري)</span><strong>${p.longevity}%</strong></div>
-              <div class="meter-track"><div class="meter-fill" style="width:${p.longevity}%"></div></div>
+              <div class="meter-label"><span>الثبات (تقديري)</span><strong>${p.longevity == null ? "غير معروف" : p.longevity + "%"}</strong></div>
+              <div class="meter-track"><div class="meter-fill" style="width:${p.longevity || 0}%"></div></div>
             </div>
             <div>
-              <div class="meter-label"><span>الفوحان (تقديري)</span><strong>${p.projection}%</strong></div>
-              <div class="meter-track"><div class="meter-fill" style="width:${p.projection}%"></div></div>
-            </div>
+              <div class="meter-label"><span>الفوحان (تقديري)</span><strong>${p.projection == null ? "غير معروف" : p.projection + "%"}</strong></div>
+              <div class="meter-track"><div class="meter-fill" style="width:${p.projection || 0}%"></div></div>
+            </div>`}
           </div>
 
           <div class="detail-price-sub">العطّار: <strong>${escapeHtml(p.perfumer)}</strong> · العائلة: <strong>${escapeHtml(p.family)}</strong></div>
@@ -809,10 +810,14 @@
               return `${p.sizeMl ? `${p.sizeMl} مل` : "—"} · ${ppm ? `${Math.round(ppm)} ج.م/مل` : "مش معروف"}`;
             })}
             ${row("التركيز", (p) => escapeHtml(p.concentration))}
-            ${row("الفئة / السنة", (p) => `${CATEGORY_META[p.category].label} · ${p.year}`)}
+            ${row("الفئة / السنة", (p) => `${CATEGORY_META[p.category].label}${p.year ? " · " + p.year : ""}`)}
             ${row("موجود في مصر", (p) => (p.inEgypt ? "★ متوفر" : "غير مؤكد"))}
             ${row("الموسم", (p) => (p.seasons || []).join(" · "))}
-            ${row("الثبات / الفوحان", (p) => `ثبات ${p.longevity}% · فوحان ${p.projection}%`)}
+            ${row("الثبات / الفوحان", (p) =>
+              p.longevity == null && p.projection == null
+                ? "غير معروف"
+                : `ثبات ${p.longevity == null ? "غير معروف" : p.longevity + "%"} · فوحان ${p.projection == null ? "غير معروف" : p.projection + "%"}`
+            )}
             ${row("النوتات (الذهبي مشترك)", (p) =>
               getAllNotes(p)
                 .map((n) =>

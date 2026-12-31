@@ -495,7 +495,7 @@ window.PERFUMES = [
   "id": "diwan-oud-cairo",
   "name": "Cairo Oud Reserve",
   "brand": "ديوان العطور",
-  "brandEn": "Diwan",
+  "brandEn": "Diwan Fragrances",
   "category": "men",
   "familyLine": "إصدار مصري",
   "family": "عود وتبغ",
@@ -537,7 +537,10 @@ window.PERFUMES = [
   "projection": 80,
   "perfumer": "دار محلية مصرية",
   "description": "مثال تجريبي لبراند مصري بطابع شرقي فاخر: زعفران وعود مع بخور ناعم وثبات يناسب ليالي الشتاء.",
-  "officialUrl": "https://diwanfragrances.com/"
+  "officialUrl": "https://diwanfragrances.com/",
+  "aliases": [
+   "Diwan"
+  ]
  },
  {
   "id": "stronger-with-you-intensely",
@@ -740,7 +743,7 @@ window.PERFUMES = [
   "id": "baccarat-rouge-540",
   "name": "Baccarat Rouge 540",
   "brand": "مايسون فرانسيس كوركدجيان",
-  "brandEn": "MFK",
+  "brandEn": "Maison Francis Kurkdjian",
   "category": "unisex",
   "familyLine": "",
   "family": "عنبر وفانيلا",
@@ -780,7 +783,10 @@ window.PERFUMES = [
   "longevity": 92,
   "projection": 88,
   "perfumer": "Francis Kurkdjian",
-  "description": "بصمة عطرية عالمية معروفة بهالتها الهوائية الحلوة من الزعفران والعنبر الرمادي والخشب."
+  "description": "بصمة عطرية عالمية معروفة بهالتها الهوائية الحلوة من الزعفران والعنبر الرمادي والخشب.",
+  "aliases": [
+   "MFK"
+  ]
  },
  {
   "id": "santal-33",
@@ -969,7 +975,7 @@ window.PERFUMES = [
   "id": "libre-intense",
   "name": "Libre Intense",
   "brand": "إيف سان لوران",
-  "brandEn": "YSL",
+  "brandEn": "Yves Saint Laurent",
   "category": "women",
   "familyLine": "من عيلة Libre",
   "family": "زهور وأنثوي",
@@ -1013,7 +1019,10 @@ window.PERFUMES = [
   "longevity": 89,
   "projection": 82,
   "perfumer": "Anne Flipo",
-  "description": "توازن أنيق بين اللافندر وزهر البرتقال مع دفء الفانيلا والأوركيد — واثق وفخم لكل وقت."
+  "description": "توازن أنيق بين اللافندر وزهر البرتقال مع دفء الفانيلا والأوركيد — واثق وفخم لكل وقت.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "good-girl",
@@ -1218,7 +1227,7 @@ window.PERFUMES = [
   "id": "black-opium",
   "name": "Black Opium",
   "brand": "إيف سان لوران",
-  "brandEn": "YSL",
+  "brandEn": "Yves Saint Laurent",
   "category": "women",
   "familyLine": "",
   "family": "عنبر وفانيلا",
@@ -1260,7 +1269,10 @@ window.PERFUMES = [
   "longevity": 80,
   "projection": 75,
   "perfumer": "Nathalie Lorson",
-  "description": "جرعة قهوة سوداء مع فانيلا ناعمة وزهور بيضاء — خيار مثالي للخروجات الليلية."
+  "description": "جرعة قهوة سوداء مع فانيلا ناعمة وزهور بيضاء — خيار مثالي للخروجات الليلية.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "jadore",
@@ -24931,6 +24943,1956 @@ window.PERFUMES = [
   "officialUrl": "https://assaf.ae/",
   "notesSource": "https://assaf.ae/products/frankel-aventus-strike",
   "notesStatus": "not-published"
+ },
+ {
+  "id": "pdm-crecy",
+  "name": "Crécy",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/pdm-crecy.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "خلاصة براعم الكشمش الأسود",
+   "زيت اللافندر",
+   "زبدة الإيريس",
+   "زيت الورد",
+   "نوتات خشبية",
+   "راتنج البنزوين",
+   "أمبروكسان"
+  ],
+  "pyramid": {
+   "top": [
+    "خلاصة براعم الكشمش الأسود",
+    "زيت اللافندر"
+   ],
+   "heart": [
+    "زبدة الإيريس",
+    "زيت الورد"
+   ],
+   "base": [
+    "نوتات خشبية",
+    "راتنج البنزوين",
+    "أمبروكسان"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Blackcurrant Buds Absolute",
+    "Lavender Oil"
+   ],
+   "heart": [
+    "Iris Butter",
+    "Rose Oil"
+   ],
+   "base": [
+    "Woods",
+    "Benzoin Resinoid",
+    "Ambrox"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "كريسي"
+  ],
+  "description": "Crécy من بارفام دو مارلي — يفتح بـخلاصة براعم الكشمش الأسود، زيت اللافندر وقلبه زبدة الإيريس، زيت الورد وقاعدته نوتات خشبية، راتنج البنزوين، أمبروكسان.",
+  "officialUrl": "https://parfums-de-marly.com/products/crecy",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/crecy_test.png?v=1793706495"
+ },
+ {
+  "id": "pdm-oajan",
+  "name": "Oajan",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-oajan.jpg",
+  "price": null,
+  "sizeMl": 125,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "عسل",
+   "قرفة",
+   "أوسمانثوس",
+   "عنبر",
+   "لابدانوم",
+   "بنزوين",
+   "فانيلا",
+   "تونكا",
+   "باتشولي",
+   "دافان"
+  ],
+  "pyramid": {
+   "top": [
+    "عسل",
+    "قرفة",
+    "أوسمانثوس"
+   ],
+   "heart": [
+    "عنبر",
+    "لابدانوم",
+    "بنزوين"
+   ],
+   "base": [
+    "فانيلا",
+    "تونكا",
+    "باتشولي",
+    "دافان"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Honey",
+    "Cinnamon",
+    "Osmanthus"
+   ],
+   "heart": [
+    "Amber",
+    "Labdanum",
+    "Benzoin"
+   ],
+   "base": [
+    "Vanilla",
+    "Tonka Bean",
+    "Patchouli",
+    "Davan"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "أوجان"
+  ],
+  "description": "Oajan من بارفام دو مارلي — يفتح بـعسل، قرفة، أوسمانثوس وقلبه عنبر، لابدانوم، بنزوين وقاعدته فانيلا، تونكا، باتشولي.",
+  "officialUrl": "https://parfums-de-marly.com/products/oajan",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/OAJAN-PERFUME-125-PACK1-1X1_CENTERED_3ee2f0e2-56f7-40ed-9f99-b13282837433.png?v=1759501462"
+ },
+ {
+  "id": "pdm-althair-exclusif",
+  "name": "Althaïr Exclusif",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-althair-exclusif.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "أماريتو",
+   "زعفران",
+   "قرفة",
+   "زهر البرتقال",
+   "حبهان",
+   "برالين",
+   "فانيلا بوربون",
+   "خشب الغاياك",
+   "أمبروكسان"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "أماريتو",
+    "زعفران"
+   ],
+   "heart": [
+    "قرفة",
+    "زهر البرتقال",
+    "حبهان",
+    "برالين"
+   ],
+   "base": [
+    "فانيلا بوربون",
+    "خشب الغاياك",
+    "أمبروكسان"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Amaretto",
+    "Saffron"
+   ],
+   "heart": [
+    "Cinnamon",
+    "Orange Blossom",
+    "Cardamom",
+    "Praline"
+   ],
+   "base": [
+    "Bourbon Vanilla",
+    "Guaicwood",
+    "Ambrox"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "ألثاير إكسلوزيف"
+  ],
+  "description": "Althaïr Exclusif من بارفام دو مارلي — يفتح بـبرغموت، أماريتو، زعفران وقلبه قرفة، زهر البرتقال، حبهان وقاعدته فانيلا بوربون، خشب الغاياك، أمبروكسان.",
+  "officialUrl": "https://parfums-de-marly.com/products/althair-exclusif",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/Parfum_AlthairExclusif_125ml_Face_WITHOUTSHADOW_1x1_aa486460-0ffe-469c-9b44-e87dd9fff28a.png?v=1784015467"
+ },
+ {
+  "id": "pdm-pegasus-exclusif",
+  "name": "Pegasus Exclusif",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-pegasus-exclusif.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "فلفل وردي",
+   "حبهان",
+   "لوز",
+   "لافندر",
+   "زهر البرتقال",
+   "جيرانيوم",
+   "فانيلا",
+   "أمبروكسان",
+   "عود",
+   "خشب الغاياك"
+  ],
+  "pyramid": {
+   "top": [
+    "فلفل وردي",
+    "حبهان",
+    "لوز"
+   ],
+   "heart": [
+    "لافندر",
+    "زهر البرتقال",
+    "جيرانيوم"
+   ],
+   "base": [
+    "فانيلا",
+    "أمبروكسان",
+    "عود",
+    "خشب الغاياك"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Pink Peppercorn",
+    "Cardamom",
+    "Almond"
+   ],
+   "heart": [
+    "Lavender",
+    "Orange Blossom",
+    "Geranium"
+   ],
+   "base": [
+    "Vanilla",
+    "Ambrox",
+    "Oud",
+    "Guaicwood"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "بيغاسوس إكسلوزيف"
+  ],
+  "description": "Pegasus Exclusif من بارفام دو مارلي — يفتح بـفلفل وردي، حبهان، لوز وقلبه لافندر، زهر البرتقال، جيرانيوم وقاعدته فانيلا، أمبروكسان، عود.",
+  "officialUrl": "https://parfums-de-marly.com/products/pegasus-exclusif",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/PEGASUS_EXCLUSIF-PERFUME-125-PACK1-1X1_CENTERED_e69422dc-6c7e-46e6-bbcb-767790bd0db1.png?v=1759501461"
+ },
+ {
+  "id": "pdm-palatine",
+  "name": "Palatine",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-palatine.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "ماندرين",
+   "برغموت",
+   "كمثرى",
+   "بنفسج",
+   "لافاندين",
+   "ياسمين",
+   "صندل",
+   "باتشولي",
+   "مسك",
+   "برالين"
+  ],
+  "pyramid": {
+   "top": [
+    "ماندرين",
+    "برغموت",
+    "كمثرى"
+   ],
+   "heart": [
+    "بنفسج",
+    "لافاندين",
+    "ياسمين"
+   ],
+   "base": [
+    "صندل",
+    "باتشولي",
+    "مسك",
+    "برالين"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Mandarin",
+    "Bergamot",
+    "Pear"
+   ],
+   "heart": [
+    "Violet",
+    "Lavandin",
+    "Jasmine"
+   ],
+   "base": [
+    "Sandalwood",
+    "Patchouli",
+    "Musks",
+    "Praline"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "بالاتين"
+  ],
+  "description": "Palatine من بارفام دو مارلي — يفتح بـماندرين، برغموت، كمثرى وقلبه بنفسج، لافاندين، ياسمين وقاعدته صندل، باتشولي، مسك.",
+  "officialUrl": "https://parfums-de-marly.com/products/palatine",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/PALATINE-PERFUME-75-PACK1-1X1_CENTERED_2_3147c95c-e785-45a7-8f12-330889c72df7.png?v=1759501384"
+ },
+ {
+  "id": "pdm-athenais",
+  "name": "Athénaïs",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-athenais.jpg",
+  "price": 19200,
+  "sizeMl": 75,
+  "priceVerified": true,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "نيرولي",
+   "برغموت",
+   "يوزو",
+   "زهر البرتقال",
+   "ياسمين",
+   "تونكا",
+   "فانيلا",
+   "أمبروكسان"
+  ],
+  "pyramid": {
+   "top": [
+    "نيرولي",
+    "برغموت",
+    "يوزو"
+   ],
+   "heart": [
+    "زهر البرتقال",
+    "ياسمين"
+   ],
+   "base": [
+    "تونكا",
+    "فانيلا",
+    "أمبروكسان"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Neroli",
+    "Bergamot",
+    "Yuzu"
+   ],
+   "heart": [
+    "Orange Blossom",
+    "Jasmine"
+   ],
+   "base": [
+    "Tonka Bean",
+    "Vanilla",
+    "Ambrox"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "أثينايس"
+  ],
+  "description": "Athénaïs من بارفام دو مارلي — يفتح بـنيرولي، برغموت، يوزو وقلبه زهر البرتقال، ياسمين وقاعدته تونكا، فانيلا، أمبروكسان.",
+  "officialUrl": "https://parfums-de-marly.com/products/athenais",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/Athenais_EDP_75ml_1x1_Front_View_MIDDLE_CENTERED_WITHOUT_BRACKGROUND_WITH_SHADOW_RVB_1.png?v=1774871985"
+ },
+ {
+  "id": "pdm-oriana",
+  "name": "Oriana",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-oriana.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "ماندرين",
+   "ليمون",
+   "جريب فروت",
+   "زهر البرتقال",
+   "ياسمين",
+   "شانتيلي",
+   "مارشميلو",
+   "أمبروكسان",
+   "برالين",
+   "مسك أبيض"
+  ],
+  "pyramid": {
+   "top": [
+    "ماندرين",
+    "ليمون",
+    "جريب فروت"
+   ],
+   "heart": [
+    "زهر البرتقال",
+    "ياسمين",
+    "شانتيلي"
+   ],
+   "base": [
+    "مارشميلو",
+    "أمبروكسان",
+    "برالين",
+    "مسك أبيض"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Mandarin",
+    "Lemon",
+    "Grapefruit"
+   ],
+   "heart": [
+    "Orange Blossom",
+    "Jasmine",
+    "Chantilly"
+   ],
+   "base": [
+    "Marshmallow",
+    "Ambrox",
+    "Praline",
+    "White Musks"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "أوريانا"
+  ],
+  "description": "Oriana من بارفام دو مارلي — يفتح بـماندرين، ليمون، جريب فروت وقلبه زهر البرتقال، ياسمين، شانتيلي وقاعدته مارشميلو، أمبروكسان، برالين.",
+  "officialUrl": "https://parfums-de-marly.com/products/oriana",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/ORIANA-PERFUME-75-PACK1-1X1_CENTERED_41587dc8-ff0d-4d24-9384-ccbc54ae44f2.png?v=1759501427"
+ },
+ {
+  "id": "pdm-valero",
+  "name": "Valero",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/pdm-valero.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "سيدرات",
+   "عرعر",
+   "جيرانيوم بوربون",
+   "لافندر",
+   "سرو",
+   "جوزة الطيب",
+   "باتشولي",
+   "صندل",
+   "أمبروكسان"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "سيدرات",
+    "عرعر"
+   ],
+   "heart": [
+    "جيرانيوم بوربون",
+    "لافندر",
+    "سرو",
+    "جوزة الطيب"
+   ],
+   "base": [
+    "باتشولي",
+    "صندل",
+    "أمبروكسان"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Cedrat",
+    "Juniper"
+   ],
+   "heart": [
+    "Bourbon Geranium",
+    "Lavender",
+    "Cypress",
+    "Nutmeg"
+   ],
+   "base": [
+    "Patchouli",
+    "Sandalwood",
+    "Ambrox"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "فاليرو"
+  ],
+  "description": "Valero من بارفام دو مارلي — يفتح بـبرغموت، سيدرات، عرعر وقلبه جيرانيوم بوربون، لافندر، سرو وقاعدته باتشولي، صندل، أمبروكسان.",
+  "officialUrl": "https://parfums-de-marly.com/products/valero",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/valero_test.png?v=1793706449"
+ },
+ {
+  "id": "pdm-eragon",
+  "name": "Eragon",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/pdm-eragon.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "فلفل وردي",
+   "حبهان",
+   "ماندرين",
+   "قرفة",
+   "دافانا",
+   "سيبرول",
+   "جلد",
+   "تونكا",
+   "غلاف الفانيلا",
+   "باتشولي"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "فلفل وردي",
+    "حبهان",
+    "ماندرين"
+   ],
+   "heart": [
+    "قرفة",
+    "دافانا",
+    "سيبرول"
+   ],
+   "base": [
+    "جلد",
+    "تونكا",
+    "غلاف الفانيلا",
+    "باتشولي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Pink Peppercorn",
+    "Cardamom",
+    "Mandarin"
+   ],
+   "heart": [
+    "Cinnamon",
+    "Davana",
+    "Cypriol"
+   ],
+   "base": [
+    "Leather",
+    "Tonka Bean",
+    "Vanilla Bean",
+    "Patchouli"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "إيراغون"
+  ],
+  "description": "Eragon من بارفام دو مارلي — يفتح بـبرغموت، فلفل وردي، حبهان وقلبه قرفة، دافانا، سيبرول وقاعدته جلد، تونكا، غلاف الفانيلا.",
+  "officialUrl": "https://parfums-de-marly.com/products/eragon",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/eragon_test.png?v=1793706498"
+ },
+ {
+  "id": "pdm-carios",
+  "name": "Carios",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "Extrait",
+  "image": "assets/pdm-carios.jpg",
+  "price": null,
+  "sizeMl": 100,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "فلفل وردي",
+   "ماندرين أحمر",
+   "زعفران",
+   "جيرانيوم",
+   "زعتر أحمر",
+   "فلفل أسود",
+   "خشب الأرز",
+   "أمبروكسان",
+   "فيتيفر",
+   "تونكا محمصة"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "فلفل وردي",
+    "ماندرين أحمر",
+    "زعفران"
+   ],
+   "heart": [
+    "جيرانيوم",
+    "زعتر أحمر",
+    "فلفل أسود"
+   ],
+   "base": [
+    "خشب الأرز",
+    "أمبروكسان",
+    "فيتيفر",
+    "تونكا محمصة"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Pink Peppercorn",
+    "Red Mandarin",
+    "Saffron"
+   ],
+   "heart": [
+    "Geranium",
+    "Red Thyme",
+    "Black Pepper"
+   ],
+   "base": [
+    "Cedarwood",
+    "Ambrox",
+    "Vetiver",
+    "Roasted Tonka Bean"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "كاريوس"
+  ],
+  "description": "Carios من بارفام دو مارلي — يفتح بـبرغموت، فلفل وردي، ماندرين أحمر وقلبه جيرانيوم، زعتر أحمر، فلفل أسود وقاعدته خشب الأرز، أمبروكسان، فيتيفر.",
+  "officialUrl": "https://parfums-de-marly.com/products/carios",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/carios_test.png?v=1793706469"
+ },
+ {
+  "id": "pdm-castley",
+  "name": "Castley",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-castley.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "زنجبيل",
+   "فلفل أسود",
+   "بيتيتجرين الليمون",
+   "فلفل تيموت",
+   "نيرولي",
+   "أكيغالاوود",
+   "لابدانوم",
+   "بنزوين"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "زنجبيل",
+    "فلفل أسود"
+   ],
+   "heart": [
+    "بيتيتجرين الليمون",
+    "فلفل تيموت",
+    "نيرولي"
+   ],
+   "base": [
+    "أكيغالاوود",
+    "لابدانوم",
+    "بنزوين"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Ginger",
+    "Black Pepper"
+   ],
+   "heart": [
+    "Petitgrain Citronnier",
+    "Timut Pepper",
+    "Neroli"
+   ],
+   "base": [
+    "Akigalawood",
+    "Labdanum",
+    "Benzoin"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "كاستلي"
+  ],
+  "description": "Castley من بارفام دو مارلي — يفتح بـبرغموت، زنجبيل، فلفل أسود وقلبه بيتيتجرين الليمون، فلفل تيموت، نيرولي وقاعدته أكيغالاوود، لابدانوم، بنزوين.",
+  "officialUrl": "https://parfums-de-marly.com/products/castley",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/CASTLEY-PERFUME-125-PACK1-1X1_CENTERED_2_c13adf1d-cdf0-405b-b2d3-a217ed427f84.png?v=1759501358"
+ },
+ {
+  "id": "pdm-valaya-exclusif",
+  "name": "Valaya Exclusif",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-valaya-exclusif.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "لوز",
+   "برغموت",
+   "ماندرين",
+   "زهر البرتقال",
+   "زهور بيضاء",
+   "مسك أبيض",
+   "أكيغالاوود",
+   "صندل",
+   "فانيلا"
+  ],
+  "pyramid": {
+   "top": [
+    "لوز",
+    "برغموت",
+    "ماندرين"
+   ],
+   "heart": [
+    "زهر البرتقال",
+    "زهور بيضاء"
+   ],
+   "base": [
+    "مسك أبيض",
+    "أكيغالاوود",
+    "صندل",
+    "فانيلا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Almond",
+    "Bergamot",
+    "Mandarin"
+   ],
+   "heart": [
+    "Orange Blossom",
+    "White Flowers"
+   ],
+   "base": [
+    "White Musks",
+    "Akigalawood",
+    "Sandalwood",
+    "Vanilla"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "فالايا إكسلوزيف"
+  ],
+  "description": "Valaya Exclusif من بارفام دو مارلي — يفتح بـلوز، برغموت، ماندرين وقلبه زهر البرتقال، زهور بيضاء وقاعدته مسك أبيض، أكيغالاوود، صندل.",
+  "officialUrl": "https://parfums-de-marly.com/products/valaya-exclusif",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/VALAYA_EXCLUSIF-PERFUME-75-PACK1-1X1_CENTERED_2_a8f8459b-f70c-4ae4-ae6d-e5281ece7ab7.png?v=1759501372"
+ },
+ {
+  "id": "pdm-haltane",
+  "name": "Haltane",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-haltane.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "فلفل وردي",
+   "زعفران",
+   "برالين",
+   "لافندر",
+   "مريمية كلاري",
+   "عود",
+   "باتشولي",
+   "فيتيفر",
+   "جلد"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "فلفل وردي"
+   ],
+   "heart": [
+    "زعفران",
+    "برالين",
+    "لافندر",
+    "مريمية كلاري"
+   ],
+   "base": [
+    "عود",
+    "باتشولي",
+    "فيتيفر",
+    "جلد"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Pink Peppercorn"
+   ],
+   "heart": [
+    "Saffron",
+    "Praline",
+    "Lavender",
+    "Clary Sage"
+   ],
+   "base": [
+    "Oud",
+    "Patchouli",
+    "Vetiver",
+    "Leather"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "هالتان"
+  ],
+  "description": "Haltane من بارفام دو مارلي — يفتح بـبرغموت، فلفل وردي وقلبه زعفران، برالين، لافندر وقاعدته عود، باتشولي، فيتيفر.",
+  "officialUrl": "https://parfums-de-marly.com/products/haltane",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/HALTHANE-PERFUME-125-PACK1-1X1_CENTERED_1_de971446-66fe-402e-8f51-e87154a05382.png?v=1759501421"
+ },
+ {
+  "id": "pdm-valaya",
+  "name": "Valaya",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-valaya.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "ماندرين",
+   "خوخ أبيض",
+   "زهر البرتقال",
+   "زهور بيضاء",
+   "مسك أبيض",
+   "أكيغالاوود",
+   "فانيلا",
+   "فيتيفر"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "ماندرين",
+    "خوخ أبيض"
+   ],
+   "heart": [
+    "زهر البرتقال",
+    "زهور بيضاء"
+   ],
+   "base": [
+    "مسك أبيض",
+    "أكيغالاوود",
+    "فانيلا",
+    "فيتيفر"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Mandarin",
+    "White Peach"
+   ],
+   "heart": [
+    "Orange Blossom",
+    "White Flowers"
+   ],
+   "base": [
+    "White Musks",
+    "Akigalawood",
+    "Vanilla",
+    "Vetiver"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "فالايا"
+  ],
+  "description": "Valaya من بارفام دو مارلي — يفتح بـبرغموت، ماندرين، خوخ أبيض وقلبه زهر البرتقال، زهور بيضاء وقاعدته مسك أبيض، أكيغالاوود، فانيلا.",
+  "officialUrl": "https://parfums-de-marly.com/products/valaya",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/VALAYA-PERFUME-75-PACK1-1X1_CENTERED_1_9aa255c2-4dcf-4cab-bfa7-9e47af2760f0.png?v=1759501408"
+ },
+ {
+  "id": "pdm-perseus",
+  "name": "Perseus",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-perseus.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "جريب فروت",
+   "جيرانيوم",
+   "براعم الكشمش الأسود",
+   "فيتيفر",
+   "خشب عنبري",
+   "عنبر رمادي"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "جريب فروت"
+   ],
+   "heart": [
+    "جيرانيوم",
+    "براعم الكشمش الأسود"
+   ],
+   "base": [
+    "فيتيفر",
+    "خشب عنبري",
+    "عنبر رمادي"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Grapefruit"
+   ],
+   "heart": [
+    "Geranium",
+    "Blackcurrant Bud"
+   ],
+   "base": [
+    "Vetiver",
+    "Amberwood",
+    "Grey Amber"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "بيرسيوس"
+  ],
+  "description": "Perseus من بارفام دو مارلي — يفتح بـبرغموت، جريب فروت وقلبه جيرانيوم، براعم الكشمش الأسود وقاعدته فيتيفر، خشب عنبري، عنبر رمادي.",
+  "officialUrl": "https://parfums-de-marly.com/products/perseus",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/PERSEUS-PERFUME-125-PACK1-1X1_CENTERED_1_fa486625-1764-4223-8e5f-dc3065784009.png?v=1759501390"
+ },
+ {
+  "id": "pdm-galloway",
+  "name": "Galloway",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-galloway.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "ليمون",
+   "فلفل",
+   "إيلمي",
+   "حبهان",
+   "إيريس",
+   "مسك",
+   "أمبروكسان",
+   "سيبرول"
+  ],
+  "pyramid": {
+   "top": [
+    "ليمون",
+    "فلفل",
+    "إيلمي"
+   ],
+   "heart": [
+    "حبهان",
+    "إيريس"
+   ],
+   "base": [
+    "مسك",
+    "أمبروكسان",
+    "سيبرول"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Lemon",
+    "Pepper",
+    "Elemi"
+   ],
+   "heart": [
+    "Cardamom",
+    "Iris"
+   ],
+   "base": [
+    "Musks",
+    "Ambrox",
+    "Cypriol"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "غالاوي"
+  ],
+  "description": "Galloway من بارفام دو مارلي — يفتح بـليمون، فلفل، إيلمي وقلبه حبهان، إيريس وقاعدته مسك، أمبروكسان، سيبرول.",
+  "officialUrl": "https://parfums-de-marly.com/products/galloway",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/GALLOWAY-PERFUME-125-PACK1-1X1_CENTERED_180c82fe-d2f6-4dd6-a8f3-4881ee9a2f1e.png?v=1759501476"
+ },
+ {
+  "id": "pdm-percival",
+  "name": "Percival",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-percival.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "ماندرين",
+   "فلفل وردي",
+   "لافندر",
+   "إيريس",
+   "حبهان",
+   "بلسم الصنوبر",
+   "تونكا",
+   "أمبروكسان",
+   "مسك أبيض"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "ماندرين",
+    "فلفل وردي"
+   ],
+   "heart": [
+    "لافندر",
+    "إيريس",
+    "حبهان"
+   ],
+   "base": [
+    "بلسم الصنوبر",
+    "تونكا",
+    "أمبروكسان",
+    "مسك أبيض"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Mandarin",
+    "Pink Peppercorn"
+   ],
+   "heart": [
+    "Lavander",
+    "Iris",
+    "Cardamom"
+   ],
+   "base": [
+    "Fir Balsam",
+    "Tonka Bean",
+    "Ambrox",
+    "White Musks"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "بيرسيفال"
+  ],
+  "description": "Percival من بارفام دو مارلي — يفتح بـبرغموت، ماندرين، فلفل وردي وقلبه لافندر، إيريس، حبهان وقاعدته بلسم الصنوبر، تونكا، أمبروكسان.",
+  "officialUrl": "https://parfums-de-marly.com/products/percival",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/PERCIVAL-PERFUME-125-PACK1-1X1_CENTERED_1_5476f34c-058e-4eae-a180-3e4526067d70.png?v=1759501457"
+ },
+ {
+  "id": "pdm-kalan",
+  "name": "Kalan",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-kalan.jpg",
+  "price": 16500,
+  "sizeMl": 75,
+  "priceVerified": true,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برتقال دموي",
+   "فلفل أسود",
+   "لافندر",
+   "أفسنتين",
+   "زهر البرتقال",
+   "تونكا",
+   "خشب الأرز",
+   "طحلب"
+  ],
+  "pyramid": {
+   "top": [
+    "برتقال دموي",
+    "فلفل أسود"
+   ],
+   "heart": [
+    "لافندر",
+    "أفسنتين",
+    "زهر البرتقال"
+   ],
+   "base": [
+    "تونكا",
+    "خشب الأرز",
+    "طحلب"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Blood Orange",
+    "Black Pepper"
+   ],
+   "heart": [
+    "Lavander",
+    "Wormwood",
+    "Orange Blossom"
+   ],
+   "base": [
+    "Tonka Bean",
+    "Cedarwood",
+    "Moss"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "كالان"
+  ],
+  "description": "Kalan من بارفام دو مارلي — يفتح بـبرتقال دموي، فلفل أسود وقلبه لافندر، أفسنتين، زهر البرتقال وقاعدته تونكا، خشب الأرز، طحلب.",
+  "officialUrl": "https://parfums-de-marly.com/products/kalan",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/KALAN-PERFUME-125-PACK1-1X1_CENTERED_1_da758f8a-41ba-4c80-9fcb-c255e09b2d9d.png?v=1759501471"
+ },
+ {
+  "id": "pdm-carlisle",
+  "name": "Carlisle",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-carlisle.jpg",
+  "price": null,
+  "sizeMl": 125,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "تفاح أخضر",
+   "جوزة الطيب",
+   "زعفران",
+   "تونكا",
+   "ورد",
+   "أوسمانثوس",
+   "دافانا",
+   "فانيلا",
+   "باتشولي",
+   "راتنج الأوبوبوناكس"
+  ],
+  "pyramid": {
+   "top": [
+    "تفاح أخضر",
+    "جوزة الطيب",
+    "زعفران"
+   ],
+   "heart": [
+    "تونكا",
+    "ورد",
+    "أوسمانثوس",
+    "دافانا"
+   ],
+   "base": [
+    "فانيلا",
+    "باتشولي",
+    "راتنج الأوبوبوناكس"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Green Apple",
+    "Nutmeg",
+    "Saffron"
+   ],
+   "heart": [
+    "Tonka Bean",
+    "Rose",
+    "Osmanthus",
+    "Davana"
+   ],
+   "base": [
+    "Vanilla",
+    "Patchouli",
+    "Opopanax Resinoid"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "كارلايل"
+  ],
+  "description": "Carlisle من بارفام دو مارلي — يفتح بـتفاح أخضر، جوزة الطيب، زعفران وقلبه تونكا، ورد، أوسمانثوس وقاعدته فانيلا، باتشولي، راتنج الأوبوبوناكس.",
+  "officialUrl": "https://parfums-de-marly.com/products/carlisle",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/CARLISLE-PERFUME-125-PACK1-1X1-NO_SHADOW_CENTERED_836b2233-9be9-4901-92c2-acd58f853767.png?v=1759501490"
+ },
+ {
+  "id": "pdm-sedley",
+  "name": "Sedley",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-sedley.jpg",
+  "price": 16800,
+  "sizeMl": 75,
+  "priceVerified": true,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "نعناع",
+   "برتقال",
+   "جيرانيوم",
+   "لافاندين",
+   "صنوبر",
+   "صندل",
+   "أمبروكسان",
+   "مسك أبيض"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "نعناع",
+    "برتقال"
+   ],
+   "heart": [
+    "جيرانيوم",
+    "لافاندين",
+    "صنوبر"
+   ],
+   "base": [
+    "صندل",
+    "أمبروكسان",
+    "مسك أبيض"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Spearmint",
+    "Orange"
+   ],
+   "heart": [
+    "Geranium",
+    "Lavandin",
+    "Pine"
+   ],
+   "base": [
+    "Sandalwood",
+    "Ambrox",
+    "White Musks"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "سيدلي"
+  ],
+  "description": "Sedley من بارفام دو مارلي — يفتح بـبرغموت، نعناع، برتقال وقلبه جيرانيوم، لافاندين، صنوبر وقاعدته صندل، أمبروكسان، مسك أبيض.",
+  "officialUrl": "https://parfums-de-marly.com/products/sedley",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/SEDLEY-PERFUME-125-PACK1-1X1_CENTERED_fc558275-a756-43b7-a5ca-c1076cb6f98b.png?v=1759501456"
+ },
+ {
+  "id": "pdm-greenley",
+  "name": "Greenley",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-greenley.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برغموت",
+   "ماندرين",
+   "تفاح أخضر",
+   "بيتيتجرين",
+   "أمبروكسان",
+   "خشب عنبري",
+   "خشب الأرز"
+  ],
+  "pyramid": {
+   "top": [
+    "برغموت",
+    "ماندرين",
+    "تفاح أخضر"
+   ],
+   "heart": [
+    "بيتيتجرين"
+   ],
+   "base": [
+    "أمبروكسان",
+    "خشب عنبري",
+    "خشب الأرز"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bergamot",
+    "Mandarin",
+    "Green Apple"
+   ],
+   "heart": [
+    "Petitgrain"
+   ],
+   "base": [
+    "Ambrox",
+    "Amberwood",
+    "Cedarwood"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "غرينلي"
+  ],
+  "description": "Greenley من بارفام دو مارلي — يفتح بـبرغموت، ماندرين، تفاح أخضر وقلبه بيتيتجرين وقاعدته أمبروكسان، خشب عنبري، خشب الأرز.",
+  "officialUrl": "https://parfums-de-marly.com/products/greenley",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/GREENLEY-PERFUME-125-PACK1-1X1_CENTERED_11a7cc98-7117-44dd-9963-d896c74970dd.png?v=1759501472"
+ },
+ {
+  "id": "pdm-athalia",
+  "name": "Athalia",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-athalia.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برتقال مر",
+   "بخور",
+   "زهر البرتقال",
+   "إيريس",
+   "عنبر",
+   "شامواه",
+   "فانيلا"
+  ],
+  "pyramid": {
+   "top": [
+    "برتقال مر",
+    "بخور"
+   ],
+   "heart": [
+    "زهر البرتقال",
+    "إيريس"
+   ],
+   "base": [
+    "عنبر",
+    "شامواه",
+    "فانيلا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Bitter Orange",
+    "Incense"
+   ],
+   "heart": [
+    "Orange Blossom",
+    "Iris"
+   ],
+   "base": [
+    "Amber",
+    "Suede",
+    "Vanilla"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "أثاليا"
+  ],
+  "description": "Athalia من بارفام دو مارلي — يفتح بـبرتقال مر، بخور وقلبه زهر البرتقال، إيريس وقاعدته عنبر، شامواه، فانيلا.",
+  "officialUrl": "https://parfums-de-marly.com/products/athalia",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/ATHALIA-PERFUME-75-PACK1-1X1_CENTERED_e095f129-3ec7-4c68-b3b0-e9d93e61e7b1.png?v=1759501490"
+ },
+ {
+  "id": "pdm-godolphin",
+  "name": "Godolphin",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-godolphin.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "زعتر",
+   "زعفران",
+   "توت العليق",
+   "ورد",
+   "إيريس",
+   "ياسمين",
+   "جلد",
+   "أمبروكسان",
+   "أخشاب فاتحة"
+  ],
+  "pyramid": {
+   "top": [
+    "زعتر",
+    "زعفران",
+    "توت العليق"
+   ],
+   "heart": [
+    "ورد",
+    "إيريس",
+    "ياسمين"
+   ],
+   "base": [
+    "جلد",
+    "أمبروكسان",
+    "أخشاب فاتحة"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Thyme",
+    "Saffron",
+    "Raspberry"
+   ],
+   "heart": [
+    "Rose",
+    "Iris",
+    "Jasmine"
+   ],
+   "base": [
+    "Leather",
+    "Ambrox",
+    "Blond Woods"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "غودولفين"
+  ],
+  "description": "Godolphin من بارفام دو مارلي — يفتح بـزعتر، زعفران، توت العليق وقلبه ورد، إيريس، ياسمين وقاعدته جلد، أمبروكسان، أخشاب فاتحة.",
+  "officialUrl": "https://parfums-de-marly.com/products/godolphin",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/GODOLPHIN-PERFUME-125-PACK1-1X1_CENTERED_e666543a-d285-4a3e-8333-30cab902ad71.png?v=1759501476"
+ },
+ {
+  "id": "pdm-pegasus",
+  "name": "Pegasus",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "men",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-pegasus.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "يانسون",
+   "برغموت",
+   "لوز",
+   "سرو",
+   "ورق البنفسج",
+   "زهر البرتقال",
+   "أمبروكسان",
+   "فانيلا",
+   "صندل"
+  ],
+  "pyramid": {
+   "top": [
+    "يانسون",
+    "برغموت",
+    "لوز"
+   ],
+   "heart": [
+    "سرو",
+    "ورق البنفسج",
+    "زهر البرتقال"
+   ],
+   "base": [
+    "أمبروكسان",
+    "فانيلا",
+    "صندل"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Anise",
+    "Bergamot",
+    "Almond"
+   ],
+   "heart": [
+    "Cypress",
+    "Violet Leaves",
+    "Orange Blossom"
+   ],
+   "base": [
+    "Ambrox",
+    "Vanilla",
+    "Sandalwood"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "بيغاسوس"
+  ],
+  "description": "Pegasus من بارفام دو مارلي — يفتح بـيانسون، برغموت، لوز وقلبه سرو، ورق البنفسج، زهر البرتقال وقاعدته أمبروكسان، فانيلا، صندل.",
+  "officialUrl": "https://parfums-de-marly.com/products/pegasus",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/PEGASUS-PERFUME-125-PACK1-1X1_CENTERED_d3297627-c8b1-4b62-b09f-d14238ee595d.png?v=1759501462"
+ },
+ {
+  "id": "pdm-safanad",
+  "name": "Safanad",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-safanad.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "برتقال",
+   "كمثرى",
+   "بيتيتجرين",
+   "إيلنغ إيلنغ",
+   "زهر البرتقال",
+   "ياسمين",
+   "أمبروكسان",
+   "فانيلا",
+   "صندل"
+  ],
+  "pyramid": {
+   "top": [
+    "برتقال",
+    "كمثرى",
+    "بيتيتجرين"
+   ],
+   "heart": [
+    "إيلنغ إيلنغ",
+    "زهر البرتقال",
+    "ياسمين"
+   ],
+   "base": [
+    "أمبروكسان",
+    "فانيلا",
+    "صندل"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Orange",
+    "Pear",
+    "Petitgrain"
+   ],
+   "heart": [
+    "Ylang-Ylang",
+    "Orange Blossom",
+    "Jasmine"
+   ],
+   "base": [
+    "Ambrox",
+    "Vanilla",
+    "Sandalwood"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "سافاناد"
+  ],
+  "description": "Safanad من بارفام دو مارلي — يفتح بـبرتقال، كمثرى، بيتيتجرين وقلبه إيلنغ إيلنغ، زهر البرتقال، ياسمين وقاعدته أمبروكسان، فانيلا، صندل.",
+  "officialUrl": "https://parfums-de-marly.com/products/safanad",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/SAFANAD-PERFUME-75-PACK1-1X1_CENTERED_1_4d79f6a4-8817-4950-b373-b732fd91561d.png?v=1759501456"
+ },
+ {
+  "id": "pdm-meliora",
+  "name": "Meliora",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-meliora.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "كشمش أسود",
+   "توت العليق",
+   "ليمون",
+   "ورد",
+   "إيلنغ إيلنغ",
+   "شاي الياسمين",
+   "فانيلا",
+   "مسك",
+   "برالين"
+  ],
+  "pyramid": {
+   "top": [
+    "كشمش أسود",
+    "توت العليق",
+    "ليمون"
+   ],
+   "heart": [
+    "ورد",
+    "إيلنغ إيلنغ",
+    "شاي الياسمين"
+   ],
+   "base": [
+    "فانيلا",
+    "مسك",
+    "برالين"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Blackcurrant",
+    "Raspberry",
+    "Lemon"
+   ],
+   "heart": [
+    "Rose",
+    "Ylang-Ylang",
+    "Jasmine Tea"
+   ],
+   "base": [
+    "Vanilla",
+    "Musks",
+    "Praline"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "ميليورا"
+  ],
+  "description": "Meliora من بارفام دو مارلي — يفتح بـكشمش أسود، توت العليق، ليمون وقلبه ورد، إيلنغ إيلنغ، شاي الياسمين وقاعدته فانيلا، مسك، برالين.",
+  "officialUrl": "https://parfums-de-marly.com/products/meliora",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/MELIORA-PERFUME-75-PACK1-1X1-_CENTERED_574884e5-cdb3-4cea-9cd5-19a8e5d1b17e.png?v=1759501465"
+ },
+ {
+  "id": "pdm-cassili",
+  "name": "Cassili",
+  "brand": "بارفام دو مارلي",
+  "brandEn": "Parfums de Marly",
+  "category": "women",
+  "familyLine": "",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/pdm-cassili.jpg",
+  "price": null,
+  "sizeMl": 75,
+  "priceVerified": false,
+  "inEgypt": false,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [],
+  "notes": [
+   "كشمش",
+   "برقوق",
+   "خوخ",
+   "ورد",
+   "ميموزا",
+   "زهور بيضاء",
+   "صندل",
+   "تونكا",
+   "فانيلا"
+  ],
+  "pyramid": {
+   "top": [
+    "كشمش",
+    "برقوق",
+    "خوخ"
+   ],
+   "heart": [
+    "ورد",
+    "ميموزا",
+    "زهور بيضاء"
+   ],
+   "base": [
+    "صندل",
+    "تونكا",
+    "فانيلا"
+   ]
+  },
+  "notesEn": {
+   "top": [
+    "Currant",
+    "Plum",
+    "Peach"
+   ],
+   "heart": [
+    "Rose",
+    "Mimosa",
+    "White Flowers"
+   ],
+   "base": [
+    "Sandalwood",
+    "Tonka Bean",
+    "Vanilla"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "كاسيلي"
+  ],
+  "description": "Cassili من بارفام دو مارلي — يفتح بـكشمش، برقوق، خوخ وقلبه ورد، ميموزا، زهور بيضاء وقاعدته صندل، تونكا، فانيلا.",
+  "officialUrl": "https://parfums-de-marly.com/products/cassili",
+  "srcImg": "https://cdn.shopify.com/s/files/1/0525/0239/7079/files/CASSILI-PERFUME-75-PACK1-1X1_CENTERED_8330a36f-0f47-45fa-baff-e990e433b101.png?v=1759501491"
  }
 ];
 
