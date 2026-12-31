@@ -1342,6 +1342,41 @@ code {
   box-shadow: var(--shadow-md);
 }
 
+/* ---------- Desktop detail: keep the sheet a fixed height and let the body scroll ---------- */
+@media (min-width: 961px) {
+  .detail-grid {
+    grid-template-columns: minmax(220px, 320px) 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    height: min(calc(100vh - 48px), 840px);
+    max-height: calc(100vh - 48px);
+    min-height: 0;
+  }
+
+  .detail-photo {
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .detail-photo img {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .detail-body {
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .perfume-grid {
