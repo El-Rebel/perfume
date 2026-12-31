@@ -16996,16 +16996,24 @@ window.PERFUMES = [
   ],
   "pyramid": {
    "top": [
+    "زهرة الأوسمانثوس",
     "برغموت"
    ],
-   "heart": [],
-   "base": []
+   "heart": [
+    "ياسمين مصري",
+    "شاي أخضر"
+   ],
+   "base": [
+    "نجيل",
+    "أمبروكسان"
+   ]
   },
   "longevity": 82,
   "projection": 70,
   "perfumer": "The Cologne House",
   "description": "من ذا كولون هاوس — نوتاته: برغموت. مناسب لـ ربيعي، صيفي.",
-  "officialUrl": "https://thecolognehouse.com/"
+  "officialUrl": "https://thecolognehouse.com/",
+  "notesSource": "https://thecolognehouse.com/product/osmanthus-tea/"
  },
  {
   "id": "cologne-bergamot-musk",
@@ -19024,7 +19032,9 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Sevilla Fragrances",
   "description": "من سيفيا — نوتاته: روم. مناسب لـ طول السنة.",
-  "officialUrl": "https://www.sevillafragrances.com/"
+  "officialUrl": "https://www.sevillafragrances.com/",
+  "notesSource": "https://www.sevillafragrances.com/products/rum-vani",
+  "notesStatus": "not-published"
  },
  {
   "id": "daar-no-destination",
@@ -23235,7 +23245,9 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Mau Perfume",
   "description": "من ماو — نوتاته: عود. مناسب لـ شتوي، خريفي.",
-  "officialUrl": "https://mau-perfume.com/"
+  "officialUrl": "https://mau-perfume.com/",
+  "notesSource": "https://mau-perfume.com/ar/product/blue",
+  "notesStatus": "needs-js"
  },
  {
   "id": "mau-black-new-perfume",
@@ -23266,7 +23278,9 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Mau Perfume",
   "description": "من ماو — مناسب لـ طول السنة.",
-  "officialUrl": "https://mau-perfume.com/"
+  "officialUrl": "https://mau-perfume.com/",
+  "notesSource": "https://mau-perfume.com/ar/product/black-new",
+  "notesStatus": "needs-js"
  },
  {
   "id": "asalat-x",
@@ -23492,7 +23506,9 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Chabrawichi",
   "description": "من الشبراويشي — مناسب لـ طول السنة.",
-  "officialUrl": "https://dr-chabrawichi.com/"
+  "officialUrl": "https://dr-chabrawichi.com/",
+  "notesSource": "https://dr-chabrawichi.com/",
+  "notesStatus": "not-published"
  },
  {
   "id": "chabrawichi-8211-60",
@@ -23523,7 +23539,9 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Chabrawichi",
   "description": "من الشبراويشي — مناسب لـ طول السنة.",
-  "officialUrl": "https://dr-chabrawichi.com/"
+  "officialUrl": "https://dr-chabrawichi.com/",
+  "notesSource": "https://dr-chabrawichi.com/",
+  "notesStatus": "not-published"
  },
  {
   "id": "chabrawichi-may-fair-8211-25",
@@ -23554,7 +23572,9 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Chabrawichi",
   "description": "من الشبراويشي — مناسب لـ طول السنة.",
-  "officialUrl": "https://dr-chabrawichi.com/"
+  "officialUrl": "https://dr-chabrawichi.com/",
+  "notesSource": "https://dr-chabrawichi.com/",
+  "notesStatus": "not-published"
  },
  {
   "id": "chabrawichi-8211-100",
@@ -23585,7 +23605,9 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Chabrawichi",
   "description": "من الشبراويشي — مناسب لـ طول السنة.",
-  "officialUrl": "https://dr-chabrawichi.com/"
+  "officialUrl": "https://dr-chabrawichi.com/",
+  "notesSource": "https://dr-chabrawichi.com/",
+  "notesStatus": "not-published"
  },
  {
   "id": "chabrawichi-8211-100-2",
@@ -23616,7 +23638,9 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Chabrawichi",
   "description": "من الشبراويشي — مناسب لـ طول السنة.",
-  "officialUrl": "https://dr-chabrawichi.com/"
+  "officialUrl": "https://dr-chabrawichi.com/",
+  "notesSource": "https://dr-chabrawichi.com/",
+  "notesStatus": "not-published"
  },
  {
   "id": "chabrawichi-8211-100-3",
@@ -23647,7 +23671,9 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Chabrawichi",
   "description": "من الشبراويشي — مناسب لـ طول السنة.",
-  "officialUrl": "https://dr-chabrawichi.com/"
+  "officialUrl": "https://dr-chabrawichi.com/",
+  "notesSource": "https://dr-chabrawichi.com/",
+  "notesStatus": "not-published"
  },
  {
   "id": "chabrawichi-8211-250",
@@ -23678,7 +23704,9 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Chabrawichi",
   "description": "من الشبراويشي — مناسب لـ طول السنة.",
-  "officialUrl": "https://dr-chabrawichi.com/"
+  "officialUrl": "https://dr-chabrawichi.com/",
+  "notesSource": "https://dr-chabrawichi.com/",
+  "notesStatus": "not-published"
  },
  {
   "id": "chabrawichi-8211-250-2",
@@ -23709,7 +23737,9 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Chabrawichi",
   "description": "من الشبراويشي — مناسب لـ طول السنة.",
-  "officialUrl": "https://dr-chabrawichi.com/"
+  "officialUrl": "https://dr-chabrawichi.com/",
+  "notesSource": "https://dr-chabrawichi.com/",
+  "notesStatus": "not-published"
  },
  {
   "id": "kyphi-kyphi-wave",
@@ -23740,7 +23770,9 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Kyphi Perfume",
   "description": "من كيفي — مناسب لـ طول السنة.",
-  "officialUrl": "https://kyphiperfume.com/"
+  "officialUrl": "https://kyphiperfume.com/",
+  "notesSource": "https://kyphiperfume.com/",
+  "notesStatus": "unreached"
  },
  {
   "id": "kyphi-al-samy",
@@ -24896,7 +24928,9 @@ window.PERFUMES = [
   "projection": 65,
   "perfumer": "Assaf",
   "description": "من أساف — Frankel Collection، 200 مل. النوتات مش موثقة من مصدر موثوق، فسيبتها فاضية.",
-  "officialUrl": "https://assaf.ae/"
+  "officialUrl": "https://assaf.ae/",
+  "notesSource": "https://assaf.ae/products/frankel-aventus-strike",
+  "notesStatus": "not-published"
  }
 ];
 

@@ -332,7 +332,14 @@
             </div>
           </div>`;
     }
-    return '<p class="detail-desc">النوتات مش مسجّلة للعطر ده لسه.</p>';
+    /* لو عرفنا إن البراند مش ناشر النوتات (أو لسه ماوصلناهاش)، بنقولها صريحة
+       بدل ما نسيب الخانة غامضة. الحالة متسجّلة في notesStatus في data.js. */
+    const notesStatusMsg = {
+      'not-published': 'البراند نفسه مش ناشر نوتات العطر ده.',
+      unreached: 'لسه محتاجين نأكد نوتاته من مصدر البراند.',
+      'needs-js': 'نوتاته موجودة على موقع البراند بس محتاجة قراية من الصفحة نفسها.',
+    }[p.notesStatus];
+    return `<p class="detail-desc">${notesStatusMsg || 'النوتات مش مسجّلة للعطر ده لسه.'}</p>`;
   }
 
   function renderCard(p) {
