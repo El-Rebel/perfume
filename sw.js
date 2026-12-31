@@ -2,7 +2,7 @@
    بيخلي الموقع يفتح بسرعة من الشاشة الرئيسية ويشتغل لو النت قطع.
    لما الكود يتحدث، غيّر رقم VERSION عشان المتصفح ينزّل النسخة الجديدة. */
 
-var VERSION = "2026-12-31-37";
+var VERSION = "2026-12-31-38";
 var STATIC = "perfume-static-" + VERSION;
 var PAGE = "perfume-page-" + VERSION;
 
