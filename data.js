@@ -34400,7 +34400,6 @@ window.PERFUMES = [
    "إمبير"
   ],
   "description": "Genius Victory من إمبير — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/emper-genius-victory-edp-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/40638F5A-7F6B-4A8E-B5BA-0348C62ECBDC.png?v=1798636705"
  },
  {
@@ -34434,7 +34433,6 @@ window.PERFUMES = [
    "العربية للعود"
   ],
   "description": "ABYAT من العربية للعود — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/arabian-oud-abyat-95ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/952DFF2A-8C4A-4189-A052-3E928FBBB9E6.png?v=1798385286"
  },
  {
@@ -34468,7 +34466,6 @@ window.PERFUMES = [
    "إمبير"
   ],
   "description": "UNPLUGGED WITH YOU من إمبير — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/emper-unplugged-with-you-80ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/7302FACD-AB03-40E1-A7CB-11408BF27AB0.png?v=1797524006"
  },
  {
@@ -34502,7 +34499,6 @@ window.PERFUMES = [
    "ميزون الحمراء"
   ],
   "description": "EBENE من ميزون الحمراء — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/maison-al-hambra-ebene-90ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/CC1840B2-C57D-47C2-80ED-D8CEBBF11B52.png?v=1797471258"
  },
  {
@@ -34536,7 +34532,6 @@ window.PERFUMES = [
    "عبد الصمد القرشي"
   ],
   "description": "Black Star Him من عبد الصمد القرشي — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/abdul-samad-al-qurashi-black-star-him-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/86983C94-C8C4-48B8-BA48-663B22F1BE0A_697569a2-eaf3-46c3-a7a9-1aa025c8b4d9.png?v=1797093477"
  },
  {
@@ -34570,7 +34565,6 @@ window.PERFUMES = [
    "عبد الصمد القرشي"
   ],
   "description": "LEATHER BODY OUD من عبد الصمد القرشي — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/abdul-samad-al-qurashi-leather-body-oud-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/45AB6187-F0A0-48B0-A6DD-DDD498209D3A.png?v=1797092580"
  },
  {
@@ -34604,7 +34598,6 @@ window.PERFUMES = [
    "العربية للعود"
   ],
   "description": "ASRAR من العربية للعود — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/arabian-oud-asrar-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/F632CFA2-902A-4E91-94B4-5FA217C5EF24.png?v=1797090509"
  },
  {
@@ -34638,7 +34631,6 @@ window.PERFUMES = [
    "عبد الصمد القرشي"
   ],
   "description": "PEPPERS BODY OUD من عبد الصمد القرشي — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/abdul-samad-al-qurashi-peppers-body-oud-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/D27991DD-EB7F-4FA9-B3E5-22D3E2BDB25D.png?v=1797090378"
  },
  {
@@ -34672,7 +34664,6 @@ window.PERFUMES = [
    "عبد الصمد القرشي"
   ],
   "description": "LUMIÈRE BODY OUD من عبد الصمد القرشي — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/abdul-samad-al-qurashi-lumiere-body-oud-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/065908C6-1D79-49EA-8B88-20084ADAE893.png?v=1797090177"
  },
  {
@@ -34706,7 +34697,6 @@ window.PERFUMES = [
    "عبد الصمد القرشي"
   ],
   "description": "ALLURE BODY OUD من عبد الصمد القرشي — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/abdul-samad-al-qurashi-allure-body-oud-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/82FCD071-813D-44DA-A1AB-4E953E7CA001.png?v=1797089826"
  },
  {
@@ -34740,7 +34730,6 @@ window.PERFUMES = [
    "عبد الصمد القرشي"
   ],
   "description": "CANDY BODY OUD من عبد الصمد القرشي — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/abdul-samad-al-qurashi-candy-body-oud-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/CB3186E1-F4EE-4CBE-9B79-CCB30B3BA5CD.png?v=1797089676"
  },
  {
@@ -34774,7 +34763,6 @@ window.PERFUMES = [
    "عبد الصمد القرشي"
   ],
   "description": "Black Star Her من عبد الصمد القرشي — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/arabian-oud-black-star-him-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/D9E46298-BFAB-40EA-A3E8-919AF2F3AFD9.png?v=1797090919"
  },
  {
@@ -34808,7 +34796,6 @@ window.PERFUMES = [
    "العربية للعود"
   ],
   "description": "Wasm Al Oud من العربية للعود — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/arabian-oud-wasm-al-oud-100m",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/IMG_3583.webp?v=1797088572"
  },
  {
@@ -34842,7 +34829,6 @@ window.PERFUMES = [
    "أجمل"
   ],
   "description": "AJMAL من أجمل — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/wisal-ajmal-50ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/F7F64CA5-DA06-492F-88A2-CF632DD6B35F.png?v=1796232197"
  },
  {
@@ -34876,7 +34862,6 @@ window.PERFUMES = [
    "العربية للعود"
   ],
   "description": "TUWAIQ 1727 BROWN من العربية للعود — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/arabian-oud-tuwaiq-1727-brown-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/0130CC9E-7DC5-4921-BF46-077AC0CF0B81.png?v=1796156785"
  },
  {
@@ -34910,7 +34895,6 @@ window.PERFUMES = [
    "إمبير"
   ],
   "description": "Elixir 88 من إمبير — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/elixir-88-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/144FD8B2-A9DC-4DDA-9C84-590543BF52F5.png?v=1796149602"
  },
  {
@@ -34944,7 +34928,6 @@ window.PERFUMES = [
    "إمبير"
   ],
   "description": "Le Chameau Spy Secret Pour Homme من إمبير — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/le-chameau-spy-secret-pour-homme-eau-de-parfum-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/09ABA73F-42F1-4421-B9BB-35E4481B0675.png?v=1796149320"
  },
  {
@@ -34978,7 +34961,6 @@ window.PERFUMES = [
    "إمبير"
   ],
   "description": "Aqua Pure من إمبير — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/aqua-pure-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/15FC7F8A-751D-475A-8C5D-9D5319094B73.png?v=1796148735"
  },
  {
@@ -35012,7 +34994,6 @@ window.PERFUMES = [
    "العربية للعود"
   ],
   "description": "Madawi من العربية للعود — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/arabian-oud-madawi-parfum-200ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/020C7391-3BE8-4F7E-ACDD-CCE6106588C7.png?v=1796143237"
  },
  {
@@ -35046,7 +35027,6 @@ window.PERFUMES = [
    "عبد الصمد القرشي"
   ],
   "description": "Caramel Body Oud من عبد الصمد القرشي — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/abdul-samad-al-qurashi-caramel-body-oud-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/A5540F63-F6F6-4702-A9C7-D234BBCB00EA.png?v=1795810105"
  },
  {
@@ -35080,7 +35060,6 @@ window.PERFUMES = [
    "العربية للعود"
   ],
   "description": "Tender Musk Arabian Oud من العربية للعود — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/tender-musk-arabian-oud",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/IMG-1025.png?v=1790980233"
  },
  {
@@ -35114,7 +35093,6 @@ window.PERFUMES = [
    "العربية للعود"
   ],
   "description": "Woody Style من العربية للعود — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/woody-style-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/BFF967EA-C5C1-406E-8AEB-D61E479DCBF6.png?v=1790007104"
  },
  {
@@ -35148,7 +35126,6 @@ window.PERFUMES = [
    "العربية للعود"
   ],
   "description": "ARABIAN KNIGHT SILVER من العربية للعود — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/arabian-knight-silver-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/IMG-0728.png?v=1790006170"
  },
  {
@@ -35182,7 +35159,6 @@ window.PERFUMES = [
    "العربية للعود"
   ],
   "description": "WASAM AL MALIK من العربية للعود — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/wasam-al-malik-arabian-oud",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/IMG-0360.png?v=1788716777"
  },
  {
@@ -35216,7 +35192,6 @@ window.PERFUMES = [
    "العربية للعود"
   ],
   "description": "Al Fareed من العربية للعود — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/al-fareed-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/FullSizeRender_d6e50844-2a87-420a-bbd2-2a6b1f2ba02d.jpg?v=1787789363"
  },
  {
@@ -35250,7 +35225,6 @@ window.PERFUMES = [
    "ميزون الحمراء"
   ],
   "description": "Megara Maison Alhambra من ميزون الحمراء — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/megara-maison-alhambra-50ml-eau-de-parfum",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/FullSizeRender_4de565a1-504c-4fc5-a9de-86d50b28d6ef.jpg?v=1786987394"
  },
  {
@@ -35284,7 +35258,6 @@ window.PERFUMES = [
    "رصاصي"
   ],
   "description": "Hawas La Mer من رصاصي — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
-  "shopUrl": "https://alhooshperfumes.com/products/hawas-la-mer-100ml",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/IMG-9542.png?v=1786833361"
  }
 ];
