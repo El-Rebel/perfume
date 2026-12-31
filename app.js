@@ -382,6 +382,8 @@
     const ppm = getPricePerMl(p);
     const priceText = p.priceRange
       ? escapeHtml(p.priceRange)
+      : p.price == null
+      ? `السعر مش معروف${p.sizeMl ? ` · ${p.sizeMl} مل` : ""}`
       : `${formatEGP(p.price)} ج.م${p.sizeMl ? ` · ${p.sizeMl} مل` : ""}`;
     const badgeClass = p.priceVerified ? "verified" : "estimate";
     const badgeLabel = p.priceVerified ? "متأكد" : "تقدير";
@@ -664,6 +666,8 @@
     const ppm = getPricePerMl(p);
     const priceText = p.priceRange
       ? escapeHtml(p.priceRange)
+      : p.price == null
+      ? `السعر مش معروف${p.sizeMl ? ` · ${p.sizeMl} مل` : ""}`
       : `${formatEGP(p.price)} ج.م${p.sizeMl ? ` · ${p.sizeMl} مل` : ""}`;
 
     const renderTagBtns = (arr) =>
@@ -804,7 +808,7 @@
             <tr><th>العطر</th>${cols}</tr>
           </thead>
           <tbody>
-            ${row("السعر", (p) => `<strong>${p.priceRange ? escapeHtml(p.priceRange) : `${formatEGP(p.price)} ج.م`}</strong>`)}
+            ${row("السعر", (p) => `<strong>${p.priceRange ? escapeHtml(p.priceRange) : p.price == null ? "مش معروف" : `${formatEGP(p.price)} ج.م`}</strong>`)}
             ${row("الحجم / للملي", (p) => {
               const ppm = getPricePerMl(p);
               return `${p.sizeMl ? `${p.sizeMl} مل` : "—"} · ${ppm ? `${Math.round(ppm)} ج.م/مل` : "مش معروف"}`;
@@ -885,7 +889,7 @@
               <div>
                 <div style="font-size:12.5px;color:var(--muted)">${escapeHtml(p.brand)} · ${CATEGORY_META[p.category].label}</div>
                 <strong style="font-family:var(--font-en);font-size:16px">${escapeHtml(p.name)}</strong>
-                <div style="font-size:12.5px;color:var(--muted)">${formatEGP(p.price)} ج.م · ${(p.notes || []).slice(0, 3).join(" · ")}</div>
+                <div style="font-size:12.5px;color:var(--muted)">${p.price == null ? "السعر مش معروف" : `${formatEGP(p.price)} ج.م`} · ${(p.notes || []).slice(0, 3).join(" · ")}</div>
               </div>
               <span class="rec-score">توافق ${pct}%</span>
             </div>

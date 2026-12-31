@@ -5944,7 +5944,10 @@ window.PERFUMES = [
   "longevity": 82,
   "projection": 80,
   "perfumer": "Francis Kurkdjian",
-  "description": "لابدانوم إسباني، برتقال في الأول، وبعد شوية عنبر، فانيلا. عطر عنبر وفانيلا ينفع لـشتوي، خريفي."
+  "description": "لابدانوم إسباني، برتقال في الأول، وبعد شوية عنبر، فانيلا. عطر عنبر وفانيلا ينفع لـشتوي، خريفي.",
+  "aliases": [
+   "MFK"
+  ]
  },
  {
   "id": "31623",
@@ -8443,7 +8446,10 @@ window.PERFUMES = [
   "longevity": 92,
   "projection": 88,
   "perfumer": "Pierre Bourdon",
-  "description": "عطر Kouros — جلد وتبغ، بيفتح بـألدهيدات، كزبرة وينتهي بـسيفيت، مسك. أنسب حاجة لـشتوي، خريفي."
+  "description": "عطر Kouros — جلد وتبغ، بيفتح بـألدهيدات، كزبرة وينتهي بـسيفيت، مسك. أنسب حاجة لـشتوي، خريفي.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "734",
@@ -8498,7 +8504,10 @@ window.PERFUMES = [
   "longevity": 66,
   "projection": 68,
   "perfumer": "",
-  "description": "لو بتحب عنبر وفانيلا، ده بيديك زنجبيل، برغموت من الأول وتونكا، خشب الأرز في القاعدة. الأوقات المناسبة: ربيعي، صيفي."
+  "description": "لو بتحب عنبر وفانيلا، ده بيديك زنجبيل، برغموت من الأول وتونكا، خشب الأرز في القاعدة. الأوقات المناسبة: ربيعي، صيفي.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "5521",
@@ -8545,7 +8554,10 @@ window.PERFUMES = [
   "longevity": 66,
   "projection": 68,
   "perfumer": "Anne Flipo, Pierre Wargnye and Dominique Ropion",
-  "description": "هيل في الأول، وبعد شوية نجيل، كراوية. عطر منعش وحمضي ينفع لـربيعي، صيفي."
+  "description": "هيل في الأول، وبعد شوية نجيل، كراوية. عطر منعش وحمضي ينفع لـربيعي، صيفي.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "56077",
@@ -8601,7 +8613,10 @@ window.PERFUMES = [
   "longevity": 82,
   "projection": 80,
   "perfumer": "Anne Flipo and Carlos Benaïm",
-  "description": "لافندر، يوسفي في الأول، وبعد شوية فانيلا مدغشقر، مسك. عطر زهري ينفع لـشتوي، خريفي."
+  "description": "لافندر، يوسفي في الأول، وبعد شوية فانيلا مدغشقر، مسك. عطر زهري ينفع لـشتوي، خريفي.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "84094",
@@ -8646,7 +8661,10 @@ window.PERFUMES = [
   "longevity": 66,
   "projection": 68,
   "perfumer": "Christophe Raynaud, Antoine Maisondieu and Daniela Andrier",
-  "description": "برغموت كالابريا، برغموت في الأول، وبعد شوية أمبروفيكس، باتشولي. عطر منعش وحمضي ينفع لـربيعي، صيفي."
+  "description": "برغموت كالابريا، برغموت في الأول، وبعد شوية أمبروفيكس، باتشولي. عطر منعش وحمضي ينفع لـربيعي، صيفي.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "50757",
@@ -8703,7 +8721,10 @@ window.PERFUMES = [
   "longevity": 82,
   "projection": 80,
   "perfumer": "Dominique Ropion and Claire Liégent",
-  "description": "عطر Y Eau de Parfum — عنبر وفانيلا، بيفتح بـتفاح، زنجبيل وينتهي بـخشب عنبري، تونكا. أنسب حاجة لـشتوي، خريفي."
+  "description": "عطر Y Eau de Parfum — عنبر وفانيلا، بيفتح بـتفاح، زنجبيل وينتهي بـخشب عنبري، تونكا. أنسب حاجة لـشتوي، خريفي.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "6472",
@@ -10058,7 +10079,10 @@ window.PERFUMES = [
   "longevity": 70,
   "projection": 70,
   "perfumer": "",
-  "description": "النسخة الأثقل من واي: تفاح ولبان على فانيلا وتونكا. أدفأ وأطول."
+  "description": "النسخة الأثقل من واي: تفاح ولبان على فانيلا وتونكا. أدفأ وأطول.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "yelixir",
@@ -10106,7 +10130,10 @@ window.PERFUMES = [
   "longevity": 70,
   "projection": 70,
   "perfumer": "",
-  "description": "أحدث وأقوى نسخة: لافندر ولبان على عود وفانيلا."
+  "description": "أحدث وأقوى نسخة: لافندر ولبان على عود وفانيلا.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "myslfleparfum",
@@ -10152,7 +10179,10 @@ window.PERFUMES = [
   "longevity": 70,
   "projection": 70,
   "perfumer": "",
-  "description": "نسخة أعمق: زهر البرتقال وباتشولي على فانيلا. أحلى وأثقل من الأصلي."
+  "description": "نسخة أعمق: زهر البرتقال وباتشولي على فانيلا. أحلى وأثقل من الأصلي.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "myslfabsolu",
@@ -10200,7 +10230,10 @@ window.PERFUMES = [
   "longevity": 70,
   "projection": 70,
   "perfumer": "",
-  "description": "أقوى نسخة: زعفران وورد على عود وفانيلا. أغلى وأثقل واحدة في العيلة."
+  "description": "أقوى نسخة: زعفران وورد على عود وفانيلا. أغلى وأثقل واحدة في العيلة.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "lnbleu",
@@ -10250,7 +10283,10 @@ window.PERFUMES = [
   "longevity": 70,
   "projection": 70,
   "perfumer": "",
-  "description": "لا نوي بنسخة أضوأ وأكثر حمضية: برغموت وزنجبيل على لافندر. أسهل للنهار."
+  "description": "لا نوي بنسخة أضوأ وأكثر حمضية: برغموت وزنجبيل على لافندر. أسهل للنهار.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "boleparfum",
@@ -10298,7 +10334,10 @@ window.PERFUMES = [
   "longevity": 70,
   "projection": 70,
   "perfumer": "",
-  "description": "أقوى نسخة: قهوة وفانيليا مكثفة مع ياسمين. أثقل وأطول."
+  "description": "أقوى نسخة: قهوة وفانيليا مكثفة مع ياسمين. أثقل وأطول.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "boextreme",
@@ -10346,7 +10385,10 @@ window.PERFUMES = [
   "longevity": 70,
   "projection": 70,
   "perfumer": "",
-  "description": "قهوة أكثر وحلاوة أقل: نوتة البن المطحون أوضح مع الفانيلا."
+  "description": "قهوة أكثر وحلاوة أقل: نوتة البن المطحون أوضح مع الفانيلا.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "booverred",
@@ -10394,7 +10436,10 @@ window.PERFUMES = [
   "longevity": 70,
   "projection": 70,
   "perfumer": "",
-  "description": "نسخة الكرز: كرز أسود وقهوة على فانيلا. أحدث نسخة في العيلة."
+  "description": "نسخة الكرز: كرز أسود وقهوة على فانيلا. أحدث نسخة في العيلة.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "libreleparfum",
@@ -10442,7 +10487,10 @@ window.PERFUMES = [
   "longevity": 70,
   "projection": 70,
   "perfumer": "",
-  "description": "أرقى نسخة: زعفران وورد على فانيلا وعسل. أدفأ وأثقل."
+  "description": "أرقى نسخة: زعفران وورد على فانيلا وعسل. أدفأ وأثقل.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "libreabsolu",
@@ -10490,7 +10538,10 @@ window.PERFUMES = [
   "longevity": 70,
   "projection": 70,
   "perfumer": "",
-  "description": "أحدث نسخة: لافندر معدني مع فانيلا وعنبر. أنضف وأكثر بروزًا."
+  "description": "أحدث نسخة: لافندر معدني مع فانيلا وعنبر. أنضف وأكثر بروزًا.",
+  "aliases": [
+   "YSL"
+  ]
  },
  {
   "id": "fahrparfum",
@@ -15297,7 +15348,10 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Diwan Fragrances",
   "description": "من ديوان — ميرور لـ COROMANDEL EAU DE PARFUM. نوتاته: روم، حمضيات، ورد، باتشولي، شوكولاتة. مناسب لـ طول السنة.",
-  "officialUrl": "https://diwanfragrances.com/"
+  "officialUrl": "https://diwanfragrances.com/",
+  "aliases": [
+   "Diwan"
+  ]
  },
  {
   "id": "diwan-momento-x",
@@ -15343,7 +15397,10 @@ window.PERFUMES = [
   "perfumer": "Diwan Fragrances",
   "description": "من ديوان — ميرور لـ Y EAU DE TOILETTE. نوتاته: خشب الأرز. مناسب لـ طول السنة.",
   "officialUrl": "https://diwanfragrances.com/",
-  "notesSource": "https://diwanfragrances.com/product/momento/"
+  "notesSource": "https://diwanfragrances.com/product/momento/",
+  "aliases": [
+   "Diwan"
+  ]
  },
  {
   "id": "diwan-legacy",
@@ -15382,7 +15439,10 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Diwan Fragrances",
   "description": "من ديوان — ميرور لـ HERO ELIXIR DE PARFUM. نوتاته: جلد، فانيلا، تونكا، خشب الأرز، دخان. مناسب لـ شتوي، خريفي.",
-  "officialUrl": "https://diwanfragrances.com/"
+  "officialUrl": "https://diwanfragrances.com/",
+  "aliases": [
+   "Diwan"
+  ]
  },
  {
   "id": "diwan-macho",
@@ -15443,7 +15503,10 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Diwan Fragrances",
   "description": "من ديوان — ميرور لـ Le Male Le Parfum. نوتاته: لافندر، نعناع، هيل، برغموت، شيبة. مناسب لـ طول السنة.",
-  "officialUrl": "https://diwanfragrances.com/"
+  "officialUrl": "https://diwanfragrances.com/",
+  "aliases": [
+   "Diwan"
+  ]
  },
  {
   "id": "diwan-sweet-desire",
@@ -15482,7 +15545,10 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Diwan Fragrances",
   "description": "من ديوان — ميرور لـ Baccarat Rouge Extrait. نوتاته: لوز، زعفران، ياسمين، خشب الأرز، عنبر. مناسب لـ شتوي، خريفي.",
-  "officialUrl": "https://diwanfragrances.com/"
+  "officialUrl": "https://diwanfragrances.com/",
+  "aliases": [
+   "Diwan"
+  ]
  },
  {
   "id": "diwan-elixir",
@@ -15541,7 +15607,10 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Diwan Fragrances",
   "description": "من ديوان — ميرور لـ Sauvage Elixir. نوتاته: برغموت كالابريا، فلفل، فلفل سيتشوان، لافندر، فلفل وردي. مناسب لـ طول السنة.",
-  "officialUrl": "https://diwanfragrances.com/"
+  "officialUrl": "https://diwanfragrances.com/",
+  "aliases": [
+   "Diwan"
+  ]
  },
  {
   "id": "diwan-hype",
@@ -15580,7 +15649,10 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Diwan Fragrances",
   "description": "من ديوان — ميرور لـ STRONGER WITH YOU INTENSELY. نوتاته: سترون، رمان، توابل، فلفل، ورد. مناسب لـ شتوي، خريفي.",
-  "officialUrl": "https://diwanfragrances.com/"
+  "officialUrl": "https://diwanfragrances.com/",
+  "aliases": [
+   "Diwan"
+  ]
  },
  {
   "id": "diwan-farland",
@@ -15643,7 +15715,10 @@ window.PERFUMES = [
   "perfumer": "Diwan Fragrances",
   "description": "من ديوان — ميرور لـ Outlands Amouage. نوتاته: زهر البرتقال. مناسب لـ طول السنة.",
   "officialUrl": "https://diwanfragrances.com/",
-  "notesSource": "https://diwanfragrances.com/product/farland/"
+  "notesSource": "https://diwanfragrances.com/product/farland/",
+  "aliases": [
+   "Diwan"
+  ]
  },
  {
   "id": "diwan-mouchi",
@@ -15681,7 +15756,10 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Diwan Fragrances",
   "description": "من ديوان — ميرور لـ POWER OF YOU. نوتاته: رمان، باشن فروت، برتقال، ليمون، فرانجيباني. مناسب لـ طول السنة.",
-  "officialUrl": "https://diwanfragrances.com/"
+  "officialUrl": "https://diwanfragrances.com/",
+  "aliases": [
+   "Diwan"
+  ]
  },
  {
   "id": "diwan-checkmate",
@@ -15731,7 +15809,10 @@ window.PERFUMES = [
   "perfumer": "Diwan Fragrances",
   "description": "من ديوان — ميرور لـ PRADA L’HOMME. نوتاته: خشب الأرز. مناسب لـ شتوي، خريفي.",
   "officialUrl": "https://diwanfragrances.com/",
-  "notesSource": "https://diwanfragrances.com/product/checkmate/"
+  "notesSource": "https://diwanfragrances.com/product/checkmate/",
+  "aliases": [
+   "Diwan"
+  ]
  },
  {
   "id": "diwan-hook",
@@ -15769,7 +15850,10 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Diwan Fragrances",
   "description": "من ديوان — ميرور لـ STRONGER WITH YOU POWERFULLY. نوتاته: سترون، رمان، توابل، فانيلا، كرز. مناسب لـ طول السنة.",
-  "officialUrl": "https://diwanfragrances.com/"
+  "officialUrl": "https://diwanfragrances.com/",
+  "aliases": [
+   "Diwan"
+  ]
  },
  {
   "id": "diwan-iconic",
@@ -15834,7 +15918,10 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Diwan Fragrances",
   "description": "من ديوان — ميرور لـ BLEU DE CHANEL L&#8217;EXCLUSIF. نوتاته: جريب فروت، ليمون، نعناع، فلفل وردي، زنجبيل. مناسب لـ طول السنة.",
-  "officialUrl": "https://diwanfragrances.com/"
+  "officialUrl": "https://diwanfragrances.com/",
+  "aliases": [
+   "Diwan"
+  ]
  },
  {
   "id": "noses-between-us",
@@ -24348,7 +24435,10 @@ window.PERFUMES = [
   "projection": 70,
   "perfumer": "Diwan Fragrances",
   "description": "من ديوان — ميرور لـ Ultra Male. نوتاته: نعناع، برغموت، ليمون، قرفة، مريمية. مناسب لـ طول السنة.",
-  "officialUrl": "https://diwanfragrances.com/"
+  "officialUrl": "https://diwanfragrances.com/",
+  "aliases": [
+   "Diwan"
+  ]
  },
  {
   "id": "elghazaly-blue-body",
