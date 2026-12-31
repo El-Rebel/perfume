@@ -21381,20 +21381,37 @@ window.PERFUMES = [
       "خريفي"
     ],
     "notes": [
-      "باتشولي"
+      "نوتات فواكهية",
+      "هيل",
+      "زهر الأناناس",
+      "حبوب التونكا",
+      "ياسمين",
+      "فانيليا",
+      "باتشولي",
+      "خشب الصندل"
     ],
     "pyramid": {
-      "top": [],
-      "heart": [],
+      "top": [
+        "نوتات فواكهية",
+        "هيل"
+      ],
+      "heart": [
+        "زهر الأناناس",
+        "حبوب التونكا",
+        "ياسمين"
+      ],
       "base": [
-        "باتشولي"
+        "فانيليا",
+        "باتشولي",
+        "خشب الصندل"
       ]
     },
     "longevity": 92,
     "projection": 70,
     "perfumer": "Royale Noir",
     "description": "من رويال نوار — نوتاته: باتشولي. مناسب لـ شتوي، خريفي.",
-    "officialUrl": "https://royalenoir.com/"
+    "officialUrl": "https://royalenoir.com/",
+    "notesSource": "https://royalenoir.com/products/sweet-fire-intense-extrait-de-parfum"
   },
   {
     "id": "royalenoir-bourbon-clat-extrait-de-parfum",
@@ -21451,37 +21468,62 @@ window.PERFUMES = [
       "طول السنة"
     ],
     "notes": [
+      "لبان",
+      "برغموت",
+      "فلفل سيشوان",
+      "يانسون",
+      "هيل",
+      "كزبرة",
       "ورد",
       "زعفران",
+      "كمون",
       "باتشولي",
+      "أفسنتين",
       "زهر البرتقال",
+      "نوتات خشبية",
+      "فانيليا",
       "لابدانوم",
       "عنبر",
       "مسك",
-      "بتولا",
-      "بنزوين"
+      "خشب البتولا",
+      "بنزوين",
+      "عود"
     ],
     "pyramid": {
-      "top": [],
+      "top": [
+        "لبان",
+        "برغموت",
+        "فلفل سيشوان",
+        "يانسون",
+        "هيل"
+      ],
       "heart": [
+        "كزبرة",
         "ورد",
         "زعفران",
+        "كمون",
         "باتشولي",
-        "زهر البرتقال"
+        "أفسنتين",
+        "زهر البرتقال",
+        "نوتات خشبية"
       ],
       "base": [
+        "فانيليا",
         "لابدانوم",
         "عنبر",
         "مسك",
-        "بتولا",
-        "بنزوين"
+        "لبان",
+        "خشب البتولا",
+        "بنزوين",
+        "عود"
       ]
     },
     "longevity": 92,
     "projection": 70,
     "perfumer": "Royale Noir",
     "description": "من رويال نوار — نوتاته: ورد، زعفران، باتشولي، زهر البرتقال، لابدانوم. مناسب لـ طول السنة.",
-    "officialUrl": "https://royalenoir.com/"
+    "officialUrl": "https://royalenoir.com/",
+    "notesSource": "https://royalenoir.com/products/amber-silk-extrait-de-parfum"
   },
   {
     "id": "royalenoir-femme-fatale-extrait-de-parfum",
