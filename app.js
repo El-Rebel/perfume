@@ -169,6 +169,66 @@
     });
   }
 
+  /* بحث متسامح: بنقارن "هيكل" الكلمة (الحروف الساكنة) بدل الحروف بالظبط،
+     وبنحوّل العربي لاتيني — عشان «خمرة» توصل لـ Khamrah و"savadge" توصل لـ Sauvage. */
+  const AR2LAT = {
+    "ا": "a", "أ": "a", "إ": "a", "آ": "a", "ب": "b", "ت": "t", "ث": "th", "ج": "j",
+    "ح": "h", "خ": "kh", "د": "d", "ذ": "dh", "ر": "r", "ز": "z", "س": "s", "ش": "sh",
+    "ص": "s", "ض": "d", "ط": "t", "ظ": "z", "ع": "a", "غ": "gh", "ف": "f", "ق": "k",
+    "ك": "k", "ل": "l", "م": "m", "ن": "n", "ه": "h", "و": "w", "ي": "y", "ى": "a",
+    "ة": "h", "ء": "", "ئ": "y", "ؤ": "w", "پ": "p", "چ": "j", "گ": "g", "ڤ": "v"
+  };
+
+  function translitArabic(str) {
+    let out = "";
+    for (const ch of String(str || "")) {
+      if (AR2LAT[ch] !== undefined) out += AR2LAT[ch];
+      else out += ch;
+    }
+    return out;
+  }
+
+  /* هيكل الكلمة: من غير حروف علة، والبدائل المتعارف عليها (v→f, c→k, ph→f) */
+  function skeleton(str) {
+    let s = translitArabic(str)
+      .toLowerCase()
+      .replace(/[\u064b-\u0652\u0640]/g, "")
+      .replace(/ph/g, "f")
+      .replace(/ch/g, "sh")
+      .replace(/[cq]/g, "k")
+      .replace(/v/g, "f")
+      .replace(/x/g, "ks")
+      .replace(/[^a-z\u0600-\u06ff]/g, "");
+    s = s.replace(/[aeiouy]/g, "").replace(/(.)\1+/g, "$1");
+    return s;
+  }
+
+  /* هل حروف كلمة موجودة جوه التانية بنفس الترتيب؟ (s f g ⊂ s f d g)
+     دي أهدى بكتير من مسافة التعديل على كلمات قصيرة */
+  function subseq(short, long) {
+    let i = 0;
+    for (let j = 0; j < long.length && i < short.length; j++) {
+      if (long[j] === short[i]) i++;
+    }
+    return i === short.length;
+  }
+
+  function fuzzySearchHit(q, p) {
+    const qs = skeleton(q);
+    if (qs.length < 3) return false;
+    /* بنقارن على اسم العطر والبراند بس — مش على النوتات والمواسم،
+       عشان البحث ميرجعش نتايج ملهاش علاقة */
+    const words = [p.name, p.brand, p.brandEn, ...(p.aliases || [])]
+      .filter(Boolean)
+      .join(" ")
+      .split(/[^\p{L}\p{N}]+/u)
+      .map(skeleton)
+      .filter((w) => w.length >= 3);
+    return words.some(
+      (w) => w[0] === qs[0] && (qs === w || subseq(qs, w) || subseq(w, qs))
+    );
+  }
+
   function getFilteredPerfumes() {
     const q = state.search.trim().toLowerCase();
     const tasteNotes = state.likeMine ? getUserTasteNotes() : [];
@@ -209,12 +269,13 @@
           p.concentration,
           p.perfumer,
           ...(p.seasons || []),
+          ...(p.aliases || []),
           ...getAllNotes(p)
         ]
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
-        if (!haystack.includes(q)) return false;
+        if (!haystack.includes(q) && !fuzzySearchHit(q, p)) return false;
       }
 
       return true;
