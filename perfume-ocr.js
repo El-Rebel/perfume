@@ -425,16 +425,22 @@
     var bestConf = null;
     var bestCand = null;
     var bestRaw = "";
+    var bestRawConf = 0;
     var i = 0;
 
     function next() {
-      if (i >= passes.length) return Promise.resolve(bestConf || bestCand || { score: 0, p: null, raw: bestRaw, matches: [] });
+      if (i >= passes.length) return Promise.resolve(bestConf || bestCand || { score: 0, p: null, raw: bestRaw, matches: [], conf: bestRawConf });
       var ps = passes[i];
       i++;
       if (progress) progress("بقرا الصورة… (" + i + "/" + passes.length + ")", 0.08 + 0.8 * (i / passes.length));
       return recognize(ps.c, "eng", null, 11).then(function (t) {
+        var pconf = lastConf;
         var raw = String(t || "").replace(/\n{2,}/g, "\n").trim();
-        if (!bestRaw && raw) bestRaw = raw;
+        /* بنحتفظ بقراية أعلى ثقة عشان نعرضها، مش أول قراية (اللي بتبقى خربشة ساعات) */
+        if (raw && pconf > bestRawConf) {
+          bestRaw = raw;
+          bestRawConf = pconf;
+        }
         if (!plausible(raw)) return next();
 
         var rawMs = matchCatalog(raw);
@@ -445,14 +451,14 @@
            ميتفتحش من خربشة قصيرة */
         var conf = rawMs[0] && rawMs[0].score >= 0.8 && normText(rawMs[0].p.name).replace(/\s+/g, "").length >= 4 ? rawMs[0] : null;
         if (window.__psrDebug)
-          window.__psrDebug.push({ tag: ps.tag, raw: raw.slice(0, 90), conf: conf ? conf.p.name : "", cscore: conf ? conf.score : 0, cand: snapMs[0] ? snapMs[0].p.name : "", candScore: snapMs[0] ? snapMs[0].score : 0 });
+          window.__psrDebug.push({ tag: ps.tag, conf: Math.round(pconf), raw: raw.slice(0, 90), hit: conf ? conf.p.name : "", cscore: conf ? conf.score : 0, cand: snapMs[0] ? snapMs[0].p.name : "", candScore: snapMs[0] ? snapMs[0].score : 0 });
 
         if (conf && (!bestConf || conf.score > bestConf.score)) {
-          bestConf = { score: conf.score, p: conf.p, raw: raw, matches: rawMs };
+          bestConf = { score: conf.score, p: conf.p, raw: raw, matches: rawMs, conf: pconf };
         }
         var candTop = snapMs[0] || (rawMs[0] && rawMs[0].score >= 0.6 ? rawMs[0] : null);
         if (candTop && (!bestCand || candTop.score > bestCand.score)) {
-          bestCand = { score: candTop.score, p: candTop.p, raw: raw, matches: snapMs.length ? snapMs : rawMs };
+          bestCand = { score: candTop.score, p: candTop.p, raw: raw, matches: snapMs.length ? snapMs : rawMs, conf: pconf };
         }
         if (bestConf) return bestConf;
         return next();
@@ -471,8 +477,11 @@
 
   /* هل في كلمة مقروءة فعلاً تستاهل تتعرض؟ (عشان مانعرضش خربشة كأنها قراية) */
   function hasReadableWord(t) {
-    var ws = String(t || "").match(/[A-Za-z\u0600-\u06FF]{5,}/g) || [];
-    if (ws.length) return true;
+    /* كلمة حقيقية = ٥ حروف على الأقل وفيها حرف علة، أو كلمة عربي، أو كلمة من الكتالوج.
+       الخربشة بتبقى حروف ساكنة مقطّعة زي "Zz" و"cc" */
+    var ws = String(t || "").match(/[A-Za-z]{5,}/g) || [];
+    for (var w = 0; w < ws.length; w++) if (/[aeiouy]/i.test(ws[w])) return true;
+    if ((String(t || "").match(/[\u0600-\u06FF]{3,}/g) || []).length) return true;
     var vocab = vocabSet();
     var all = toks(t);
     for (var i = 0; i < all.length; i++) if (all[i].length >= 4 && vocab.has(all[i])) return true;
@@ -484,7 +493,7 @@
   }
 
   /* سلسلة القراءة: الصورة كاملة → قص الوسط → عربي لو مفيش لاتيني */
-  window.OCR_BUILD = "2026-12-30-multipass";
+  window.OCR_BUILD = "2026-12-31-conf";
 
   var MIN_SIDE = 450;
 
@@ -585,6 +594,8 @@
     });
   }
 
+  var lastConf = 0;
+
   function recognize(canvas, lang, onProgress, psm) {
     var params = {
       logger: function (m) {
@@ -595,6 +606,8 @@
        3 = كلام مرتب في سطور (الليبلات الواضحة) */
     if (psm) params.tessedit_pageseg_mode = String(psm);
     return window.Tesseract.recognize(canvas, lang, params).then(function (res) {
+      /* ثقة القراية: بنستخدمها عشان نفرّق بين كلام حقيقي وخربشة */
+      lastConf = res && res.data && typeof res.data.confidence === "number" ? res.data.confidence : 0;
       return (res && res.data && res.data.text) || "";
     });
   }
@@ -1176,6 +1189,18 @@
     }
     var snippet = shown.split("\n").slice(0, 3).join(" · ").slice(0, 140);
     var best = matches[0];
+    /* ثقة القراية واطية = الصورة مش مقروءة فعلاً. منعرضش خربشة كأنها قراية،
+       ومنفتحش صفحة غلط — بنقول له بصراحة إننا مقدرناش. */
+    var conf = typeof res.conf === "number" ? res.conf : 0;
+    if (!best && conf && conf < 55) {
+      srResult(
+        '<p class="psr-read">مقدرناش نقرا كلام واضح من الصورة. جرّب تقرّب المربع على اسم العطر، وفي نور كويس.</p>' +
+          (smallHint(side) ? '<p class="psr-read">' + smallHint(side) + "</p>" : "") +
+          again
+      );
+      wireAgain(usedCrop);
+      return;
+    }
 
     if (best && best.score >= 0.8) {
       var p = best.p;
