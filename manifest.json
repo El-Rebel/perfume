@@ -1,5 +1,5 @@
 {
-  "name": "قارورة Qaroura — كتالوج العطور",
+  "name": "قارورة Qaroura",
   "short_name": "قارورة Qaroura",
   "description": "قارورة — كتالوج عطور بالعربي: دوّر، قارن، احفظ مفضلتك ورفوفك، واعرف كل عطر قبل ما تشتريه.",
   "lang": "ar",
@@ -8,10 +8,34 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#ffffff",
+  "background_color": "#fdf8ec",
   "theme_color": "#3b2d26",
   "categories": ["shopping", "lifestyle"],
   "icons": [
+    {
+      "src": "icons/icon-16.png",
+      "sizes": "16x16",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-48.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "icons/icon-192.png",
       "sizes": "192x192",
