@@ -18,7 +18,7 @@
  * The model (moondream 3.1) is listed by Cloudflare as zero data retention.
  */
 
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const MODEL = "@cf/moondream/moondream3.1-9B-A2B";
 const CATALOG_URL = "https://el-rebel.github.io/perfume/data.js";
 const CATALOG_TTL_SECONDS = 1800;
@@ -446,28 +446,62 @@ function readAnswer(res) {
   return String(res.answer || res.response || res.caption || res.description || res.text || "");
 }
 
-function shapeInputs(bytes, dataUri) {
-  var q = PROMPT;
+/* استخراج النص من أي شكل رد ممكن يرجعه الـ binding */
+function pickText(value, depth) {
+  const d = depth || 0;
+  if (value == null || d > 3) return "";
+  if (typeof value === "string") return value.trim();
+  if (Array.isArray(value)) {
+    return value.map(function (v) { return pickText(v, d + 1); }).filter(Boolean).join("\n").trim();
+  }
+  if (typeof value === "object") {
+    const fields = ["answer", "response", "caption", "description", "text", "result", "output", "content"];
+    for (const f of fields) {
+      if (value[f] != null) {
+        const t = pickText(value[f], d + 1);
+        if (t) return t;
+      }
+    }
+    if (Array.isArray(value.choices) && value.choices[0]) return pickText(value.choices[0], d + 1);
+  }
+  return "";
+}
+
+function describeImage(v) {
+  if (v == null) return { imageType: "null" };
+  if (Array.isArray(v)) return { imageType: "array", imageLen: v.length, firstByte: v[0], lastByte: v[v.length - 1] };
+  if (v instanceof ArrayBuffer) return { imageType: "arraybuffer", imageLen: v.byteLength, firstByte: new Uint8Array(v)[0] };
+  if (v instanceof Uint8Array) return { imageType: "uint8array", imageLen: v.length, firstByte: v[0] };
+  return { imageType: typeof v, imageLen: typeof v === "string" ? v.length : undefined };
+}
+
+/**
+ * شكل إدخال الصورة مختلف من موديل لموديل. بنجرب بالترتيب:
+ *   1) مصفوفة أرقام (Array.from على Uint8Array) — الشكل اللي بيشتغل في أمثلة
+ *      كتير لموديلات الرؤية على Workers AI
+ *   2) ArrayBuffer
+ *   3) نص data URI — الشكل الموثّق لصفحة الموديل نفسه
+ * وأول شكل يرجّع نص بنستخدمه بعد كده على طول. /debug بيقول كل محاولة عملت إيه.
+ */
+function shapeInputs(dataUri) {
+  const q = PROMPT;
+  const bytes = function () { return Array.from(new Uint8Array(dataUriBytes(dataUri))); };
   return [
-    { id: "binary+question", make: function () { return { image: new Uint8Array(bytes), task: "query", question: q, max_tokens: 220 }; } },
-    { id: "array+question", make: function () { return { image: bytes, task: "query", question: q, max_tokens: 220 }; } },
-    { id: "binary+prompt", make: function () { return { image: new Uint8Array(bytes), prompt: q, max_tokens: 220 }; } },
-    { id: "array+prompt", make: function () { return { image: bytes, prompt: q, max_tokens: 220 }; } },
-    { id: "binary+messages", make: function () { return { image: new Uint8Array(bytes), messages: [{ role: "user", content: q }], max_tokens: 220 }; } },
-    { id: "datauri+question", make: function () { return { image: dataUri, task: "query", question: q, max_tokens: 220 }; } }
+    { id: "array+question", make: function () { return { image: bytes(), question: q }; } },
+    { id: "array+prompt", make: function () { return { image: bytes(), prompt: q, max_tokens: 300 }; } },
+    { id: "array+messages", make: function () { return { image: bytes(), messages: [{ role: "user", content: q }] }; } },
+    { id: "arraybuffer+question", make: function () { return { image: new Uint8Array(dataUriBytes(dataUri)).buffer, question: q }; } },
+    { id: "datauri+query", make: function () { return { image: dataUri, task: "query", question: q, max_tokens: 300 }; } },
+    { id: "datauri+query-noreason", make: function () { return { image: dataUri, task: "query", question: q, reasoning: false, max_tokens: 300 }; } },
+    { id: "datauri+caption", make: function () { return { image: dataUri, task: "caption", length: "normal" }; } },
+    { id: "datauri+prompt", make: function () { return { image: dataUri, prompt: q, max_tokens: 300 }; } }
   ];
 }
 
 let workingShape = null;
 
-/**
- * الـ binding بيقبل الصورة كـ binary أو array (مش data URI كنص)، وشكل المخرجات
- * بيختلف من موديل لموديل. بنجرب الأشكال بالترتيب، وأول شكل يرجّع نص بنفتكره
- * ونستخدمه بعد كده على طول.
- */
 async function runVision(env, dataUri) {
-  const bytes = dataUriBytes(dataUri);
-  let shapes = shapeInputs(bytes, dataUri);
+  let shapes = shapeInputs(dataUri);
   if (workingShape) {
     shapes = shapes.slice().sort(function (a, b) {
       return (a.id === workingShape ? 0 : 1) - (b.id === workingShape ? 0 : 1);
@@ -479,23 +513,31 @@ async function runVision(env, dataUri) {
     try {
       input = s.make();
     } catch (e) {
-      attempts.push({ shape: s.id, ok: false, error: "build: " + String((e && e.message) || e).slice(0, 120) });
+      attempts.push({ shape: s.id, ok: false, error: "build: " + String((e && e.message) || e).slice(0, 100) });
       continue;
     }
+    const meta = describeImage(input.image);
     try {
-      const res = await env.AI.run(MODEL, input);
-      const text = readAnswer(res).trim();
-      const keys = res && typeof res === "object" ? Object.keys(res).slice(0, 8) : [];
-      attempts.push({ shape: s.id, ok: !!text, keys: keys, preview: text.slice(0, 90) });
+      let res = await env.AI.run(MODEL, input);
+      // بعض الردود بترجع Response أو stream — بنقراها
+      if (res && typeof res === "object" && typeof res.text === "function" && typeof res.json === "function") {
+        const body = await res.text();
+        try { res = JSON.parse(body); } catch (e) { res = { text: body }; }
+      }
+      const text = pickText(res, 0);
+      const keys = res && typeof res === "object" ? Object.keys(res).slice(0, 10) : [];
+      let raw = "";
+      try { raw = JSON.stringify(res).slice(0, 240); } catch (e) { raw = String(res).slice(0, 240); }
+      attempts.push(Object.assign({ shape: s.id, ok: !!text, keys: keys, raw: raw, text: text.slice(0, 90) }, meta));
       if (text) {
         workingShape = s.id;
         return { text: text, shape: s.id, attempts: attempts };
       }
     } catch (err) {
-      attempts.push({ shape: s.id, ok: false, error: String((err && err.message) || err).slice(0, 160) });
+      attempts.push(Object.assign({ shape: s.id, ok: false, error: String((err && err.message) || err).slice(0, 180) }, meta));
     }
   }
-  const err = new Error(attempts.map(function (a) { return a.shape + ": " + (a.error || "empty answer"); }).join(" | ").slice(0, 400));
+  const err = new Error(attempts.map(function (a) { return a.shape + ": " + (a.error || "empty (" + (a.raw || "") + ")"); }).join(" | ").slice(0, 1200));
   err.attempts = attempts;
   throw err;
 }
