@@ -286,6 +286,7 @@
     ".acct-over{color:#a9482f;font-size:11px}",
     ".acct-num{color:var(--muted-light);font-size:11px;font-family:var(--font-en)}",
     ".acct-shelf-item:hover{color:var(--espresso)}",
+    ".acct-stars{color:var(--gold);letter-spacing:1px}",
     ".acct-shelf-empty{font-size:12px;color:var(--muted-light);padding:2px 0 6px}",
     ".acct-verify{margin-top:16px;padding:10px 12px;border-radius:10px;background:var(--gold-bg);border:1px solid #efe2c4;color:var(--gold-ink);font-size:12px;line-height:1.7}",
     ".acct-verify p{margin:0 0 8px}",
@@ -517,7 +518,14 @@
   }
 
   function shelfRow(key, label) {
-    var ids = profile.shelves[key] || [];
+    var ids = (profile.shelves[key] || []).slice();
+    /* «جربته» بيشمل كمان أي عطر قيّمته ولو مش على الرف، عشان القايمة
+       تطابق اللي بيعرضه زرار «جربته» في الفلاتر */
+    if (key === "tried") {
+      (profile.notes || []).forEach(function (n) {
+        if (n && n.rating && ids.indexOf(n.id) === -1) ids.push(n.id);
+      });
+    }
     var items = [];
     ids.forEach(function (id) {
       var p = (window.PERFUMES || []).filter(function (x) {
@@ -535,6 +543,14 @@
             : '<span class="acct-over">' + fmtNum(price) + ' — فوق هدفك بـ ' + fmtNum(diff) + "</span>";
         } else {
           extra = '<span class="acct-num">' + fmtNum(price) + " ج.م</span>";
+        }
+      }
+      if (key === "tried") {
+        var note = getNote(id);
+        if (note && note.rating) {
+          var stars = "";
+          for (var st = 1; st <= 5; st++) stars += st <= note.rating ? "★" : "☆";
+          extra = '<span class="acct-num acct-stars" title="تقييمك: ' + note.rating + ' من 5">' + stars + "</span>";
         }
       }
       items.push('<button type="button" class="acct-shelf-item" data-open-perfume="' + escapeHtml(id) + '"><span>' + escapeHtml(p.name) + "</span>" + extra + "</button>");
