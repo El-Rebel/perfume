@@ -230,7 +230,7 @@
     el.textContent = text;
   }
 
-  function buildBlock(p) {
+  function blockMarkup(p) {
     var w = read()[p.id];
     var on = !!w;
     var onServer = !!readServer()[p.id];
@@ -240,23 +240,20 @@
     if (!note && on && onServer) note = "هيجيلك إشعار على الموبايل أول ما السعر يتغير.";
     else if (!note && on && pushConfigured()) note = "متابعة على الجهاز ده بس لحد ما الإشعارات تتفعّل.";
     return (
-      '<div class="pw-block" data-pw-block="1">' +
       (label ? "<span>" + esc(label) + "</span>" : "") +
       '<button type="button" class="pw-btn' + (on ? " is-on" : "") + '" data-pw-toggle="1" aria-pressed="' + (on ? "true" : "false") + '">' +
       (on ? "متابع السعر ✓" : "بلّغني لو السعر اتغير") +
       "</button>" +
       (on && onServer ? '<button type="button" class="pw-btn pw-test" data-pw-test="1">ابعت إشعار تجربة</button>' : "") +
-      (note ? '<span class="pw-note" data-pw-note="1">' + esc(note) + "</span>" : "") +
-      "</div>"
+      (note ? '<span class="pw-note" data-pw-note="1">' + esc(note) + "</span>" : "")
     );
   }
 
+  /* بنعيد رسم نفس العنصر في مكانه (مش بنستبدله) عشان مفيش نسخة قديمة تفضل معلّقة */
   function refresh(block, p) {
-    var tmp = document.createElement("div");
-    tmp.innerHTML = buildBlock(p);
-    var fresh = tmp.firstChild;
-    if (block.parentNode) block.parentNode.replaceChild(fresh, block);
-    bind(fresh, p);
+    if (!block || !block.parentNode) return;
+    block.innerHTML = blockMarkup(p);
+    bind(block, p);
   }
 
   function inject() {
@@ -265,9 +262,10 @@
     if (host.querySelector("[data-pw-block]")) return;
     var p = perfumeById(lastId);
     if (!p) return;
-    var wrap = document.createElement("div");
-    wrap.innerHTML = buildBlock(p);
-    var block = wrap.firstChild;
+    var block = document.createElement("div");
+    block.className = "pw-block";
+    block.setAttribute("data-pw-block", "1");
+    block.innerHTML = blockMarkup(p);
     var buy = host.querySelector("[data-buy-block]");
     if (buy && buy.parentNode === host) host.insertBefore(block, buy.nextSibling);
     else host.appendChild(block);
