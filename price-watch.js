@@ -249,11 +249,15 @@
     );
   }
 
-  /* بنعيد رسم نفس العنصر في مكانه (مش بنستبدله) عشان مفيش نسخة قديمة تفضل معلّقة */
-  function refresh(block, p) {
-    if (!block || !block.parentNode) return;
-    block.innerHTML = blockMarkup(p);
-    bind(block, p);
+  /* بنعيد رسم كل الأزرار اللي على الصفحة من الحالة المحفوظة.
+     بندوّر عليها من جديد كل مرة، لأن نافذة العطر نفسها بتتعاد بناؤها أحيانًا
+     والعنصر القديم بيبقى معلّق برة الصفحة. */
+  function refresh(p) {
+    var blocks = document.querySelectorAll("[data-pw-block]");
+    for (var i = 0; i < blocks.length; i++) {
+      blocks[i].innerHTML = blockMarkup(p);
+      bind(blocks[i], p);
+    }
   }
 
   function inject() {
@@ -284,7 +288,7 @@
         else delete all[p.id];
         write(all);
         if (!pushConfigured()) {
-          refresh(block, p);
+          refresh(p);
           return;
         }
         busy = true;
@@ -303,7 +307,7 @@
           } else if (turningOn && res && (res.reason === "server" || res.reason === "subscribe_failed")) {
             transient[p.id] = "مش قادر أشغّل الإشعارات دلوقتي، هنحاول تاني لما تفتح الصفحة.";
           }
-          refresh(block, p);
+          refresh(p);
           if (turningOn && res && res.ok) {
             banner("<div><b>تمام، متابع السعر</b></div><div>أول ما سعر " + esc(p.name) + " يتغير هيجيلك إشعار على الموبايل.</div>");
           }
