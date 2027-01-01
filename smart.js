@@ -314,7 +314,22 @@
     return false;
   }
 
+  function chipsCss() {
+    if (document.getElementById("smartChipsCss")) return;
+    var s = document.createElement("style");
+    s.id = "smartChipsCss";
+    s.textContent = [
+      ".smart-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 2px;font-size:12.5px;color:var(--muted)}",
+      ".smart-chips-label{color:var(--espresso);font-weight:600}",
+      ".smart-chip{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px 10px;color:var(--espresso)}",
+      ".smart-chips-clear{background:none;border:none;padding:2px 6px;font:inherit;font-size:12px;color:var(--muted);text-decoration:underline;cursor:pointer}",
+      ".smart-chips-clear:hover{color:var(--espresso)}"
+    ].join("\n");
+    document.head.appendChild(s);
+  }
+
   function understoodBar(parts, onClear) {
+    chipsCss();
     var bar = document.getElementById("smartChips");
     if (!bar) {
       bar = document.createElement("div");

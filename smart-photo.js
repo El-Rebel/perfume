@@ -33,9 +33,9 @@
     var s = document.createElement("style");
     s.id = "smartScanCss";
     s.textContent = [
-      ".smart-scan-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}",
-      ".smart-scan-btn:hover{border-color:var(--gold)}",
-      ".smart-scan-btn svg{width:20px;height:20px;stroke:var(--espresso)}",
+      ".smart-scan-btn{position:absolute;left:50px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--brand-accent);background:var(--brand-accent-soft);color:var(--brand-accent-deep);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:2}",
+      ".smart-scan-btn:hover{background:var(--brand-accent);color:var(--brand-ink)}",
+      ".smart-scan-btn svg{width:18px;height:18px;stroke:currentColor}",
       "#smartScanDialog .modal-card{width:min(460px,calc(100vw - 24px))}",
       ".ss-body{display:flex;flex-direction:column;gap:12px;margin-top:6px}",
       ".ss-drop{border:1.5px dashed var(--border);border-radius:14px;padding:18px 14px;text-align:center;color:var(--muted);font-size:13px}",
