@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="motion.css" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#3b2d26" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -52,8 +53,6 @@
         <button type="button" id="topbarFavBtn" class="topbar-link">
           المفضلة <span id="topbarFavCount" class="count-dot" hidden>0</span>
         </button>
-        <span class="topbar-sep" aria-hidden="true">•</span>
-        <button type="button" id="aboutModalBtn" class="topbar-link">عن الكتالوج</button>
       </div>
     </div>
   </header>
@@ -207,6 +206,9 @@
 
     <!-- Footer methodology & disclaimer -->
     <footer class="catalog-footer">
+      <p class="footer-links">
+        <button type="button" id="aboutModalBtn" class="footer-link">عن الكتالوج</button>
+      </p>
       <p>
         <p class="copyright"><span class="copyright-brand">Ahmed El-Rebel</span> © 2026 · جميع الحقوق محفوظة</p>
       </p>
@@ -331,6 +333,7 @@
   <script src="catalog-boot.js"></script>
   <script src="account.js"></script>
   <script src="app.js"></script>
+  <script src="motion.js"></script>
   <script src="perfume-extras.js"></script>
   <script src="perfume-smart.js"></script>
   <script src="perfume-guide.js"></script>

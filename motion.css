@@ -1,0 +1,138 @@
+/*!
+ * الحركة — طبقة واحدة فوق التصميم، مش بتغيّر أي حاجة بصرية ثابتة.
+ * قاعدة واحدة: منحنى واحد (--ease)، ومدد قصيرة، وكل حاجة بتحترم prefers-reduced-motion.
+ * كل الأنيميشن على transform/opacity بس — مفيش layout ولا إعادة رسم تقيلة.
+ */
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1.02, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur: 220ms;
+  --dur-slow: 340ms;
+}
+
+/* ---------- الهيدر: شفاف مع بلور لما تنزل ---------- */
+.site-topbar {
+  transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), backdrop-filter var(--dur) var(--ease);
+}
+body.is-scrolled .site-topbar {
+  background: rgba(244, 239, 236, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.08);
+  backdrop-filter: blur(14px) saturate(1.08);
+  box-shadow: 0 8px 28px rgba(36, 25, 20, 0.08);
+}
+
+/* ---------- قوس زجاجات الهيرو ---------- */
+.hero-arc {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 142px;
+  margin: 2px auto 14px;
+  pointer-events: none;
+}
+.hero-arc-inner {
+  position: absolute;
+  inset: 0;
+  animation: arc-drift 18s var(--ease) infinite alternate;
+  will-change: transform;
+}
+.hero-arc-item {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 58px;
+  height: 78px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 10px 24px rgba(36, 25, 20, 0.13);
+}
+.hero-arc-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (min-width: 700px) {
+  .hero-arc { height: 196px; max-width: 620px; margin-block: 6px 20px; margin-inline: 0 auto; }
+  .hero-arc-item { width: 92px; height: 123px; }
+}
+@keyframes arc-drift {
+  from { transform: translate3d(-9px, 0, 0) rotate(-0.7deg); }
+  to { transform: translate3d(9px, 0, 0) rotate(0.7deg); }
+}
+
+/* ---------- الكروت: رفعة خفيفة على الهوفر والفوكس ---------- */
+.perfume-card {
+  transition: transform var(--dur) var(--ease);
+}
+.perfume-card:hover,
+.perfume-card:focus-visible {
+  transform: translateY(-3px);
+}
+.perfume-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+
+/* ---------- الشيتات والنوافذ: دخول بنطة سبرينج ---------- */
+dialog.modal[open] .modal-card {
+  animation: soft-in var(--dur-slow) var(--ease-spring) both;
+}
+dialog.modal[open]::backdrop {
+  animation: fade-in var(--dur) var(--ease) both;
+}
+@keyframes soft-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- شريط المقارنة: بيرسى تحت لما تضيف عطر ---------- */
+.compare-tray:not([hidden]) {
+  animation: tray-dock var(--dur-slow) var(--ease-spring) both;
+}
+@keyframes tray-dock {
+  from { opacity: 0; transform: translateX(-50%) translateY(18px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ---------- ظهور الأقسام مع السكرول، مرة واحدة ---------- */
+.section-header.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
+}
+.section-header.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- اللي مش بيحب الحركة: كل حاجة تقف ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-arc-inner,
+  dialog.modal[open] .modal-card,
+  dialog.modal[open]::backdrop,
+  .compare-tray:not([hidden]) {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .perfume-card,
+  .perfume-card:hover,
+  .perfume-card:focus-visible {
+    transform: none !important;
+    transition: none !important;
+  }
+  .site-topbar {
+    transition: none !important;
+  }
+}
