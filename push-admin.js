@@ -28,7 +28,7 @@
     st.id = "qarouraOwnerStyle";
     st.textContent =
       ".topbar-actions.qaroura-owner{column-gap:4px !important}" +
-      "#qarouraBroadcastBtn{font-size:11.5px;letter-spacing:-.1px}";
+      "#qarouraBroadcastBtn{padding:0;background:none;border:0;font-size:11.5px;letter-spacing:-.1px}";
     document.head.appendChild(st);
   }
 
