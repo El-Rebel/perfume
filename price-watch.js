@@ -542,8 +542,7 @@
       actions.insertBefore(bellBtn, actions.firstChild);
     }
     var on = deviceOn();
-    /* جرس صغير بدل كلمة، عشان الشريط يفضل سطر واحد على الموبايل */
-    bellBtn.textContent = on ? "🔔" : "🔕";
+    bellBtn.textContent = on ? "إشعارات ✓" : "إشعارات";
     bellBtn.setAttribute("aria-pressed", on ? "true" : "false");
     bellBtn.setAttribute("aria-label", on ? "الإشعارات شغالة على الجهاز ده" : "تشغيل إشعارات الأسعار على الجهاز ده");
     bellBtn.title = on ? "الإشعارات شغالة على الجهاز ده" : "شغّل إشعارات الأسعار على الجهاز ده";
