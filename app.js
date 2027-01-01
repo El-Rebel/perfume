@@ -776,7 +776,11 @@
               ${p.isEgyptian ? '<span class="unique-note" style="margin:0">براند مصري</span>' : ""}
             </div>
             <h2 id="detailTitle" class="detail-title">${escapeHtml(p.name)}</h2>
-            <p class="detail-brand">${escapeHtml(p.brand)} · ${CATEGORY_META[p.category].label}${p.year ? " · " + p.year : ""}</p>
+            <p class="detail-brand">${(() => {
+              const B = window.QAROURA_BRANDS || [];
+              const hit = B.find((x) => x.brand === (p.brandEn || p.brand));
+              return hit ? `<a href="/perfume/b/${hit.slug}.html">${escapeHtml(p.brand)}</a>` : escapeHtml(p.brand);
+            })()} · ${CATEGORY_META[p.category].label}${p.year ? " · " + p.year : ""}</p>
           </div>
 
           <div class="detail-price-box">

@@ -227,7 +227,7 @@ function pageHtml(p) {
     <img src="/perfume/${esc(String(p.image || "").replace(/^\/+/, ""))}" alt="زجاجة ${esc(p.name)}" width="150" height="150" />
     <div>
       <h1>${esc(p.name)}</h1>
-      <p class="brand">${esc(p.brand || "")}${p.brandEn ? " · " + esc(p.brandEn) : ""}${p.year ? " · " + p.year : ""}</p>
+      <p class="brand"><a href="/perfume/b/${brandSlug(p.brandEn || p.brand)}.html">${esc(p.brand || "")}${p.brandEn ? " · " + esc(p.brandEn) : ""}</a>${p.year ? " · " + p.year : ""}</p>
       ${priceHtml}
       ${priceNote}
     </div>
@@ -339,13 +339,30 @@ function collectionsBlock() {
     '<li><a href="/perfume/c/' + l.slug + '.html">' + l.title + '<span>' + l.count + ' عطر</span></a></li>').join("") + "</ul>";
 }
 
+function brandUrls() {
+  const out = [];
+  const dir = path.join(ROOT, "b");
+  if (fs.existsSync(dir)) {
+    fs.readdirSync(dir).forEach((f) => {
+      if (f.endsWith(".html")) out.push({ loc: SITE + "/b/" + f, priority: "0.6" });
+    });
+  }
+  return out;
+}
+
+function brandSlug(brandEn) {
+  return String(brandEn || "").toLowerCase().replace(/&/g, " and ")
+    .replace(/[^a-z0-9\u0600-\u06FF]+/g, "-").replace(/^-+|-+$/g, "")
+    .replace(/[\u0600-\u06FF]/g, (ch) => "u" + ch.charCodeAt(0).toString(16)) || "brand";
+}
+
 function sitemap() {
   const urls = [
     { loc: SITE + "/", priority: "1.0" },
     { loc: SITE + "/all.html", priority: "0.8" }
   ].concat(
     PERFUMES.map((p) => ({ loc: SITE + "/p/" + p.id + ".html", priority: "0.6" }))
-  ).concat(noteUrls()).concat(collectionUrls());
+  ).concat(noteUrls()).concat(collectionUrls()).concat(brandUrls());
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
