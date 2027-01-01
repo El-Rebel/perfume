@@ -215,7 +215,7 @@
       });
       similar = similar.concat(more.slice(0, 3 - similar.length));
     }
-    if (!similar.length) {
+    if (!similar.length && p.family) {
       for (var m = 0; m < list().length && similar.length < 3; m++) {
         var f = list()[m];
         if (f.family === p.family && f.category === p.category && f.id !== p.id && !seen[f.id]) {
@@ -360,7 +360,8 @@
       });
       html += "</div>";
     } else {
-      html += '<p class="ps-empty">مفيش عطر قريب منه في النوتات لحد الآن — مبنخترعش بدائل. جرّب تشوف نفس العائلة العطرية: <strong>' + esc(p.family || "") + "</strong>.</p>";
+      html += '<p class="ps-empty">مفيش عطر قريب منه في النوتات لحد الآن — مبنخترعش بدائل.' +
+        (p.family ? " جرّب تشوف نفس العائلة العطرية: <strong>" + esc(p.family) + "</strong>." : " البراند مش ناشر نوتات العطر ده، فلما تنزل نضيفها هنا.") + "</p>";
     }
     html += "</div>";
 
