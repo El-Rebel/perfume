@@ -696,6 +696,7 @@
     matchPerfumes: matchPerfumes,
     rankMatches: rankMatches,
     bestFromText: bestFromText,
+    noteWords: NOTE_WORDS,
     isAmbiguous: isAmbiguous,
     priceFromText: function (text) { return findPrice(text); },
     skeleton: skeleton,
