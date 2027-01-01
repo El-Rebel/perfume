@@ -55,7 +55,7 @@ body.is-scrolled .site-topbar {
   display: block;
 }
 @media (min-width: 700px) {
-  .hero-arc { height: 196px; max-width: 620px; margin-block: 6px 20px; margin-inline: 0 auto; }
+  .hero-arc { height: 196px; max-width: 620px; margin-block: 6px 20px; margin-inline: auto; }
   .hero-arc-item { width: 92px; height: 123px; }
 }
 @keyframes arc-drift {
