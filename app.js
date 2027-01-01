@@ -788,7 +788,7 @@
               <div class="detail-price-main">${priceText}</div>
               <div class="detail-price-sub">${ppm ? `${Math.round(ppm)} ج.م لكل مل` : "سعر الملي غير محدد"}</div>
             </div>
-            <div class="detail-price-sub">الموسم: ${(p.seasons || []).join(" · ")}</div>
+            ${(p.seasons || []).length ? `<div class="detail-price-sub">الموسم: ${p.seasons.join(" · ")}</div>` : ""}
           </div>
 
           <p class="detail-desc">${escapeHtml(p.description)}</p>
@@ -807,7 +807,7 @@
             </div>`}
           </div>
 
-          <div class="detail-price-sub">العطّار: <strong>${escapeHtml(p.perfumer)}</strong> · العائلة: <strong>${escapeHtml(p.family)}</strong></div>
+          ${(p.perfumer || p.family) ? `<div class="detail-price-sub">${[p.perfumer ? `العطّار: <strong>${escapeHtml(p.perfumer)}</strong>` : "", p.family ? `العائلة: <strong>${escapeHtml(p.family)}</strong>` : ""].filter(Boolean).join(" · ")}</div>` : ""}
 
           <div class="detail-actions">
             <button type="button" class="pill ${isFav ? "active" : ""}" id="detailFavBtn">
