@@ -1,9 +1,11 @@
 /*!
- * «جو النهاردة» — اقتراح عطور على حسب جو المنصورة.
+ * «جو النهاردة» — اقتراح عطور على حسب جو الزائر.
  *
- * بيجيب درجة الحرارة والرطوبة من Open-Meteo (مجاني ومفتوح، من غير مفتاح)،
- * وبعدين يختار ٣ عطور من الكتالوج تناسب الجو: حار / معتدل / بارد.
- * لو الشبكة قعدت، الكارت مش بيظهر خالص — مفيش أرقام مخترعة.
+ * بنسأل المتصفح عن موقع الزائر مرة واحدة في الجلسة (بعد ما الصفحة تبقى جاهزة)،
+ * ولو وافق بنجيب الجو لنقطته من Open-Meteo واسم المكان من OpenStreetMap.
+ * لو رفض أو حصل خطأ أو الشبكة قعدت، بنرجع للمنصورة زي الأول وبنكمل في صمت —
+ * مفيش رسالة خطأ ولا طلب موقع تاني.
+ * وبعدين بنختار ٣ عطور من الكتالوج تناسب الجو: حار / معتدل / بارد.
  */
 (function () {
   "use strict";
@@ -11,8 +13,12 @@
   var CITY = "المنصورة";
   var LAT = 31.0409;
   var LON = 31.3785;
-  var CACHE_KEY = "qaroura_weather_v1";
+  var CACHE_KEY = "qaroura_weather_v2";
   var CACHE_MS = 30 * 60 * 1000;
+  var GEO_KEY = "qaroura_geo_v1";      /* قرار الموقع لسهولة الجلسة: مرفوض / إحداثيات */
+  var GEO_MS = 5 * 60 * 1000;          /* بنسأل مرة واحدة بس في الجلسة، مهما حصل */
+  var GEO_WAIT = 4500;                 /* أقصى انتظار لرد المتصفح */
+  var GEO_DELAY = 1200;                /* مش بنسأل قبل ما الصفحة تبقى قابلة للاستخدام */
 
   var CSS = [
     ".wx-card{margin:0 0 30px;padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius-lg);background:linear-gradient(180deg,#f7f9fb,#fff)}",
@@ -152,7 +158,7 @@
     return out;
   }
 
-  function render(data) {
+  function render(data, place, credit) {
     if (document.getElementById("wxCard")) return;
     var hero = document.querySelector(".catalog-container .hero");
     if (!hero) return;
@@ -165,7 +171,7 @@
     sec.id = "wxCard";
     sec.className = "wx-card";
     sec.innerHTML =
-      '<div class="wx-head"><strong>جو النهاردة في ' + esc(CITY) + "</strong><span>من Open-Meteo</span></div>" +
+      '<div class="wx-head"><strong>جو النهاردة في ' + esc(place || CITY) + "</strong><span>" + esc(credit || "من Open-Meteo") + "</span></div>" +
       '<p class="wx-now"><span class="wx-temp">' + fmt(t) + "°</span><span>" + esc(weatherText(data.code)) +
       " · رطوبة " + fmt(data.humidity) + "% · جو " + esc(rule.label) + " — العطور دي تناسبه:</span></p>" +
       '<div class="wx-list">' +
@@ -196,10 +202,10 @@
     });
   }
 
-  function fromCache() {
+  function fromCache(loc) {
     try {
       var raw = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
-      if (raw && Date.now() - raw.at < CACHE_MS) return raw;
+      if (raw && raw.loc === loc && Date.now() - raw.at < CACHE_MS) return raw;
     } catch (e) {}
     return null;
   }
@@ -210,31 +216,121 @@
     } catch (e) {}
   }
 
-  function load() {
-    injectCss();
-    var cached = fromCache();
-    if (cached) {
-      render(cached);
-      return;
+  /* قرار الموقع بيتحفظ للجلسة كلها: مفيش سؤال موقع تاني ولا تنقّل بين الصفحات */
+  function readGeo() {
+    try {
+      var raw = JSON.parse(sessionStorage.getItem(GEO_KEY) || "null");
+      if (raw && Date.now() - raw.at < 24 * 60 * 60 * 1000) return raw;
+    } catch (e) {}
+    return null;
+  }
+
+  function saveGeo(obj) {
+    try {
+      sessionStorage.setItem(GEO_KEY, JSON.stringify(Object.assign({ at: Date.now() }, obj)));
+    } catch (e) {}
+  }
+
+  function askPosition(cb) {
+    if (!navigator.geolocation) return cb(null);
+    var done = false;
+    function finish(v) {
+      if (done) return;
+      done = true;
+      cb(v);
     }
+    var timer = setTimeout(function () { finish(null); }, GEO_WAIT);
+    try {
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          clearTimeout(timer);
+          finish({ lat: pos.coords.latitude, lon: pos.coords.longitude });
+        },
+        function () {
+          clearTimeout(timer);
+          finish(null);
+        },
+        { enableHighAccuracy: false, timeout: GEO_WAIT, maximumAge: GEO_MS }
+      );
+    } catch (e) {
+      clearTimeout(timer);
+      finish(null);
+    }
+  }
+
+  /* اسم المكان من OpenStreetMap (مجاني ومن غير مفتاح) — بيدور على أقرب مدينة */
+  function placeName(lat, lon, cb) {
     var url =
-      "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
-      "&current=temperature_2m,relative_humidity_2m,weather_code&timezone=Africa%2FCairo";
+      "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=ar" +
+      "&lat=" + encodeURIComponent(lat) + "&lon=" + encodeURIComponent(lon);
     fetch(url)
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
-        if (!j || !j.current) return;
+        var a = (j && j.address) || {};
+        var name = a.city || a.town || a.village || a.municipality || a.county || a.state || (j && j.name) || "";
+        cb(String(name || "").trim());
+      })
+      .catch(function () { cb(""); });
+  }
+
+  function fetchWeather(lat, lon, loc, place, credit) {
+    var cached = fromCache(loc);
+    if (cached) {
+      render(cached, place, credit);
+      return;
+    }
+    var url =
+      "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+      "&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto";
+    fetch(url)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.current) {
+          if (loc !== "mansoura") fetchWeather(LAT, LON, "mansoura", CITY, "من Open-Meteo");
+          return;
+        }
         var data = {
           temperature: j.current.temperature_2m,
           humidity: j.current.relative_humidity_2m,
-          code: j.current.weather_code
+          code: j.current.weather_code,
+          loc: loc
         };
         saveCache(data);
-        render(data);
+        render(data, place, credit);
       })
       .catch(function () {
         /* من غير نت؟ مفيش كارت. مش هنخترع جو. */
+        if (loc !== "mansoura") fetchWeather(LAT, LON, "mansoura", CITY, "من Open-Meteo");
       });
+  }
+
+  function startWithPlace(coords) {
+    var loc = "geo:" + coords.lat.toFixed(2) + "," + coords.lon.toFixed(2);
+    placeName(coords.lat, coords.lon, function (name) {
+      if (name) fetchWeather(coords.lat, coords.lon, loc, name, "الجو من Open-Meteo · الاسم من OpenStreetMap");
+      /* الاسم مش متاح؟ منخترعش مكان — بنقول «موقعك» والجو بتاعه هو */
+      else fetchWeather(coords.lat, coords.lon, loc, "موقعك", "الجو من Open-Meteo");
+    });
+  }
+
+  function load() {
+    injectCss();
+    var geo = readGeo();
+    if (geo && geo.ok && geo.lat != null) return startWithPlace(geo);
+    if (geo && !geo.ok) return fetchWeather(LAT, LON, "mansoura", CITY, "من Open-Meteo");
+
+    /* أول مرة في الجلسة: بنسأل بعد ما الصفحة تبقى جاهزة، ومرة واحدة بس */
+    setTimeout(function () {
+      askPosition(function (pos) {
+        if (!pos) {
+          saveGeo({ ok: false });
+          fetchWeather(LAT, LON, "mansoura", CITY, "من Open-Meteo");
+          return;
+        }
+        saveGeo({ ok: true, lat: pos.lat, lon: pos.lon });
+        startWithPlace(pos);
+      });
+    }, GEO_DELAY);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load);
