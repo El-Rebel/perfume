@@ -248,7 +248,7 @@
     ".pw-mine::backdrop{background:rgba(36,25,20,.45)}",
     ".pw-mine-head{display:flex;align-items:center;gap:10px;padding:16px 18px 6px}",
     ".pw-mine-head h3{margin:0;font-size:16px;font-weight:700}",
-    ".pw-mine-close{margin-inline-start:auto;background:none;border:0;font-size:22px;line-height:1;color:var(--muted-light);cursor:pointer;padding:0 4px}",
+    ".pw-mine-close{margin-inline-start:auto;background:transparent !important;border:0 !important;box-shadow:none !important;font-size:20px;line-height:1;color:var(--muted-light);cursor:pointer;padding:4px 6px;width:auto;height:auto;border-radius:8px}",
     ".pw-mine-sub{padding:0 18px 10px;font-size:12px;color:var(--muted-light);line-height:1.7}",
     ".pw-mine-list{padding:0 12px 16px;overflow:auto;max-height:calc(86vh - 110px)}",
     ".pw-mine-row{display:flex;align-items:center;gap:12px;padding:11px 8px;border-bottom:1px solid var(--border)}",
