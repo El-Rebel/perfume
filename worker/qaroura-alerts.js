@@ -142,17 +142,27 @@ function extractPerfumes(js) {
   return JSON.parse(js.slice(start, end));
 }
 
+function brandKeyOf(p) {
+  const raw = String((p && (p.brandEn || p.brand)) || "").trim().toLowerCase();
+  return raw.replace(/\s+/g, " ");
+}
+
 async function getPrices() {
   if (priceCache.map && Date.now() - priceCache.at < CATALOG_TTL * 1000) return priceCache;
   const js = await (await fetch(CATALOG_URL, { cf: { cacheTtl: CATALOG_TTL } })).text();
   const list = extractPerfumes(js);
   const map = {};
+  const brands = {};
   for (const p of list) {
     if (!p || !p.id) continue;
     map[p.id] = { price: cleanPrice(p.price), name: String(p.name || p.id), brand: String(p.brandEn || p.brand || "") };
+    const bk = brandKeyOf(p);
+    if (!bk) continue;
+    if (!brands[bk]) brands[bk] = { name: String(p.brand || p.brandEn || bk), ids: [] };
+    brands[bk].ids.push(p.id);
   }
   const m = /window\.CATALOG_UPDATED\s*=\s*"([^"]+)"/.exec(js);
-  priceCache = { at: Date.now(), map, updated: m ? m[1] : null, count: list.length };
+  priceCache = { at: Date.now(), map, brands, updated: m ? m[1] : null, count: list.length };
   return priceCache;
 }
 
@@ -411,6 +421,60 @@ async function handleDeviceOff(req, env, origin) {
   return json({ ok: true, on: false }, 200, origin);
 }
 
+async function handleBrandFollow(req, env, origin) {
+  let body;
+  try { body = await req.json(); } catch (e) { return json({ ok: false, error: "bad_json" }, 400, origin); }
+  const sub = body && body.subscription;
+  const brand = body && body.brand;
+  if (!sub || !sub.endpoint || !sub.keys || !sub.keys.p256dh || !sub.keys.auth) {
+    return json({ ok: false, error: "bad_subscription" }, 400, origin);
+  }
+  if (!brand || !brand.key) return json({ ok: false, error: "bad_brand" }, 400, origin);
+
+  let currentIds = null;
+  try {
+    const cat = await getPrices();
+    if (cat.brands && cat.brands[brand.key]) currentIds = cat.brands[brand.key].ids.slice();
+  } catch (e) {
+    currentIds = null;
+  }
+
+  const { key, rec } = await readDevice(env, sub.endpoint);
+  const now = Date.now();
+  const device = rec || { endpoint: sub.endpoint, watches: {}, created: now };
+  device.p256dh = sub.keys.p256dh;
+  device.auth = sub.keys.auth;
+  device.on = true;
+  device.last = now;
+  device.watches = device.watches || {};
+  device.brands = device.brands || {};
+  device.brands[String(brand.key).slice(0, 80)] = {
+    name: String(brand.name || brand.key).slice(0, 80),
+    ids: currentIds,
+    at: now
+  };
+  await writeDevice(env, key, device);
+  await recordAttempt(env, { at: now, kind: "brand_on", id: String(brand.key).slice(0, 60) });
+  return json({ ok: true, brand: brand.key, brands: Object.keys(device.brands).length }, 200, origin);
+}
+
+async function handleBrandOff(req, env, origin) {
+  let body;
+  try { body = await req.json(); } catch (e) { return json({ ok: false, error: "bad_json" }, 400, origin); }
+  const endpoint = body && body.endpoint;
+  const key = body && body.key;
+  if (!endpoint || !key) return json({ ok: false, error: "bad_request" }, 400, origin);
+  const { key: devKey, rec } = await readDevice(env, endpoint);
+  if (rec && rec.brands && rec.brands[key]) {
+    delete rec.brands[key];
+    const empty = !Object.keys(rec.brands).length && !Object.keys(rec.watches || {}).length;
+    if (empty && rec.on !== true) await env.WATCH_KV.delete(devKey);
+    else await writeDevice(env, devKey, rec);
+  }
+  await recordAttempt(env, { at: Date.now(), kind: "brand_off", id: String(key).slice(0, 60) });
+  return json({ ok: true }, 200, origin);
+}
+
 async function handleUnsubscribe(req, env, origin) {
   let body;
   try { body = await req.json(); } catch (e) { return json({ ok: false, error: "bad_json" }, 400, origin); }
@@ -421,7 +485,9 @@ async function handleUnsubscribe(req, env, origin) {
   if (!rec) return json({ ok: true, watching: 0 }, 200, origin);
   if (id && rec.watches && rec.watches[id]) {
     delete rec.watches[id];
-    if (Object.keys(rec.watches).length === 0 && rec.on !== true) await env.WATCH_KV.delete(key);
+    const noWatches = Object.keys(rec.watches).length === 0;
+    const noBrands = !rec.brands || Object.keys(rec.brands).length === 0;
+    if (noWatches && noBrands && rec.on !== true) await env.WATCH_KV.delete(key);
     else await writeDevice(env, key, rec);
   }
   return json({ ok: true, watching: rec.watches ? Object.keys(rec.watches).length : 0 }, 200, origin);
@@ -435,7 +501,11 @@ async function handleList(url, env, origin) {
   const out = Object.keys(watches).map(function (id) {
     return { id, name: watches[id].name, price: watches[id].price };
   });
-  return json({ ok: true, watches: out }, 200, origin);
+  const brands = rec && rec.brands ? rec.brands : {};
+  const brandOut = Object.keys(brands).map(function (k) {
+    return { key: k, name: brands[k].name };
+  });
+  return json({ ok: true, watches: out, brands: brandOut }, 200, origin);
 }
 
 async function handleTest(req, env, origin) {
@@ -519,8 +589,11 @@ async function runPriceCheck(env, cron) {
       report.devices++;
 
       const lines = [];
+      const brandLines = [];
+      const brandUpdates = {};
       const changedIds = [];
       const newPrices = {};
+      const brandMap = (prices && prices.brands) || {};
       for (const id of Object.keys(rec.watches)) {
         const watch = rec.watches[id];
         const live = map[id];
@@ -531,16 +604,48 @@ async function runPriceCheck(env, cron) {
         changedIds.push(id);
         newPrices[id] = live.price;
       }
-      if (!lines.length) continue;
-      report.changed += lines.length;
+      /* براندات متابعة: بنقارن قايمة عطور البراند دلوقتي باللي كانت وقت المتابعة */
+      const brands = rec.brands || {};
+      for (const bkey of Object.keys(brands)) {
+        const bw = brands[bkey];
+        const cur = brandMap[bkey] ? brandMap[bkey].ids : null;
+        if (!cur) continue;
+        if (!bw.ids) {
+          bw.ids = cur.slice();
+          brandUpdates[bkey] = cur;
+          continue;
+        }
+        const known = new Set(bw.ids);
+        const fresh = cur.filter(function (x) {
+          return !known.has(x);
+        });
+        if (fresh.length) {
+          const names = fresh.slice(0, 3).map(function (x) {
+            return (map[x] && map[x].name) || x;
+          });
+          brandLines.push(
+            "جديد من " + (bw.name || bkey) + ": " + names.join("، ") + (fresh.length > 3 ? " و" + (fresh.length - 3) + " كمان" : "")
+          );
+          brandUpdates[bkey] = cur;
+        }
+      }
+
+      if (!lines.length && !brandLines.length) continue;
+      report.changed += lines.length + brandLines.length;
 
       const first = changedIds[0];
+      const allLines = lines.concat(brandLines);
       const payload = {
-        title: lines.length === 1 ? "سعر اتغير في قارورة" : lines.length + " عطور اتغير سعرها",
-        body: lines.slice(0, 4).join("\n"),
+        title:
+          allLines.length === 1
+            ? lines.length
+              ? "سعر اتغير في قارورة"
+              : "جديد في قارورة"
+            : allLines.length + " حاجات جديدة في قارورة",
+        body: allLines.slice(0, 4).join("\n"),
         url: SITE_URL + (first ? "#p=" + encodeURIComponent(first) : ""),
         tag: "qaroura-price-" + (first || "multi"),
-        count: lines.length
+        count: allLines.length
       };
 
       const result = await sendPush(rec, payload, env, 86400);
@@ -548,6 +653,9 @@ async function runPriceCheck(env, cron) {
         report.sent++;
         for (const id of Object.keys(newPrices)) {
           if (rec.watches[id]) rec.watches[id].price = newPrices[id];
+        }
+        for (const bkey of Object.keys(brandUpdates)) {
+          if (rec.brands && rec.brands[bkey]) rec.brands[bkey].ids = brandUpdates[bkey];
         }
         try { await writeDevice(env, k.name, rec); } catch (e) { /* skip */ }
       } else if (result.gone) {
@@ -916,6 +1024,8 @@ async function handleRequest(req, env) {
   if (url.pathname === "/stats" && req.method === "GET") return handleStats(req, env, origin);
   if (url.pathname === "/unsubscribe" && req.method === "POST") return handleUnsubscribe(req, env, origin);
   if (url.pathname === "/device" && req.method === "POST") return handleDevice(req, env, origin);
+  if (url.pathname === "/brand" && req.method === "POST") return handleBrandFollow(req, env, origin);
+  if (url.pathname === "/brand/off" && req.method === "POST") return handleBrandOff(req, env, origin);
   if (url.pathname === "/device/off" && req.method === "POST") return handleDeviceOff(req, env, origin);
   if (url.pathname === "/test" && req.method === "POST") return handleTest(req, env, origin);
 

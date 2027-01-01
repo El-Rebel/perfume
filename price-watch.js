@@ -8,6 +8,7 @@
   var SERVER_KEY = "qaroura.priceWatch.server.v1";
   var DEVICE_KEY = "qaroura.push.device.v1";
   var ENDPOINT_KEY = "qaroura.push.endpoint.v1";
+  var BRAND_KEY = "qaroura.brandWatch.v1";
   var OFF_KEY = "qaroura.priceWatch.off.v1";
   var OFF_TTL = 10 * 60 * 1000;
   var MONTHS = [
@@ -111,6 +112,65 @@
 
   function fmtPrice(n) {
     return Number(n).toLocaleString("en-US");
+  }
+
+  function readBrands() {
+    try {
+      return JSON.parse(localStorage.getItem(BRAND_KEY) || "{}") || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function writeBrands(obj) {
+    try {
+      localStorage.setItem(BRAND_KEY, JSON.stringify(obj));
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function brandKey(p) {
+    var raw = String((p && (p.brandEn || p.brand)) || "").trim().toLowerCase();
+    return raw.replace(/\s+/g, " ");
+  }
+
+  function brandLabel(p) {
+    return String((p && (p.brand || p.brandEn)) || "").trim();
+  }
+
+  function followBrand(p) {
+    var bk = brandKey(p);
+    return ensureSubscription(true).then(function (sub) {
+      if (!sub) {
+        var granted = "Notification" in window && Notification.permission === "granted";
+        reportFail(granted ? "subscribe_failed" : "no_permission", "brand:" + bk);
+        return { ok: false, reason: granted ? "subscribe_failed" : "no_permission" };
+      }
+      return api("/brand", {
+        subscription: sub.toJSON(),
+        brand: { key: bk, name: brandLabel(p) }
+      }).then(function (res) {
+        if (res && res.ok) {
+          setDeviceOn(true);
+          var all = readBrands();
+          all[bk] = { name: brandLabel(p), at: Date.now() };
+          writeBrands(all);
+          return { ok: true };
+        }
+        return { ok: false, reason: "server" };
+      });
+    });
+  }
+
+  function unfollowBrand(key) {
+    return ensureSubscription(false, false).then(function (sub) {
+      var all = readBrands();
+      delete all[key];
+      writeBrands(all);
+      if (!sub) return null;
+      return api("/brand/off", { endpoint: sub.endpoint, key: key });
+    });
   }
 
   function perfumeById(id) {
@@ -367,6 +427,7 @@
       '<button type="button" class="pw-btn' + (on ? " is-on" : "") + '" data-pw-toggle="1" aria-pressed="' + (on ? "true" : "false") + '">' +
       (on ? "متابع السعر ✓" : "بلّغني لو السعر اتغير") +
       "</button>" +
+      (brandKey(p) ? '<button type="button" class="pw-btn pw-brand' + (readBrands()[brandKey(p)] ? " is-on" : "") + '" data-pw-brand="1" aria-pressed="' + (readBrands()[brandKey(p)] ? "true" : "false") + '">' + (readBrands()[brandKey(p)] ? "متابع جديد " + esc(brandLabel(p)) + " ✓" : "قولي لما ينزل جديد من " + esc(brandLabel(p))) + "</button>" : "") +
       (on && onServer ? '<button type="button" class="pw-btn pw-test" data-pw-test="1">ابعت إشعار تجربة</button>' : "") +
       (note ? '<span class="pw-note" data-pw-note="1">' + esc(note) + "</span>" : "")
     );
@@ -437,6 +498,32 @@
           syncTopLink();
           if (turningOn && res && res.ok) {
             banner("<div><b>تمام، متابع السعر</b></div><div>أول ما سعر " + esc(p.name) + " يتغير هيجيلك إشعار على الموبايل.</div>");
+          }
+        });
+      });
+    }
+
+    var brandBtn = block.querySelector("[data-pw-brand]");
+    if (brandBtn) {
+      brandBtn.addEventListener("click", function () {
+        if (busy) return;
+        busy = true;
+        var bk = brandKey(p);
+        var turningOn = !readBrands()[bk];
+        brandBtn.disabled = true;
+        var job = turningOn ? followBrand(p) : unfollowBrand(bk);
+        job.then(function (res) {
+          busy = false;
+          refresh(p);
+          syncTopLink();
+          if (turningOn && res && res.ok) {
+            banner("<div><b>تمام، متابع " + esc(brandLabel(p)) + "</b></div><div>أول ما ينزل عطر جديد من البراند ده هيجيلك إشعار.</div>");
+          } else if (turningOn && res && !res.ok) {
+            banner(
+              res.reason === "no_permission"
+                ? "<div><b>الإشعارات مقفولة</b></div><div>من إعدادات المتصفح اسمح للموقع بالإشعارات وجرّب تاني.</div>"
+                : "<div><b>مش قادر أسجّل المتابعة دلوقتي</b></div><div>جرّب تاني بعد شوية.</div>"
+            );
           }
         });
       });
@@ -675,7 +762,7 @@
 
 
   function watchCount() {
-    return Object.keys(read()).length;
+    return Object.keys(read()).length + Object.keys(readBrands()).length;
   }
 
   function syncTopLink() {
@@ -740,6 +827,17 @@
       if (!server || !server.length) return;
       var all = read();
       var changed = false;
+      if (server.brands && server.brands.length) {
+        var lb = readBrands();
+        var changedB = false;
+        server.brands.forEach(function (b) {
+          if (!lb[b.key]) {
+            lb[b.key] = { name: b.name, at: Date.now() };
+            changedB = true;
+          }
+        });
+        if (changedB) writeBrands(lb);
+      }
       server.forEach(function (w) {
         if (isOff(w.id)) return;
         markServer(w.id, true);
@@ -821,7 +919,7 @@
       (devOn ? "إيقاف" : "تشغيل") +
       "</button></div>";
 
-    if (!rows.length) {
+    if (!rows.length && !Object.keys(readBrands()).length) {
       list.innerHTML =
         card +
         '<div class="pw-mine-empty">' +
@@ -856,8 +954,42 @@
         '<button type="button" class="pw-mine-off" data-pw-off="' + esc(r.id) + '">إلغاء المتابعة</button>' +
         "</div>";
     });
+    /* براندات متابعة */
+    var localBrands = readBrands();
+    if (server && server.brands) {
+      server.brands.forEach(function (b) {
+        if (!localBrands[b.key]) localBrands[b.key] = { name: b.name };
+      });
+    }
+    Object.keys(localBrands).forEach(function (k) {
+      html +=
+        '<div class="pw-mine-row" data-brand="' + esc(k) + '">' +
+        '<div class="pw-mine-txt">' +
+        '<div class="pw-mine-name">جديد من ' + esc(localBrands[k].name || k) + "</div>" +
+        '<div class="pw-mine-meta">إشعار أول ما ينزل عطر جديد من البراند ده</div>' +
+        "</div>" +
+        '<button type="button" class="pw-mine-off" data-pw-brand-off="' + esc(k) + '">إلغاء المتابعة</button>' +
+        "</div>";
+    });
+
     list.innerHTML = html;
     bindDeviceCard(list);
+
+    Array.prototype.forEach.call(list.querySelectorAll("[data-pw-brand-off]"), function (el) {
+      el.addEventListener("click", function () {
+        var k = el.getAttribute("data-pw-brand-off");
+        el.disabled = true;
+        el.textContent = "بنشيل…";
+        unfollowBrand(k).then(function () {
+          var row = el.closest(".pw-mine-row");
+          if (row && row.parentNode) row.parentNode.removeChild(row);
+          syncTopLink();
+          if (!list.querySelector(".pw-mine-row")) {
+            list.innerHTML = '<div class="pw-mine-empty">مفيش عطور متابعة لسه.</div>';
+          }
+        });
+      });
+    });
 
     Array.prototype.forEach.call(list.querySelectorAll("[data-pw-open]"), function (el) {
       el.addEventListener("click", function () {
