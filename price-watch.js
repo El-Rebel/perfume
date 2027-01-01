@@ -712,13 +712,6 @@
         '<button type="button" class="pw-bell-row" data-pw-mine="1"><span>متابعاتي</span>' +
         '<span class="pw-bell-sub">' + n + " عطر</span></button>";
     }
-    if (window.QAROURA_SHELVES && window.PerfumeAccount && window.PerfumeAccount.ready && window.PerfumeAccount.ready()) {
-      var haveN = window.QAROURA_SHELVES.count("have");
-      var wantN = window.QAROURA_SHELVES.count("want");
-      html +=
-        '<button type="button" class="pw-bell-row" data-pw-shelves="1"><span>رفوفي</span>' +
-        '<span class="pw-bell-sub">عندي ' + haveN + " · عايزه " + wantN + "</span></button>";
-    }
     if (ownerOn()) {
       html +=
         '<button type="button" class="pw-bell-row" data-pw-broadcast="1"><span>إشعار لكل المشتركين</span>' +
@@ -757,13 +750,6 @@
             banner("<div><b>الإشعارات شغالة</b></div><div>هيوصلك إشعار على الموبايل بأي جديد في الموقع.</div>");
           }
         });
-      });
-    }
-    var shelvesBtn = body.querySelector("[data-pw-shelves]");
-    if (shelvesBtn) {
-      shelvesBtn.addEventListener("click", function () {
-        dlg.close();
-        window.QAROURA_SHELVES.open();
       });
     }
     var mine = body.querySelector("[data-pw-mine]");

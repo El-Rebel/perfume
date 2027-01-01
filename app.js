@@ -19,8 +19,6 @@
     favoritesOnly: false,
     likeMine: false,
     ratedOnly: false,
-    haveOnly: false,
-    wantOnly: false,
     egyptianBrandsOnly: false,
     season: null,
     noteFilter: null,
@@ -45,8 +43,7 @@
     toggleFavBtn: document.getElementById("toggleFavBtn"),
     toggleLikeMineBtn: document.getElementById("toggleLikeMineBtn"),
     toggleRatedBtn: document.getElementById("toggleRatedBtn"),
-    toggleHaveBtn: document.getElementById("toggleHaveBtn"),
-    toggleWantBtn: document.getElementById("toggleWantBtn"),
+    shelfBtn: document.getElementById("shelfBtn"),
     toggleEgyptianBtn: document.getElementById("toggleEgyptianBtn"),
     toggleAdvFiltersBtn: document.getElementById("toggleAdvFiltersBtn"),
     advFiltersPanel: document.getElementById("advFiltersPanel"),
@@ -354,8 +351,6 @@
       }
 
       if (state.ratedOnly && !myRating(p.id)) return false;
-      if (state.haveOnly && !shelfIds("have").includes(p.id)) return false;
-      if (state.wantOnly && !shelfIds("want").includes(p.id)) return false;
 
       if (q) {
         const haystack = [
@@ -604,17 +599,16 @@
       el.toggleRatedBtn.textContent = ratedCount ? `جربته (${ratedCount})` : "جربته";
       el.toggleRatedBtn.hidden = !ratedCount;
     }
-    if (el.toggleHaveBtn) {
-      const haveCount = shelfIds("have").length;
-      el.toggleHaveBtn.setAttribute("aria-pressed", String(state.haveOnly));
-      el.toggleHaveBtn.textContent = `عندي (${haveCount})`;
-      el.toggleHaveBtn.hidden = !haveCount;
-    }
-    if (el.toggleWantBtn) {
-      const wantCount = shelfIds("want").length;
-      el.toggleWantBtn.setAttribute("aria-pressed", String(state.wantOnly));
-      el.toggleWantBtn.textContent = `عايزه (${wantCount})`;
-      el.toggleWantBtn.hidden = !wantCount;
+    if (el.shelfBtn) {
+      const shelfCount = new Set([
+        ...shelfIds("have"),
+        ...shelfIds("want"),
+        ...shelfIds("tried"),
+        ...Object.keys(accountTaste().rated)
+      ]).size;
+      const on = !!(window.PerfumeAccount && window.PerfumeAccount.ready && window.PerfumeAccount.ready());
+      el.shelfBtn.textContent = shelfCount ? `رفوفي (${shelfCount})` : "رفوفي";
+      el.shelfBtn.hidden = !on;
     }
     el.toggleEgyptianBtn.setAttribute("aria-pressed", String(state.egyptianBrandsOnly));
     el.clearSearchBtn.hidden = !state.search.trim();
@@ -1059,18 +1053,9 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
-    if (el.toggleHaveBtn) {
-      el.toggleHaveBtn.addEventListener("click", () => {
-        state.haveOnly = !state.haveOnly;
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    }
-    if (el.toggleWantBtn) {
-      el.toggleWantBtn.addEventListener("click", () => {
-        state.wantOnly = !state.wantOnly;
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+    if (el.shelfBtn) {
+      el.shelfBtn.addEventListener("click", () => {
+        if (window.QAROURA_SHELVES) window.QAROURA_SHELVES.open();
       });
     }
 

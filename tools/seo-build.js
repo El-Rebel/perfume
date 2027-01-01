@@ -296,6 +296,7 @@ function allHtml() {
 <div class="wrap">
   <div class="top"><a href="/perfume/">قارورة Qaroura</a><span class="crumb">${PERFUMES.length} عطر</span></div>
   <h1>كل العطور</h1>
+  ${collectionsBlock()}
   <ul class="links">${items}</ul>
   <footer>قارورة — كتالوج عطور عربي.</footer>
 </div>
@@ -315,13 +316,36 @@ function noteUrls() {
   return out;
 }
 
+function collectionUrls() {
+  const out = [];
+  const dir = path.join(ROOT, "c");
+  if (fs.existsSync(dir)) {
+    fs.readdirSync(dir).forEach((f) => {
+      if (f.endsWith(".html")) out.push({ loc: SITE + "/c/" + f, priority: "0.7" });
+    });
+  }
+  return out;
+}
+
+function collectionsBlock() {
+  let lists = [];
+  try {
+    const raw = fs.readFileSync(path.join(ROOT, "collections-data.js"), "utf8");
+    const m = /window\.QAROURA_COLLECTIONS\s*=\s*(\[.*\]);/s.exec(raw);
+    if (m) lists = JSON.parse(m[1]);
+  } catch (e) { return ""; }
+  if (!lists.length) return "";
+  return '<h2>قوايم</h2><ul class="links">' + lists.map((l) =>
+    '<li><a href="/perfume/c/' + l.slug + '.html">' + l.title + '<span>' + l.count + ' عطر</span></a></li>').join("") + "</ul>";
+}
+
 function sitemap() {
   const urls = [
     { loc: SITE + "/", priority: "1.0" },
     { loc: SITE + "/all.html", priority: "0.8" }
   ].concat(
     PERFUMES.map((p) => ({ loc: SITE + "/p/" + p.id + ".html", priority: "0.6" }))
-  ).concat(noteUrls());
+  ).concat(noteUrls()).concat(collectionUrls());
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
