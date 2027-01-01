@@ -277,20 +277,25 @@ async function writeDevice(env, key, rec) {
 }
 
 async function countDevices(env) {
-  let cursor = undefined, total = 0, watches = 0;
+  let cursor = undefined, watches = 0;
+  const endpoints = new Set();
   for (let page = 0; page < 40; page++) {
     const res = await env.WATCH_KV.list({ prefix: "s:", cursor });
     for (const k of res.keys) {
-      total++;
       try {
         const raw = await env.WATCH_KV.get(k.name);
-        if (raw) watches += Object.keys(JSON.parse(raw).watches || {}).length;
+        if (!raw) continue;
+        const rec = JSON.parse(raw);
+        if (rec.endpoint) endpoints.add(rec.endpoint);
+        else endpoints.add(k.name);
+        watches += Object.keys(rec.watches || {}).length;
       } catch (e) { /* skip */ }
     }
     if (res.list_complete) break;
     cursor = res.cursor;
   }
-  return { devices: total, watches };
+  /* جهاز واحد = endpoint واحد، مهما كان متابع كام عطر */
+  return { devices: endpoints.size, watches };
 }
 
 /* ------------------------------------------------------------------ *
@@ -498,6 +503,7 @@ async function runPriceCheck(env, cron) {
   const prices = await getPrices();
   const map = prices.map || {};
   const report = { at: new Date(started).toISOString(), cron: cron || "", devices: 0, changed: 0, sent: 0, failed: 0, gone: 0, catalog: prices.count };
+  const seen = new Set();
 
   let cursor = undefined;
   for (let page = 0; page < 40; page++) {
@@ -506,6 +512,10 @@ async function runPriceCheck(env, cron) {
       let rec = null;
       try { rec = JSON.parse(await env.WATCH_KV.get(k.name)); } catch (e) { continue; }
       if (!rec || !rec.watches) continue;
+      if (rec.endpoint) {
+        if (seen.has(rec.endpoint)) continue;
+        seen.add(rec.endpoint);
+      }
       report.devices++;
 
       const lines = [];
@@ -688,13 +698,8 @@ async function sessionOk(req, env) {
 }
 
 async function broadcastStats(env) {
-  let cursor = undefined, devices = 0;
-  for (let page = 0; page < 40; page++) {
-    const res = await env.WATCH_KV.list({ prefix: "s:", cursor });
-    devices += res.keys.length;
-    if (res.list_complete) break;
-    cursor = res.cursor;
-  }
+  const counts = await countDevices(env);
+  const devices = counts.devices;
   let last = null;
   try { last = await env.WATCH_KV.get("meta:broadcast"); } catch (e) { /* skip */ }
   return { devices, last: last ? JSON.parse(last) : null };
@@ -727,6 +732,7 @@ async function handleBroadcastSend(req, env, origin) {
 
   const started = Date.now();
   const report = { at: started, nonce, title, body: text, devices: 0, sent: 0, failed: 0, gone: 0 };
+  const seen = new Set();
   const payload = { title, body: text, url: SITE_URL, tag: "qaroura-broadcast-" + started };
 
   let cursor = undefined;
@@ -736,6 +742,8 @@ async function handleBroadcastSend(req, env, origin) {
       let rec = null;
       try { rec = JSON.parse(await env.WATCH_KV.get(k.name)); } catch (e) { continue; }
       if (!rec || !rec.endpoint) continue;
+      if (seen.has(rec.endpoint)) continue;
+      seen.add(rec.endpoint);
       report.devices++;
       const out = await sendPush(rec, payload, env, 86400);
       if (out.ok) report.sent++;

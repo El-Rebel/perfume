@@ -7,6 +7,7 @@
   var KEY = "qaroura.priceWatch.v1";
   var SERVER_KEY = "qaroura.priceWatch.server.v1";
   var DEVICE_KEY = "qaroura.push.device.v1";
+  var ENDPOINT_KEY = "qaroura.push.endpoint.v1";
   var OFF_KEY = "qaroura.priceWatch.off.v1";
   var OFF_TTL = 10 * 60 * 1000;
   var MONTHS = [
@@ -166,11 +167,47 @@
     });
   }
 
-  function ensureSubscription(askPermission) {
+  var subPromise = null;
+
+  /* كل الطلبات بتتشارك نفس المحاولة: من غير كده ممكن يتعمل اشتراكين
+     لنفس الجهاز لو اتنين ندوا subscribe في نفس اللحظة. */
+  function ensureSubscription(askPermission, allowCreate) {
+    if (subPromise) return subPromise;
+    subPromise = doEnsureSubscription(askPermission, allowCreate).then(
+      function (sub) {
+        subPromise = null;
+        if (sub && sub.endpoint) rememberEndpoint(sub.endpoint);
+        return sub;
+      },
+      function (err) {
+        subPromise = null;
+        throw err;
+      }
+    );
+    return subPromise;
+  }
+
+  /* لو المتصفح عمل اشتراك جديد (بعد تحديث أو تصفير)، بنشيل القديم من السيرفر
+     عشان الجهاز مايتحسبش مرتين. */
+  function rememberEndpoint(ep) {
+    try {
+      var old = localStorage.getItem(ENDPOINT_KEY);
+      if (old && old !== ep) api("/device/off", { endpoint: old });
+      localStorage.setItem(ENDPOINT_KEY, ep);
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function doEnsureSubscription(askPermission, allowCreate) {
+    if (allowCreate === false && !(Notification && Notification.permission === "granted")) {
+      /* مسار تأكيد بس: مش بنعمل اشتراك جديد */
+    }
     return registration().then(function (reg) {
       if (!reg) return null;
       return reg.pushManager.getSubscription().then(function (sub) {
         if (sub) return sub;
+        if (allowCreate === false) return null;
         var perm = Notification.permission;
         if (perm === "denied") return null;
         var ask;
@@ -404,7 +441,7 @@
       test.addEventListener("click", function () {
         test.disabled = true;
         test.textContent = "بيبعت…";
-        ensureSubscription(false).then(function (sub) {
+        ensureSubscription(false, false).then(function (sub) {
           if (!sub) {
             test.disabled = false;
             test.textContent = "ابعت إشعار تجربة";
@@ -475,7 +512,7 @@
   }
 
   function disableDevice() {
-    return ensureSubscription(false).then(function (sub) {
+    return ensureSubscription(false, false).then(function (sub) {
       var ep = sub ? sub.endpoint : null;
       var done = ep ? api("/device/off", { endpoint: ep }) : Promise.resolve(null);
       return done.then(function () {
@@ -541,7 +578,7 @@
   function syncDevice() {
     if (!pushSupported()) return;
     if (!("Notification" in window) || Notification.permission !== "granted") return;
-    ensureSubscription(false).then(function (sub) {
+    ensureSubscription(false, false).then(function (sub) {
       if (!sub) return;
       if (!deviceOn()) setDeviceOn(true);
       api("/device", { subscription: sub.toJSON() });
@@ -592,7 +629,7 @@
 
   function serverWatches() {
     if (!pushConfigured()) return Promise.resolve(null);
-    return ensureSubscription(false).then(function (sub) {
+    return ensureSubscription(false, false).then(function (sub) {
       if (!sub) return null;
       return fetch(PUSH.endpoint + "/list?endpoint=" + encodeURIComponent(sub.endpoint))
         .then(function (r) {
