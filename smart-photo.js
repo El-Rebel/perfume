@@ -220,6 +220,7 @@
 
   function showPrice(raw, matches) {
     var S = smart();
+    matches = matches || [];
     var price = S ? S.priceFromText(raw) : { max: null, min: null };
     var value = price.max || price.min;
     var head =
@@ -261,6 +262,13 @@
     }
 
     var chosen = matches.length ? matches[0].p : null;
+    if (!chosen && S) {
+      var guess = S.matchPerfumes(raw, 1);
+      if (guess.length && guess[0].score >= 0.62) {
+        chosen = guess[0].p;
+        matches = guess;
+      }
+    }
     if (chosen) document.getElementById("ssWhich").value = chosen.name;
     renderPick(matches.slice(0, 4).map(function (m) { return { p: m.p }; }));
 
