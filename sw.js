@@ -1,7 +1,7 @@
 /* كتالوج العطور — Service Worker
    بيخلي الموقع يفتح بسرعة من الشاشة الرئيسية ويشتغل لو النت قطع.
    لما الكود يتحدث، غيّر رقم VERSION عشان المتصفح ينزّل النسخة الجديدة. */
-var VERSION = "2027-01-01-17";
+var VERSION = "2027-01-01-18";
 
 
 
@@ -22,6 +22,8 @@ var PRECACHE = [
   "perfume-smart.js",
   "perfume-ocr.js",
   "buy-links.js",
+  "store-prices-data.js",
+  "store-prices.js",
   "price-watch.js",
   "push-config.js",
   "push-admin.js",
