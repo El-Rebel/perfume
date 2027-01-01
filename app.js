@@ -724,12 +724,20 @@
       ? `السعر مش معروف${p.sizeMl ? ` · ${p.sizeMl} مل` : ""}`
       : `${formatEGP(p.price)} ج.م${p.sizeMl ? ` · ${p.sizeMl} مل` : ""}`;
 
+    const NOTES = window.QAROURA_NOTES || {};
+    const noteHref = (n) => {
+      const info = NOTES[n];
+      return info && info.slug ? `/perfume/n/${info.slug}.html` : "";
+    };
     const renderTagBtns = (arr) =>
       (arr || [])
-        .map(
-          (n) =>
-            `<button type="button" class="tag-btn" data-detail-note="${escapeHtml(n)}">${escapeHtml(n)}</button>`
-        )
+        .map((n) => {
+          const href = noteHref(n);
+          /* لينك حقيقي لصفحة النوتة (بيتشيّر وبيتفهرس)، والضغط العادي بيفلتر الكتالوج زي الأول */
+          return href
+            ? `<a class="tag-btn" href="${href}" data-detail-note="${escapeHtml(n)}" title="صفحة نوتة ${escapeHtml(n)}">${escapeHtml(n)}</a>`
+            : `<button type="button" class="tag-btn" data-detail-note="${escapeHtml(n)}">${escapeHtml(n)}</button>`;
+        })
         .join("");
 
     el.detailContent.innerHTML = `
@@ -804,7 +812,10 @@
       showToast("اتنسخ ملخص العطر للحافظة");
     });
     el.detailContent.querySelectorAll("[data-detail-note]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (ev) => {
+        /* ctrl/cmd/shift أو ضغطة وسط = افتح صفحة النوتة زي أي لينك */
+        if (ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1)) return;
+        if (ev && ev.preventDefault) ev.preventDefault();
         state.noteFilter = btn.dataset.detailNote;
         el.detailDialog.close();
         render();
@@ -1166,8 +1177,22 @@
     });
   }
 
+  function applyHashFilter() {
+    const m = /^#note=(.+)$/.exec(decodeURIComponent(location.hash || ""));
+    if (!m) return false;
+    state.noteFilter = m[1];
+    return true;
+  }
+
   populateBrands();
   bindEvents();
-  render();
+  if (applyHashFilter()) {
+    render();
+    const input = el.searchInput;
+    if (input) input.value = state.search || "";
+    showToast("الكتالوج مفلتر على نوتة " + state.noteFilter);
+  } else {
+    render();
+  }
   watchAccount();
 })();

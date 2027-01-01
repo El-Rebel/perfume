@@ -304,13 +304,24 @@ function allHtml() {
 `;
 }
 
+function noteUrls() {
+  const out = [];
+  const dir = path.join(ROOT, "n");
+  if (fs.existsSync(dir)) {
+    fs.readdirSync(dir).forEach((f) => {
+      if (f.endsWith(".html")) out.push({ loc: SITE + "/n/" + f, priority: "0.5" });
+    });
+  }
+  return out;
+}
+
 function sitemap() {
   const urls = [
     { loc: SITE + "/", priority: "1.0" },
     { loc: SITE + "/all.html", priority: "0.8" }
   ].concat(
     PERFUMES.map((p) => ({ loc: SITE + "/p/" + p.id + ".html", priority: "0.6" }))
-  );
+  ).concat(noteUrls());
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
