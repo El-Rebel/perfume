@@ -339,7 +339,7 @@ async function handleStats(req, env, origin) {
   let lastBroadcast = null;
   try { lastBroadcast = JSON.parse((await env.WATCH_KV.get("meta:broadcast")) || "null"); } catch (e) { lastBroadcast = null; }
   const counts = await broadcastStats(env);
-  return json({ ok: true, devices: counts.devices, attempts, lastRun, lastBroadcast }, 200, origin);
+  return json({ ok: true, devices: counts.devices, watches: counts.watches, attempts, lastRun, lastBroadcast }, 200, origin);
 }
 
 async function handleSubscribe(req, env, origin) {
@@ -702,7 +702,7 @@ async function broadcastStats(env) {
   const devices = counts.devices;
   let last = null;
   try { last = await env.WATCH_KV.get("meta:broadcast"); } catch (e) { /* skip */ }
-  return { devices, last: last ? JSON.parse(last) : null };
+  return { devices, watches: counts.watches, last: last ? JSON.parse(last) : null };
 }
 
 async function handleBroadcastStats(req, env, origin) {
