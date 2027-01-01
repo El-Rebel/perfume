@@ -329,6 +329,9 @@
       var am = isMirrorEntry(a.p) ? 1 : 0, bm = isMirrorEntry(b.p) ? 1 : 0;
       if (am !== bm) return am - bm;                      // الأصل قبل الميرور
       if (latinBrand(a.p) !== latinBrand(b.p)) return latinBrand(b.p) - latinBrand(a.p);
+      var ac = /eau de parfum|\bedp\b/i.test(String(a.p.concentration || "") + " " + String(a.p.name)) ? 1 : 0;
+      var bc = /eau de parfum|\bedp\b/i.test(String(b.p.concentration || "") + " " + String(b.p.name)) ? 1 : 0;
+      if (ac !== bc) return bc - ac;                       // EDP هو اللي الناس تقصده
       var ap = a.p.price ? 1 : 0, bp = b.p.price ? 1 : 0;
       if (ap !== bp) return bp - ap;                       // اللي ليه سعر متحقق الأول
       return String(a.p.name).length - String(b.p.name).length;
