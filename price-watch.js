@@ -323,6 +323,12 @@
     ".pw-device-txt b{display:block;font-size:13px}",
     ".pw-device-txt span{font-size:11.5px;color:var(--muted-light);line-height:1.7}",
     ".pw-device button{border:1px solid var(--border);background:#fff;color:var(--espresso);font-family:inherit;font-size:11.5px;height:32px;padding:0 14px;border-radius:999px;cursor:pointer;flex:0 0 auto}",
+    ".pw-bell{width:min(420px,92vw);padding:0;border:1px solid var(--border);border-radius:18px;background:var(--cream,#fdf8ec);color:var(--espresso)}",
+    ".pw-bell::backdrop{background:rgba(36,25,20,.45)}",
+    ".pw-bell-body{padding:4px 12px 16px}",
+    ".pw-bell-row{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:13px 12px;margin-top:8px;border:1px solid var(--border);border-radius:14px;background:#fff;color:var(--espresso);font-family:inherit;font-size:13px;cursor:pointer}",
+    ".pw-bell-row span:first-child{flex:1}",
+    ".pw-bell-sub{font-size:11px;color:var(--muted-light)}",
     ".pw-mine-note{margin:0 8px 10px;padding:9px 11px;border-radius:10px;background:#f6efdf;border:1px solid #e8dcc4;font-size:11.5px;color:#5b4a3a;line-height:1.7}"
   ].join("\n");
 
@@ -550,29 +556,109 @@
 
   function onBellClick() {
     if (busy) return;
-    if (deviceOn()) {
-      openMine();
+    if (!pushConfigured()) {
+      banner("<div><b>الإشعارات مش متظبطة</b></div><div>جرّب تفتح الموقع من النت عادي.</div>");
       return;
     }
-    busy = true;
-    if ("Notification" in window && Notification.permission === "default") {
-      try {
-        pendingPermission = Notification.requestPermission();
-      } catch (e) {
-        pendingPermission = null;
-      }
-    }
-    enableDevice(true).then(function (res) {
-      busy = false;
-      syncBell();
-      if (res.ok) {
-        banner("<div><b>الإشعارات شغالة</b></div><div>هيوصلك إشعار على الموبايل بأي جديد في الموقع.</div>");
-      } else if (res.reason === "no_permission") {
-        banner("<div><b>الإشعارات مقفولة</b></div><div>من إعدادات المتصفح اسمح للموقع بالإشعارات وجرّب تاني.</div>");
-      } else {
-        banner("<div><b>مش قادر أشغّل الإشعارات دلوقتي</b></div><div>جرّب تاني بعد شوية.</div>");
-      }
+    openBell();
+  }
+
+  function ensureBellDialog() {
+    var dlg = document.getElementById("pwBellDialog");
+    if (dlg) return dlg;
+    dlg = document.createElement("dialog");
+    dlg.id = "pwBellDialog";
+    dlg.className = "pw-bell";
+    dlg.innerHTML =
+      '<div class="pw-mine-head"><h3>الإشعارات</h3>' +
+      '<button type="button" class="pw-mine-close" aria-label="إغلاق">×</button></div>' +
+      '<div class="pw-bell-body" id="pwBellBody"></div>';
+    document.body.appendChild(dlg);
+    dlg.querySelector(".pw-mine-close").addEventListener("click", function () {
+      dlg.close();
     });
+    dlg.addEventListener("click", function (e) {
+      if (e.target === dlg) dlg.close();
+    });
+    return dlg;
+  }
+
+  function ownerOn() {
+    return !!(window.QAROURA_OWNER && window.QAROURA_OWNER.on && typeof window.QAROURA_OWNER.openBroadcast === "function");
+  }
+
+  function openBell() {
+    var dlg = ensureBellDialog();
+    var body = dlg.querySelector("#pwBellBody");
+    var on = deviceOn();
+    var n = watchCount();
+    var html =
+      '<div class="pw-device' + (on ? " is-on" : "") + '">' +
+      '<div class="pw-device-txt"><b>الإشعارات على الجهاز ده</b><span>' +
+      (on ? "شغالة — هيوصلك إشعار بأي جديد" : "مقفولة — مش هيوصلك أي إشعار") +
+      "</span></div>" +
+      '<button type="button" data-pw-device="' + (on ? "off" : "on") + '">' +
+      (on ? "إيقاف" : "تشغيل") +
+      "</button></div>";
+    if (n > 0) {
+      html +=
+        '<button type="button" class="pw-bell-row" data-pw-mine="1"><span>متابعاتي</span>' +
+        '<span class="pw-bell-sub">' + n + " عطر</span></button>";
+    }
+    if (ownerOn()) {
+      html +=
+        '<button type="button" class="pw-bell-row" data-pw-broadcast="1"><span>إشعار لكل المشتركين</span>' +
+        '<span class="pw-bell-sub">صفحة الإرسال</span></button>';
+    }
+    body.innerHTML = html;
+    if (!dlg.open) dlg.showModal();
+    bindBell(dlg);
+  }
+
+  function bindBell(dlg) {
+    var body = dlg.querySelector("#pwBellBody");
+    var dev = body.querySelector("[data-pw-device]");
+    if (dev) {
+      dev.addEventListener("click", function () {
+        if (busy) return;
+        busy = true;
+        dev.disabled = true;
+        var turningOn = dev.getAttribute("data-pw-device") === "on";
+        var job = turningOn ? enableDevice(true) : disableDevice();
+        job.then(function (res) {
+          busy = false;
+          syncBell();
+          syncTopLink();
+          if (turningOn && res && !res.ok) {
+            dlg.close();
+            banner(
+              res.reason === "no_permission"
+                ? "<div><b>الإشعارات مقفولة</b></div><div>من إعدادات المتصفح اسمح للموقع بالإشعارات وجرّب تاني.</div>"
+                : "<div><b>مش قادر أشغّل الإشعارات دلوقتي</b></div><div>جرّب تاني بعد شوية.</div>"
+            );
+            return;
+          }
+          openBell();
+          if (turningOn && res && res.ok) {
+            banner("<div><b>الإشعارات شغالة</b></div><div>هيوصلك إشعار على الموبايل بأي جديد في الموقع.</div>");
+          }
+        });
+      });
+    }
+    var mine = body.querySelector("[data-pw-mine]");
+    if (mine) {
+      mine.addEventListener("click", function () {
+        dlg.close();
+        openMine();
+      });
+    }
+    var bc = body.querySelector("[data-pw-broadcast]");
+    if (bc) {
+      bc.addEventListener("click", function () {
+        dlg.close();
+        window.QAROURA_OWNER.openBroadcast();
+      });
+    }
   }
 
   /* لو الإشعارات مسموحة وعندنا اشتراك، بنتأكد إن السيرفر عارف الجهاز */
@@ -604,11 +690,7 @@
       mineBtn.addEventListener("click", openMine);
       actions.insertBefore(mineBtn, actions.firstChild);
     }
-    /* صاحب الموقع عنده زرار «إشعار عام» في نفس السطر، والجرس بيفتح نفس الشاشة،
-       فبنشيل «متابعاتي» عشان الشريط يفضل سطر واحد */
-    var ownerBtn = document.getElementById("qarouraBroadcastBtn");
-    var ownerOn = !!ownerBtn && ownerBtn.style.display !== "none";
-    mineBtn.hidden = ownerOn || (watchCount() === 0 && !mineBtn.getAttribute("data-server"));
+    mineBtn.hidden = watchCount() === 0 && !mineBtn.getAttribute("data-server");
   }
 
   function ensureDialog() {

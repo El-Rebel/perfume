@@ -1,8 +1,12 @@
 /*!
- * إشعارات المشتركين — زر صاحب الموقع بس.
- * بيظهر في فوتر الموقع لما يكون مسجّل دخول بإيميل صاحب الموقع،
- * وبيعمل لينك قصير المدة يفتح صفحة الإرسال على السيرفر.
- * أي حد تاني مش شايف الزر، والسيرفر نفسه بيرفض أي حد غيره.
+ * إشعار لكل المشتركين — لصاحب الموقع بس.
+ *
+ * الملف ده مش بيضيف أي حاجة في الشريط العلوي. وظيفته:
+ *   - يعرف إذا كان اللي فاتح الموقع هو صاحب الموقع (بالإيميل).
+ *   - يسلّم مفتاح فتح صفحة الإرسال لبقية الموقع: window.QAROURA_OWNER
+ *     والجرس في الشريط بيعرض سطر «إشعار لكل المشتركين» لصاحب الموقع بس.
+ *
+ * السيرفر نفسه بيرفض أي حد غير صاحب الموقع، فالزر مش هو الحماية.
  */
 (function () {
   "use strict";
@@ -19,44 +23,10 @@
     appId: "1:603877209438:web:26f3d6838e9f34dbeb8bcf"
   };
 
-  var btn = null;
+  var auth = null;
   var busy = false;
 
-  function ensureStyle() {
-    if (document.getElementById("qarouraOwnerStyle")) return;
-    var st = document.createElement("style");
-    st.id = "qarouraOwnerStyle";
-    st.textContent =
-      ".topbar-actions.qaroura-owner{column-gap:4px !important}" +
-      "#qarouraBroadcastBtn{padding:0;background:none;border:0;font-size:11.5px;letter-spacing:-.1px}";
-    document.head.appendChild(st);
-  }
-
-  function ensureButton() {
-    if (btn) return btn;
-    ensureStyle();
-    var actions = document.querySelector(".topbar-actions");
-    if (!actions) return null;
-    btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "qarouraBroadcastBtn";
-    btn.className = "topbar-link";
-    btn.textContent = "إشعار";
-    btn.title = "إشعار لكل المشتركين";
-    btn.style.display = "none";
-    btn.addEventListener("click", open);
-    actions.insertBefore(btn, actions.firstChild);
-    return btn;
-  }
-
-  function show(on) {
-    var el = on ? ensureButton() : btn;
-    if (!el) return;
-    el.style.display = on ? "" : "none";
-    var actions = document.querySelector(".topbar-actions");
-    if (actions) actions.classList.toggle("qaroura-owner", !!on);
-    document.dispatchEvent(new CustomEvent("qaroura-owner", { detail: { on: on } }));
-  }
+  window.QAROURA_OWNER = { on: false, openBroadcast: openBroadcast };
 
   function note(text) {
     var el = document.getElementById("qarouraBroadcastNote");
@@ -76,8 +46,8 @@
     }
   }
 
-  function open() {
-    if (busy) return;
+  function openBroadcast() {
+    if (busy || !auth || !auth.currentUser) return;
     busy = true;
     note("");
     var win = null;
@@ -86,10 +56,8 @@
     } catch (e) {
       win = null;
     }
-    if (btn) btn.textContent = "بيفتح…";
-
-    auth
-      .currentUser.getIdToken()
+    auth.currentUser
+      .getIdToken()
       .then(function (token) {
         return fetch(PUSH.endpoint + "/broadcast/login", {
           method: "POST",
@@ -115,16 +83,11 @@
       })
       .then(function () {
         busy = false;
-        if (btn) btn.textContent = "إشعار";
       });
   }
 
-  var auth = null;
-
   function boot() {
-    if (!PUSH.endpoint || !window.firebase) {
-      /* بنكمّل من غير ما نلمس حاجة لو الحساب مش محمّل */
-    }
+    if (!PUSH.endpoint) return;
     Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-auth.js")])
       .then(function (mods) {
         var appMod = mods[0];
@@ -133,15 +96,12 @@
         auth = authMod.getAuth(app);
         authMod.onAuthStateChanged(auth, function (user) {
           var isAdmin = !!(user && String(user.email || "").toLowerCase() === ADMIN_EMAIL);
-          show(isAdmin);
-          if (!isAdmin) {
-            var el = document.getElementById("qarouraBroadcastNote");
-            if (el) el.textContent = "";
-          }
+          window.QAROURA_OWNER.on = isAdmin;
+          document.dispatchEvent(new CustomEvent("qaroura-owner", { detail: { on: isAdmin } }));
         });
       })
       .catch(function () {
-        /* مش مشكلة: الزر مش بيظهر وخلاص */
+        /* من غير الحساب: مفيش سطر الإرسال، والباقي شغال عادي */
       });
   }
 
