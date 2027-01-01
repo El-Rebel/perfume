@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="قارورة Qaroura">
+  <rect width="512" height="512" rx="115" ry="115" fill="#241914"/>
+  <g transform="translate(256 256) scale(7.855) translate(-24 -24)">
+    <circle cx="24" cy="24" r="20.5" fill="none" stroke="#b89448" stroke-width="4.2"/>
+    <rect x="21" y="13.6" width="6" height="3.2" rx="1" fill="#b89448"/>
+    <path d="M22.2 16.8h3.6v2.6l2.6 2.4c.9.9 1.4 2 1.4 3.2v6.4c0 1.9-1.5 3.4-3.4 3.4h-5.2c-1.9 0-3.4-1.5-3.4-3.4v-6.4c0-1.2.5-2.3 1.4-3.2l2.6-2.4z" fill="#b89448"/>
+  </g>
+</svg>
