@@ -356,13 +356,20 @@ function brandSlug(brandEn) {
     .replace(/[\u0600-\u06FF]/g, (ch) => "u" + ch.charCodeAt(0).toString(16)) || "brand";
 }
 
-function sitemap() {
-  const urls = [
+/* خريطة الموقع بقت فهرس: ملف صغير لكل 250 رابط.
+   جوجل سيرش كونسول كان بيرجّع "Sitemap could not be read" على ملف واحد فيه 1016 رابط. */
+const SITEMAP_CHUNK = 250;
+
+function sitemapUrls() {
+  return [
     { loc: SITE + "/", priority: "1.0" },
     { loc: SITE + "/all.html", priority: "0.8" }
   ].concat(
     PERFUMES.map((p) => ({ loc: SITE + "/p/" + p.id + ".html", priority: "0.6" }))
   ).concat(noteUrls()).concat(collectionUrls()).concat(brandUrls());
+}
+
+function urlsetXml(urls) {
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -374,6 +381,36 @@ function sitemap() {
       .join("\n") +
     "\n</urlset>\n"
   );
+}
+
+function writeSitemaps() {
+  const urls = sitemapUrls();
+  const chunks = [];
+  for (let i = 0; i < urls.length; i += SITEMAP_CHUNK) chunks.push(urls.slice(i, i + SITEMAP_CHUNK));
+
+  // لو العدد قل، امسح ملفات sitemap-N القديمة اللي بقت بره الفهرس
+  fs.readdirSync(ROOT).forEach((f) => {
+    const m = /^sitemap-(\d+)\.xml$/.exec(f);
+    if (m && Number(m[1]) > chunks.length) fs.unlinkSync(path.join(ROOT, f));
+  });
+
+  const entries = [];
+  chunks.forEach((chunk, i) => {
+    const name = "sitemap-" + (i + 1) + ".xml";
+    fs.writeFileSync(path.join(ROOT, name), urlsetXml(chunk), "utf8");
+    entries.push("  <sitemap><loc>" + SITE + "/" + name + "</loc><lastmod>" + TODAY + "</lastmod></sitemap>");
+  });
+
+  fs.writeFileSync(
+    path.join(ROOT, "sitemap.xml"),
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      entries.join("\n") +
+      "\n</sitemapindex>\n",
+    "utf8"
+  );
+
+  return { urls: urls.length, sizes: chunks.map((c) => c.length) };
 }
 
 const robots = `# قارورة Qaroura
@@ -451,10 +488,10 @@ function main() {
   });
   fs.writeFileSync(path.join(dir, "seo.css"), CSS.trim() + "\n", "utf8");
   fs.writeFileSync(path.join(ROOT, "all.html"), allHtml(), "utf8");
-  fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap(), "utf8");
+  const sm = writeSitemaps();
   fs.writeFileSync(path.join(ROOT, "robots.txt"), robots, "utf8");
   writeHomeJsonLd();
-  console.log("pages:", count, "sitemap urls:", count + 2, "date:", TODAY);
+  console.log("pages:", count, "sitemap urls:", sm.urls, "files:", sm.sizes.join("+"), "date:", TODAY);
 }
 
 main();
