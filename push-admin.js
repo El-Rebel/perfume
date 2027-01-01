@@ -51,6 +51,7 @@
     el.style.display = on ? "" : "none";
     var sep = document.getElementById("qarouraBroadcastSep");
     if (sep) sep.style.display = on ? "" : "none";
+    document.dispatchEvent(new CustomEvent("qaroura-owner", { detail: { on: on } }));
   }
 
   function note(text) {

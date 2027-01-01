@@ -603,7 +603,11 @@
       mineBtn.addEventListener("click", openMine);
       actions.insertBefore(mineBtn, actions.firstChild);
     }
-    mineBtn.hidden = watchCount() === 0 && !mineBtn.getAttribute("data-server");
+    /* صاحب الموقع عنده زرار «إشعار عام» في نفس السطر، والجرس بيفتح نفس الشاشة،
+       فبنشيل «متابعاتي» عشان الشريط يفضل سطر واحد */
+    var ownerBtn = document.getElementById("qarouraBroadcastBtn");
+    var ownerOn = !!ownerBtn && ownerBtn.style.display !== "none";
+    mineBtn.hidden = ownerOn || (watchCount() === 0 && !mineBtn.getAttribute("data-server"));
   }
 
   function ensureDialog() {
@@ -878,6 +882,10 @@
     },
     true
   );
+
+  document.addEventListener("qaroura-owner", function () {
+    syncTopLink();
+  });
 
   document.addEventListener("perfume-open", function (e) {
     if (e.detail && e.detail.id) lastId = e.detail.id;
