@@ -22,8 +22,19 @@
   var btn = null;
   var busy = false;
 
+  function ensureStyle() {
+    if (document.getElementById("qarouraOwnerStyle")) return;
+    var st = document.createElement("style");
+    st.id = "qarouraOwnerStyle";
+    st.textContent =
+      ".topbar-actions.qaroura-owner{column-gap:4px !important}" +
+      "#qarouraBroadcastBtn{font-size:11.5px;letter-spacing:-.1px}";
+    document.head.appendChild(st);
+  }
+
   function ensureButton() {
     if (btn) return btn;
+    ensureStyle();
     var actions = document.querySelector(".topbar-actions");
     if (!actions) return null;
     btn = document.createElement("button");
@@ -42,6 +53,8 @@
     var el = on ? ensureButton() : btn;
     if (!el) return;
     el.style.display = on ? "" : "none";
+    var actions = document.querySelector(".topbar-actions");
+    if (actions) actions.classList.toggle("qaroura-owner", !!on);
     document.dispatchEvent(new CustomEvent("qaroura-owner", { detail: { on: on } }));
   }
 
