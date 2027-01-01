@@ -232,6 +232,9 @@
   /* كل الطلبات بتتشارك نفس المحاولة: من غير كده ممكن يتعمل اشتراكين
      لنفس الجهاز لو اتنين ندوا subscribe في نفس اللحظة. */
   function ensureSubscription(askPermission, allowCreate) {
+    /* مسار القراءة بس مبيتخزّنش: لو اتخزن، أول دوسة بتحصل على "مفيش اشتراك"
+       من غير ما تحاول تعمل واحد. */
+    if (allowCreate === false) return doEnsureSubscription(false, false);
     if (subPromise) return subPromise;
     subPromise = doEnsureSubscription(askPermission, allowCreate).then(
       function (sub) {
