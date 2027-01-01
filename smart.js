@@ -350,6 +350,23 @@
     return out.filter(function (h) { return h.score >= 0.62; }).slice(0, limit || 5);
   }
 
+  /* من نص طويل (تاج سعر مثلاً) بنجرّب كل سطر وكل شقين ورا بعض،
+     وناخد أحسن مطابقة — لأن النص فيه كلام كتير مش اسم عطر. */
+  function bestFromText(text, limit) {
+    var raw = String(text || "");
+    var lines = raw.split(/[\n\r]+/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var chunks = lines.slice();
+    var words = raw.replace(/[^\w\u0600-\u06FF ]+/g, " ").split(/\s+/).filter(Boolean);
+    for (var i = 0; i < words.length - 1; i++) chunks.push(words[i] + " " + words[i + 1]);
+    for (var j = 0; j < words.length - 2; j++) chunks.push(words[j] + " " + words[j + 1] + " " + words[j + 2]);
+    var best = [];
+    for (var k = 0; k < chunks.length; k++) {
+      var hits = matchPerfumes(chunks[k], 2);
+      if (hits.length && (!best.length || hits[0].score > best[0].score)) best = hits;
+    }
+    return best.slice(0, limit || 3);
+  }
+
   function rankMatches(list) {
     var hits = (list || []).map(function (m) { return { p: m.p, score: Number(m.score) || 0 }; });
     return rank(hits);
@@ -675,6 +692,7 @@
     parse: parse,
     matchPerfumes: matchPerfumes,
     rankMatches: rankMatches,
+    bestFromText: bestFromText,
     isAmbiguous: isAmbiguous,
     priceFromText: function (text) { return findPrice(text); },
     skeleton: skeleton,
