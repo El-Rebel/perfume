@@ -150,7 +150,9 @@ check("second run sends nothing", received.length === 0);
 // 7) إلغاء المتابعة
 r = await call("/unsubscribe", { endpoint: ENDPOINT, id: "le-male-elixir" });
 j = await r.json();
-check("unsubscribe clears", j.ok === true && j.watching === 0 && ![...env.WATCH_KV._m.keys()].some(k=>k.startsWith("s:")), JSON.stringify({ j, keys: [...env.WATCH_KV._m.keys()] }));
+const devKey = [...env.WATCH_KV._m.keys()].find((k) => k.startsWith("s:"));
+const devRec = devKey ? JSON.parse(await env.WATCH_KV.get(devKey)) : null;
+check("unsubscribe clears the watch but keeps the device on", j.ok === true && j.watching === 0 && !!devRec && Object.keys(devRec.watches).length === 0 && devRec.on === true, JSON.stringify({ j, keys: [...env.WATCH_KV._m.keys()] }));
 
 // 8) اشتراك غلط
 r = await call("/subscribe", { subscription: { endpoint: "http://nope", keys: {} }, perfume: { id: "x" } });
@@ -159,6 +161,24 @@ check("bad subscription rejected", r.status === 400);
 // 9) endpoint مش متابع
 r = await call("/test", { endpoint: "https://push.example.test/unknown" });
 check("unknown device test rejected", r.status === 404);
+
+
+// 10) جهاز بيتفعّل لوحده من غير متابعة عطر
+r = await call("/device", { subscription: sub });
+j = await r.json();
+check("device can be switched on alone", j.ok === true && j.on === true && j.watching === 0, JSON.stringify(j));
+r = await call("/list?endpoint=" + encodeURIComponent(ENDPOINT), null, "GET");
+j = await r.json();
+check("device on with nothing followed still exists on the server", j.ok && j.watches.length === 0 && [...env.WATCH_KV._m.keys()].some((k) => k.startsWith("s:")));
+
+// 11) تسجيل محاولة فاشلة
+r = await call("/subscribe-fail", { reason: "no_permission", id: "le-male-elixir", ua: "test-ua" });
+check("failed subscribe is recorded", r.status === 200 && /no_permission/.test((await env.WATCH_KV.get("meta:attempts")) || ""));
+
+// 12) إطفاء الجهاز بيشيله خالص
+r = await call("/device/off", { endpoint: ENDPOINT });
+j = await r.json();
+check("device off removes the record", j.ok === true && ![...env.WATCH_KV._m.keys()].some((k) => k.startsWith("s:")));
 
 console.log(failures ? "\n" + failures + " FAILED" : "\nALL PASS");
 process.exit(failures ? 1 : 0);

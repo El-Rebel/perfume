@@ -297,6 +297,46 @@ async function countDevices(env) {
  * المسارات
  * ------------------------------------------------------------------ */
 
+async function recordAttempt(env, entry) {
+  try {
+    const raw = await env.WATCH_KV.get("meta:attempts");
+    let list = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(list)) list = [];
+    list.unshift(entry);
+    if (list.length > 60) list = list.slice(0, 60);
+    await env.WATCH_KV.put("meta:attempts", JSON.stringify(list));
+  } catch (e) {
+    /* التسجيل مش حرج: لو فشل بنكمّل عادي */
+  }
+}
+
+async function handleSubscribeFail(req, env, origin) {
+  let body = {};
+  try { body = await req.json(); } catch (e) { body = {}; }
+  await recordAttempt(env, {
+    at: Date.now(),
+    kind: "fail",
+    reason: String((body && body.reason) || "unknown").slice(0, 40),
+    id: String((body && body.id) || "").slice(0, 80),
+    ua: String((body && body.ua) || "").slice(0, 120)
+  });
+  return json({ ok: true }, 200, origin);
+}
+
+async function handleStats(req, env, origin) {
+  const key = req.headers.get("x-cron-key") || "";
+  const allowed = (env.CRON_KEY && key === env.CRON_KEY) || (await sessionOk(req, env));
+  if (!allowed) return json({ ok: false, error: "forbidden" }, 403, origin);
+  let attempts = [];
+  try { attempts = JSON.parse((await env.WATCH_KV.get("meta:attempts")) || "[]"); } catch (e) { attempts = []; }
+  let lastRun = null;
+  try { lastRun = JSON.parse((await env.WATCH_KV.get("meta:lastrun")) || "null"); } catch (e) { lastRun = null; }
+  let lastBroadcast = null;
+  try { lastBroadcast = JSON.parse((await env.WATCH_KV.get("meta:broadcast")) || "null"); } catch (e) { lastBroadcast = null; }
+  const counts = await broadcastStats(env);
+  return json({ ok: true, devices: counts.devices, attempts, lastRun, lastBroadcast }, 200, origin);
+}
+
 async function handleSubscribe(req, env, origin) {
   let body;
   try { body = await req.json(); } catch (e) { return json({ ok: false, error: "bad_json" }, 400, origin); }
@@ -306,13 +346,17 @@ async function handleSubscribe(req, env, origin) {
     return json({ ok: false, error: "bad_subscription" }, 400, origin);
   }
   if (!validEndpoint(sub.endpoint)) return json({ ok: false, error: "bad_endpoint" }, 400, origin);
-  if (!perfume || !perfume.id) return json({ ok: false, error: "bad_perfume" }, 400, origin);
+  if (!perfume || !perfume.id) {
+    await recordAttempt(env, { at: Date.now(), kind: "rejected", error: "bad_perfume" });
+    return json({ ok: false, error: "bad_perfume" }, 400, origin);
+  }
 
   const { key, rec } = await readDevice(env, sub.endpoint);
   const now = Date.now();
   const device = rec || { endpoint: sub.endpoint, p256dh: sub.keys.p256dh, auth: sub.keys.auth, watches: {}, created: now, last: now };
   device.p256dh = sub.keys.p256dh;
   device.auth = sub.keys.auth;
+  device.on = true;
   device.last = now;
   device.watches = device.watches || {};
   if (!device.watches[perfume.id] && Object.keys(device.watches).length >= MAX_WATCHES_PER_DEVICE) {
@@ -324,7 +368,42 @@ async function handleSubscribe(req, env, origin) {
     at: now
   };
   await writeDevice(env, key, device);
-  return json({ ok: true, id: perfume.id, watching: Object.keys(device.watches).length }, 200, origin);
+  const total = Object.keys(device.watches).length;
+  await recordAttempt(env, { at: now, kind: "ok", id: perfume.id, n: total });
+  return json({ ok: true, id: perfume.id, watching: total }, 200, origin);
+}
+
+async function handleDevice(req, env, origin) {
+  let body;
+  try { body = await req.json(); } catch (e) { return json({ ok: false, error: "bad_json" }, 400, origin); }
+  const sub = body && body.subscription;
+  if (!sub || !sub.endpoint || !sub.keys || !sub.keys.p256dh || !sub.keys.auth) {
+    await recordAttempt(env, { at: Date.now(), kind: "rejected", error: "bad_device" });
+    return json({ ok: false, error: "bad_subscription" }, 400, origin);
+  }
+  if (!validEndpoint(sub.endpoint)) return json({ ok: false, error: "bad_endpoint" }, 400, origin);
+  const { key, rec } = await readDevice(env, sub.endpoint);
+  const now = Date.now();
+  const device = rec || { endpoint: sub.endpoint, watches: {}, created: now };
+  device.p256dh = sub.keys.p256dh;
+  device.auth = sub.keys.auth;
+  device.watches = device.watches || {};
+  device.on = true;
+  device.last = now;
+  await writeDevice(env, key, device);
+  await recordAttempt(env, { at: now, kind: "device_on", n: Object.keys(device.watches).length });
+  return json({ ok: true, on: true, watching: Object.keys(device.watches).length }, 200, origin);
+}
+
+async function handleDeviceOff(req, env, origin) {
+  let body;
+  try { body = await req.json(); } catch (e) { return json({ ok: false, error: "bad_json" }, 400, origin); }
+  const endpoint = body && body.endpoint;
+  if (!endpoint) return json({ ok: false, error: "bad_endpoint" }, 400, origin);
+  const { key, rec } = await readDevice(env, endpoint);
+  if (rec) await env.WATCH_KV.delete(key);
+  await recordAttempt(env, { at: Date.now(), kind: "device_off" });
+  return json({ ok: true, on: false }, 200, origin);
 }
 
 async function handleUnsubscribe(req, env, origin) {
@@ -337,7 +416,7 @@ async function handleUnsubscribe(req, env, origin) {
   if (!rec) return json({ ok: true, watching: 0 }, 200, origin);
   if (id && rec.watches && rec.watches[id]) {
     delete rec.watches[id];
-    if (Object.keys(rec.watches).length === 0) await env.WATCH_KV.delete(key);
+    if (Object.keys(rec.watches).length === 0 && rec.on !== true) await env.WATCH_KV.delete(key);
     else await writeDevice(env, key, rec);
   }
   return json({ ok: true, watching: rec.watches ? Object.keys(rec.watches).length : 0 }, 200, origin);
@@ -383,9 +462,18 @@ async function handleHealth(env, origin) {
     kv: typeof env.WATCH_KV !== "undefined",
     devices: counts.devices,
     watches: counts.watches,
+    routes: ["/subscribe", "/unsubscribe", "/device", "/device/off", "/list", "/test", "/subscribe-fail", "/stats", "/health", "/broadcast", "/probe"],
     catalogUpdated: priceCache.updated,
     catalogCount: priceCache.count,
-    lastRun: lastrun ? JSON.parse(lastrun) : null
+    lastRun: lastrun ? JSON.parse(lastrun) : null,
+    attemptsLogged: await (async function () {
+      try {
+        const a = JSON.parse((await env.WATCH_KV.get("meta:attempts")) || "[]");
+        return Array.isArray(a) ? a.length : 0;
+      } catch (e) {
+        return 0;
+      }
+    })()
   }, 200, origin);
 }
 
@@ -816,7 +904,11 @@ async function handleRequest(req, env) {
   }
   if (url.pathname === "/list" && req.method === "GET") return handleList(url, env, origin);
   if (url.pathname === "/subscribe" && req.method === "POST") return handleSubscribe(req, env, origin);
+  if (url.pathname === "/subscribe-fail" && req.method === "POST") return handleSubscribeFail(req, env, origin);
+  if (url.pathname === "/stats" && req.method === "GET") return handleStats(req, env, origin);
   if (url.pathname === "/unsubscribe" && req.method === "POST") return handleUnsubscribe(req, env, origin);
+  if (url.pathname === "/device" && req.method === "POST") return handleDevice(req, env, origin);
+  if (url.pathname === "/device/off" && req.method === "POST") return handleDeviceOff(req, env, origin);
   if (url.pathname === "/test" && req.method === "POST") return handleTest(req, env, origin);
 
   if (url.pathname === "/run" && req.method === "POST") {

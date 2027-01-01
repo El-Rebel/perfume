@@ -6,6 +6,7 @@
 (function () {
   var KEY = "qaroura.priceWatch.v1";
   var SERVER_KEY = "qaroura.priceWatch.server.v1";
+  var DEVICE_KEY = "qaroura.push.device.v1";
   var OFF_KEY = "qaroura.priceWatch.off.v1";
   var OFF_TTL = 10 * 60 * 1000;
   var MONTHS = [
@@ -206,11 +207,31 @@
       });
   }
 
+  /* بنقول للسيرفر إن جهاز حاول ومقدرش، عشان الفشل يبان بعدين بدل ما يختفي */
+  function reportFail(reason, id) {
+    if (!pushConfigured()) return;
+    try {
+      fetch(PUSH.endpoint + "/subscribe-fail", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          reason: String(reason || "unknown"),
+          id: id || "",
+          ua: (navigator.userAgent || "").slice(0, 120)
+        })
+      }).catch(function () {});
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
   function subscribeOnServer(p, askPermission) {
     return ensureSubscription(askPermission).then(function (sub) {
       if (!sub) {
         var granted = "Notification" in window && Notification.permission === "granted";
-        return { ok: false, reason: granted ? "subscribe_failed" : "no_permission" };
+        var why = granted ? "subscribe_failed" : "no_permission";
+        reportFail(why, p && p.id);
+        return { ok: false, reason: why };
       }
       return api("/subscribe", {
         subscription: sub.toJSON(),
@@ -259,6 +280,12 @@
     ".pw-mine-meta{font-size:11.5px;color:var(--muted-light);line-height:1.6}",
     ".pw-mine-off{border:1px solid var(--border);background:#fff;color:#8a2020;font-family:inherit;font-size:11px;height:30px;padding:0 11px;border-radius:999px;cursor:pointer;flex:0 0 auto}",
     ".pw-mine-empty{padding:22px 12px;text-align:center;font-size:12.5px;color:var(--muted-light);line-height:1.9}",
+    ".pw-device{display:flex;align-items:center;gap:12px;margin:4px 8px 12px;padding:12px;border-radius:14px;background:#f6efdf;border:1px solid #e8dcc4}",
+    ".pw-device.is-on{background:#eef5ea;border-color:#cbe3cb}",
+    ".pw-device-txt{flex:1;min-width:0}",
+    ".pw-device-txt b{display:block;font-size:13px}",
+    ".pw-device-txt span{font-size:11.5px;color:var(--muted-light);line-height:1.7}",
+    ".pw-device button{border:1px solid var(--border);background:#fff;color:var(--espresso);font-family:inherit;font-size:11.5px;height:32px;padding:0 14px;border-radius:999px;cursor:pointer;flex:0 0 auto}",
     ".pw-mine-note{margin:0 8px 10px;padding:9px 11px;border-radius:10px;background:#f6efdf;border:1px solid #e8dcc4;font-size:11.5px;color:#5b4a3a;line-height:1.7}"
   ].join("\n");
 
@@ -403,6 +430,125 @@
    * ------------------------------------------------------------------ */
 
   var mineBtn = null;
+  var bellBtn = null;
+
+  function deviceOn() {
+    try {
+      return !!(JSON.parse(localStorage.getItem(DEVICE_KEY) || "{}") || {}).on;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setDeviceOn(on) {
+    try {
+      localStorage.setItem(DEVICE_KEY, JSON.stringify({ on: !!on, at: Date.now() }));
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function clearServerMarks() {
+    try {
+      localStorage.removeItem(SERVER_KEY);
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function enableDevice(askPermission) {
+    return ensureSubscription(askPermission).then(function (sub) {
+      if (!sub) {
+        var granted = "Notification" in window && Notification.permission === "granted";
+        var why = granted ? "subscribe_failed" : "no_permission";
+        reportFail(why, p && p.id);
+        return { ok: false, reason: why };
+      }
+      return api("/device", { subscription: sub.toJSON() }).then(function (res) {
+        if (res && res.ok) {
+          setDeviceOn(true);
+          return { ok: true };
+        }
+        return { ok: false, reason: "server" };
+      });
+    });
+  }
+
+  function disableDevice() {
+    return ensureSubscription(false).then(function (sub) {
+      var ep = sub ? sub.endpoint : null;
+      var done = ep ? api("/device/off", { endpoint: ep }) : Promise.resolve(null);
+      return done.then(function () {
+        setDeviceOn(false);
+        clearServerMarks();
+        if (sub && sub.unsubscribe) {
+          try {
+            sub.unsubscribe();
+          } catch (e) {
+            /* ignore */
+          }
+        }
+        return { ok: true };
+      });
+    });
+  }
+
+  function syncBell() {
+    var actions = document.querySelector(".topbar-actions");
+    if (!actions) return;
+    if (!bellBtn) {
+      bellBtn = document.createElement("button");
+      bellBtn.type = "button";
+      bellBtn.id = "pwBellBtn";
+      bellBtn.className = "topbar-link";
+      bellBtn.addEventListener("click", onBellClick);
+      actions.insertBefore(bellBtn, actions.firstChild);
+    }
+    var on = deviceOn();
+    bellBtn.textContent = on ? "إشعارات ✓" : "إشعارات";
+    bellBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    bellBtn.title = on ? "الإشعارات شغالة على الجهاز ده" : "شغّل إشعارات الأسعار على الجهاز ده";
+  }
+
+  function onBellClick() {
+    if (busy) return;
+    if (deviceOn()) {
+      openMine();
+      return;
+    }
+    busy = true;
+    if ("Notification" in window && Notification.permission === "default") {
+      try {
+        pendingPermission = Notification.requestPermission();
+      } catch (e) {
+        pendingPermission = null;
+      }
+    }
+    enableDevice(true).then(function (res) {
+      busy = false;
+      syncBell();
+      if (res.ok) {
+        banner("<div><b>الإشعارات شغالة</b></div><div>هيوصلك إشعار على الموبايل بأي جديد في الموقع.</div>");
+      } else if (res.reason === "no_permission") {
+        banner("<div><b>الإشعارات مقفولة</b></div><div>من إعدادات المتصفح اسمح للموقع بالإشعارات وجرّب تاني.</div>");
+      } else {
+        banner("<div><b>مش قادر أشغّل الإشعارات دلوقتي</b></div><div>جرّب تاني بعد شوية.</div>");
+      }
+    });
+  }
+
+  /* لو الإشعارات مسموحة وعندنا اشتراك، بنتأكد إن السيرفر عارف الجهاز */
+  function syncDevice() {
+    if (!pushSupported()) return;
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    ensureSubscription(false).then(function (sub) {
+      if (!sub) return;
+      if (!deviceOn()) setDeviceOn(true);
+      api("/device", { subscription: sub.toJSON() });
+      syncBell();
+    });
+  }
+
 
   function watchCount() {
     return Object.keys(read()).length;
@@ -493,6 +639,31 @@
     });
   }
 
+  function bindDeviceCard(list) {
+    var b = list.querySelector("[data-pw-device]");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      if (busy) return;
+      busy = true;
+      b.disabled = true;
+      var turningOn = b.getAttribute("data-pw-device") === "on";
+      var job = turningOn ? enableDevice(true) : disableDevice();
+      job.then(function (res) {
+        busy = false;
+        syncBell();
+        syncTopLink();
+        openMine();
+        if (turningOn && res && !res.ok) {
+          banner(
+            res.reason === "no_permission"
+              ? "<div><b>الإشعارات مقفولة</b></div><div>من إعدادات المتصفح اسمح للموقع بالإشعارات وجرّب تاني.</div>"
+              : "<div><b>مش قادر أشغّل الإشعارات دلوقتي</b></div><div>جرّب تاني بعد شوية.</div>"
+          );
+        }
+      });
+    });
+  }
+
   function renderMine(list, server) {
     var local = read();
     var rows = [];
@@ -516,13 +687,29 @@
     mineBtn.setAttribute("data-server", server && server.length ? "1" : "");
     mineBtn.hidden = rows.length === 0;
 
+    var devOn = deviceOn();
+    var card =
+      '<div class="pw-device' + (devOn ? " is-on" : "") + '">' +
+      '<div class="pw-device-txt"><b>الإشعارات على الجهاز ده</b><span>' +
+      (devOn ? "شغالة — هيوصلك إشعار بأي جديد" : "مقفولة — مش هيوصلك أي إشعار") +
+      "</span></div>" +
+      '<button type="button" data-pw-device="' + (devOn ? "off" : "on") + '">' +
+      (devOn ? "إيقاف" : "تشغيل") +
+      "</button></div>";
+
     if (!rows.length) {
       list.innerHTML =
-        '<div class="pw-mine-empty">مفيش عطور متابعة لسه.<br>افتح أي عطر ودوس «بلّغني لو السعر اتغير».</div>';
+        card +
+        '<div class="pw-mine-empty">' +
+        (devOn
+          ? "مفيش عطور متابعة لسه.<br>افتح أي عطر ودوس «بلّغني لو السعر اتغير»."
+          : "مفيش عطور متابعة لسه.<br>شغّل الإشعارات فوق، وبعدها افتح أي عطر ودوس «بلّغني لو السعر اتغير».") +
+        "</div>";
+      bindDeviceCard(list);
       return;
     }
 
-    var html = "";
+    var html = card;
     if (!server) {
       html +=
         '<div class="pw-mine-note">الإشعارات مش متفعّلة على الجهاز ده، فالمتابعة شغالة هنا بس: بنقارن السعر كل مرة تفتح الصفحة.</div>';
@@ -546,6 +733,7 @@
         "</div>";
     });
     list.innerHTML = html;
+    bindDeviceCard(list);
 
     Array.prototype.forEach.call(list.querySelectorAll("[data-pw-open]"), function (el) {
       el.addEventListener("click", function () {
@@ -661,6 +849,8 @@
   function start() {
     injectCss();
     syncTopLink();
+    syncBell();
+    syncDevice();
     syncFromServer();
     watch();
     checkChanges();
