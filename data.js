@@ -35259,6 +35259,125 @@ window.PERFUMES = [
   ],
   "description": "Hawas La Mer من رصاصي — النوتات مش منشورة من البراند، والسعر من متجر مصري.",
   "srcImg": "https://cdn.shopify.com/s/files/1/0988/3064/7585/files/IMG-9542.png?v=1786833361"
+ },
+ {
+  "id": "ted-lapidus-pour-homme",
+  "name": "Ted Lapidus Pour Homme",
+  "brand": "تيد لابيدوس",
+  "brandEn": "Ted Lapidus",
+  "category": "men",
+  "familyLine": "",
+  "family": "فوجيري خشبي",
+  "concentration": "EDT",
+  "image": "assets/ted-lapidus-pour-homme.jpg",
+  "price": 1010,
+  "sizeMl": 100,
+  "priceVerified": true,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [
+   "ربيعي",
+   "صيفي"
+  ],
+  "notes": [
+   "لافندر",
+   "ليمون",
+   "برغموت",
+   "نعناع",
+   "ياسمين",
+   "خشب الأرز",
+   "فلفل",
+   "خشب الصندل",
+   "طحلب البلوط",
+   "مسك",
+   "عنبر"
+  ],
+  "pyramid": {
+   "top": [
+    "لافندر",
+    "ليمون",
+    "برغموت",
+    "نعناع"
+   ],
+   "heart": [
+    "ياسمين",
+    "خشب الأرز",
+    "فلفل"
+   ],
+   "base": [
+    "خشب الصندل",
+    "طحلب البلوط",
+    "مسك",
+    "عنبر"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لابيدوس",
+   "لابيدوس بور هوم",
+   "Lapidus Pour Homme",
+   "تيد لابيدوس"
+  ],
+  "description": "عطر رجالي كلاسيكي فوجيري حار: يفتح باللافندر والليمون والبرغموت والنعناع، قلبه ياسمين وخشب الأرز وفلفل، وقاعدته خشب الصندل والطحلب والمسك والعنبر. السعر من متجر مصري (١٠٠ مل EDT)."
+ },
+ {
+  "id": "lattafa-ana-abiyedh-white",
+  "name": "Ana Abiyedh White",
+  "brand": "لطافة",
+  "brandEn": "Lattafa",
+  "category": "unisex",
+  "familyLine": "",
+  "family": "حمضيات ومسك",
+  "concentration": "EDP",
+  "image": "assets/ana-abiyedh-white.jpg",
+  "price": null,
+  "sizeMl": 60,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": false,
+  "year": null,
+  "seasons": [
+   "ربيعي",
+   "صيفي",
+   "طول السنة"
+  ],
+  "notes": [
+   "برتقال",
+   "برغموت",
+   "كمثرى",
+   "فانيلا",
+   "مسك",
+   "عنبر"
+  ],
+  "pyramid": {
+   "top": [
+    "برتقال",
+    "برغموت"
+   ],
+   "heart": [
+    "كمثرى",
+    "فانيلا"
+   ],
+   "base": [
+    "مسك",
+    "عنبر"
+   ]
+  },
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "أنا أبيض",
+   "أنا الأبيض",
+   "انا ابيض",
+   "I Am White",
+   "Ana Abiyedh"
+  ],
+  "officialUrl": "https://lattafa.com/ar/product/%D8%A3%D9%86%D8%A7-%D8%A3%D8%A8%D9%8A%D8%B6/",
+  "description": "أنا أبيض من لطافة (٦٠ مل EDP) — يفتح بالبرتقال والبرغموت، قلبه كمثرى وفانيلا، وقاعدته مسك وعنبر جاف. النوتات من صفحة البراند نفسها."
  }
 ];
 
