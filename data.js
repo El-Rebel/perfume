@@ -35393,7 +35393,7 @@ window.PERFUMES = [
   "sizeMl": null,
   "priceVerified": false,
   "inEgypt": true,
-  "isEgyptian": true,
+  "isEgyptian": false,
   "year": null,
   "seasons": [],
   "notes": [],
