@@ -161,7 +161,7 @@
     sec.id = "wxCard";
     sec.className = "wx-card";
     sec.innerHTML =
-      '<div class="wx-head"><strong>جو النهاردة في ' + esc(CITY) + "</strong><span>من Open-Meteo · بيتحدث كل نص ساعة</span></div>" +
+      '<div class="wx-head"><strong>جو النهاردة في ' + esc(CITY) + "</strong><span>من Open-Meteo</span></div>" +
       '<p class="wx-now"><span class="wx-temp">' + fmt(t) + "°</span><span>" + esc(weatherText(data.code)) +
       " · رطوبة " + fmt(data.humidity) + "% · جو " + esc(rule.label) + " — العطور دي تناسبه:</span></p>" +
       '<div class="wx-list">' +

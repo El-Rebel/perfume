@@ -230,9 +230,18 @@
           var dx = arcHover.px - cx;
           var dy = arcHover.py - cy;
           var dist = Math.sqrt(dx * dx + dy * dy);
+          var f = 0;
           if (dist < radius) {
-            var f = 1 - dist / radius;
+            f = 1 - dist / radius;
             f = f * f * (3 - 2 * f);
+          }
+          /* كل القوس بيتفاعل مع المؤشر، مش اللي جنبه بس:
+             اللي بعيد بياخد حركة أهدى بدل ما يفضل ساكن خالص */
+          var span = Math.max(1, box.width * 0.62);
+          var t = Math.min(1, Math.abs(dx) / span);
+          var far = Math.pow(1 - t, 1.6) * 0.42;
+          if (far > f) f = far;
+          if (f > 0) {
             f *= it.depth;
             ty = -9 * f;
             tx = (dx / radius) * 6 * f;

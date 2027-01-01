@@ -1,5 +1,5 @@
 /*!
- * باجيرا — مساعد العطور بتاع قارورة.
+ * BAGIRA — مساعد العطور بتاع قارورة.
  *
  * دائرة صغيرة على جنب الصفحة، بتفتح شات جوه الصفحة نفسها (مش مودال فوق المحتوى).
  * كل إجابة بتيجي من كتالوج الموقع نفسه: أسعار حقيقية، نوتات حقيقية، وميرور
@@ -43,7 +43,7 @@
    * الإجابات
    * ------------------------------------------------------------------ */
   var OFFTOPIC = [
-    "أنا باجيرا، شغلي العطور بس 🧴 اسألني عن عطر، سعر، نوتات، أو بديل أرخص.",
+    "أنا BAGIRA، شغلي العطور بس. اسألني عن عطر، سعر، نوتات، أو بديل أرخص.",
     "ده برّه شغلي. أنا هنا للعطور اللي في كتالوج قارورة.",
     "معرفش أجاوب في الموضوع ده — بس لو عندك سؤال عن عطر أنا موجود."
   ];
@@ -185,7 +185,7 @@
 
     /* ترحيب */
     if (/^(هاي|هلا|سلام|السلام|ازيك|إزيك|صباح|مساء|hello|hi)\b/i.test(text) || text.length <= 3) {
-      return { text: "أهلًا، أنا **باجيرا**، مساعد العطور في قارورة. اسألني مثلًا:\n• «بكام Sauvage Eau de Parfum؟»\n• «عطور دخانية تحت ١٠٠٠»\n• «بديل أرخص لـ Le Male»" };
+      return { text: "أهلًا، أنا **BAGIRA**، مساعد العطور في قارورة. اسألني مثلًا:\n• «بكام Sauvage Eau de Parfum؟»\n• «عطور دخانية تحت 1000»\n• «بديل أرخص لـ Le Male»" };
     }
 
     var clean = cleanQuery(text);
@@ -251,30 +251,55 @@
       return { text: OFFTOPIC[Math.floor(Math.random() * OFFTOPIC.length)] };
     }
     return {
-      text: notFound("أنا باجيرا وبعرف الكتالوج اللي في الموقع بس — مفيش عندي معلومة برّه كده.")
+      text: notFound("أنا BAGIRA وبعرف الكتالوج اللي في الموقع بس — مفيش عندي معلومة برّه كده.")
     };
   }
 
   /* ------------------------------------------------------------------ *
    * الواجهة
    * ------------------------------------------------------------------ */
+  /* أيقونة BAGIRA — SVG داخلي عشان تفضل حادة على أي مقاس وشاشة رتينا */
+  function iconSvg() {
+    return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
+      '<circle cx="50" cy="50" r="50" fill="#F4EDE4"/>' +
+      '<circle cx="50" cy="50" r="33" fill="none" stroke="#B08D57" stroke-width="5.9"/>' +
+      '<text x="50" y="63.5" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="38" font-weight="700" fill="#2A1D17">B</text>' +
+      '<line x1="71" y1="22" x2="71" y2="18" stroke="#2A1D17" stroke-width="1.9" stroke-linecap="round"/>' +
+      '<circle cx="71" cy="29" r="6.7" fill="#2A1D17"/>' +
+      '<circle cx="68.7" cy="27.9" r="1.5" fill="#E8C87E"/>' +
+      '<circle cx="73.3" cy="27.9" r="1.5" fill="#E8C87E"/>' +
+      '</svg>';
+  }
+
   function css() {
     if (document.getElementById("bagiraCss")) return;
     var s = document.createElement("style");
     s.id = "bagiraCss";
     s.textContent = [
-      ".bagira-fab{position:fixed;left:16px;bottom:96px;z-index:55;width:56px;height:56px;border-radius:50%;border:none;background:var(--gold,#b08d57);color:#fff;font:600 15px/1 var(--font-serif,serif);box-shadow:0 12px 28px rgba(36,25,20,.28);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}",
-      ".bagira-fab:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(36,25,20,.32)}",
+      ".bagira-fab{position:fixed;left:16px;bottom:96px;z-index:55;width:56px;height:56px;border-radius:50%;border:none;background:none;padding:0;cursor:pointer;display:block;transition:transform .2s cubic-bezier(.22,1,.36,1)}",
+      ".bagira-fab svg{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 12px 28px rgba(36,25,20,.28)}",
+      ".bagira-fab:hover{transform:translateY(-2px)}",
+      ".bagira-fab:hover svg{box-shadow:0 16px 34px rgba(36,25,20,.32)}",
       ".bagira-fab:focus-visible{outline:2px solid var(--espresso,#3b2d26);outline-offset:3px}",
       ".bagira-panel{position:fixed;left:16px;bottom:96px;z-index:56;width:min(360px,calc(100vw - 24px));height:min(520px,calc(100vh - 140px));background:#fff;border:1px solid var(--border,#e7ded6);border-radius:18px;box-shadow:0 24px 60px rgba(36,25,20,.22);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom left;animation:bagira-in .22s cubic-bezier(.22,1,.36,1) both}",
       ".bagira-panel[hidden]{display:none}",
       "@keyframes bagira-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}",
       ".bagira-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border,#e7ded6);background:var(--surface,#f4efec)}",
-      ".bagira-ava{width:30px;height:30px;border-radius:50%;background:var(--gold,#b08d57);color:#fff;display:flex;align-items:center;justify-content:center;font:600 13px/1 var(--font-serif,serif)}",
+      ".bagira-ava{width:30px;height:30px;border-radius:50%;flex:0 0 auto;display:block;overflow:hidden}",
+      ".bagira-ava svg{display:block;width:100%;height:100%}",
       ".bagira-title{flex:1;font:600 14px/1.3 var(--font-serif,serif);color:var(--espresso,#3b2d26)}",
       ".bagira-title small{display:block;font:400 11px/1.4 system-ui,sans-serif;color:var(--muted,#8b7d73);margin-top:2px}",
       ".bagira-x{border:none;background:none;font-size:20px;line-height:1;color:var(--muted,#8b7d73);cursor:pointer;padding:4px}",
       ".bagira-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;background:#fff}",
+      ".bagira-log[hidden],.bagira-chips[hidden],.bagira-form[hidden]{display:none}",
+      ".bagira-gate{padding:20px 18px;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center}",
+      ".bagira-gate[hidden]{display:none}",
+      ".bagira-gate-icon svg{width:64px;height:64px;display:block}",
+      ".bagira-gate-title{font:600 13.5px/1.6 var(--font-serif,serif);color:var(--espresso,#3b2d26);margin:0}",
+      ".bagira-gate-sub{font:400 11.5px/1.7 system-ui,sans-serif;color:var(--muted,#8b7d73);margin:0;max-width:250px}",
+      ".bagira-gate-btn{margin-top:4px;border:none;border-radius:12px;background:var(--gold,#b08d57);color:#fff;padding:10px 18px;font:600 12.5px/1 system-ui,sans-serif;cursor:pointer}",
+      ".bagira-gate-btn:hover{filter:brightness(1.06)}",
+      ".bagira-gate-wait{font:400 12px/1.7 system-ui,sans-serif;color:var(--muted,#8b7d73);padding:22px 0}",
       ".bagira-msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:break-word}",
       ".bagira-msg.bot{background:var(--surface,#f4efec);color:var(--espresso,#3b2d26);border-bottom-right-radius:6px;align-self:flex-start}",
       ".bagira-msg.me{background:var(--gold,#b08d57);color:#fff;border-bottom-left-radius:6px;align-self:flex-end}",
@@ -308,19 +333,19 @@
     fab.type = "button";
     fab.id = "bagiraFab";
     fab.className = "bagira-fab";
-    fab.setAttribute("aria-label", "باجيرا — مساعد العطور");
-    fab.textContent = "باجيرا";
+    fab.setAttribute("aria-label", "BAGIRA — مساعد العطور");
+    fab.innerHTML = iconSvg();
     document.body.appendChild(fab);
 
     var panel = document.createElement("section");
     panel.id = "bagiraPanel";
     panel.className = "bagira-panel";
     panel.hidden = true;
-    panel.setAttribute("aria-label", "محادثة باجيرا");
+    panel.setAttribute("aria-label", "محادثة BAGIRA");
     panel.innerHTML =
       '<div class="bagira-head">' +
-      '<span class="bagira-ava" aria-hidden="true">ب</span>' +
-      '<span class="bagira-title">باجيرا<small>مساعد العطور — من كتالوج قارورة</small></span>' +
+      '<span class="bagira-ava" aria-hidden="true">' + iconSvg() + '</span>' +
+      '<span class="bagira-title">BAGIRA<small>مساعد العطور — من كتالوج قارورة</small></span>' +
       '<button type="button" class="bagira-x" aria-label="إغلاق">×</button>' +
       "</div>" +
       '<div class="bagira-log" id="bagiraLog" role="log" aria-live="polite"></div>' +
@@ -331,9 +356,16 @@
       "</form>";
     document.body.appendChild(panel);
 
+    /* بوابة التسجيل: بتتحط جوه البانل، بين الهيدر واللوج */
+    var gate = document.createElement("div");
+    gate.className = "bagira-gate";
+    gate.hidden = true;
+    panel.insertBefore(gate, panel.querySelector("#bagiraLog"));
+
     var log = panel.querySelector("#bagiraLog");
     var chips = panel.querySelector("#bagiraChips");
     var input = panel.querySelector("#bagiraInput");
+    var form = panel.querySelector("#bagiraForm");
 
     function bubble(html, who) {
       var d = document.createElement("div");
@@ -405,14 +437,111 @@
       fab.focus();
     });
 
-    fab.addEventListener("click", function () {
+    /* ---------- حالة الدخول ---------- */
+    var authState = "unknown";   /* unknown | in | out */
+    var authResolved = false;
+    var pendingOpen = false;
+
+    function signedIn() {
+      try {
+        return !!(window.PerfumeAccount && window.PerfumeAccount.ready && window.PerfumeAccount.ready());
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function setAuth(resolved, state) {
+      authResolved = resolved;
+      authState = state;
+      renderGate();
+      if (state === "in" && pendingOpen) {
+        pendingOpen = false;
+        openChat();
+      }
+    }
+
+    function openChat() {
       panel.hidden = false;
       fab.hidden = true;
+      gate.hidden = true;
+      log.hidden = false;
+      chips.hidden = false;
+      form.hidden = false;
       if (!log.childNodes.length) {
-        bubble(md("أهلًا، أنا **باجيرا**. بعرف كل عطور كتالوج قارورة: الأسعار، النوتات، الموسم، والبدائل. اسألني."), "bot");
+        bubble(md("أهلًا، أنا **BAGIRA**. بعرف كل عطور كتالوج قارورة: الأسعار، النوتات، الموسم، والبدائل. اسألني."), "bot");
         log.scrollTop = 0;
       }
       input.focus();
+    }
+
+    function renderGate() {
+      if (authState === "in") {
+        gate.hidden = true;
+        log.hidden = false;
+        chips.hidden = false;
+        form.hidden = false;
+        return;
+      }
+      gate.hidden = false;
+      log.hidden = true;
+      chips.hidden = true;
+      form.hidden = true;
+      if (authState === "unknown") {
+        /* لسه بنعرف إذا كان مسجّل — مش بنقفل ولا بنفتح، بنستنى */
+        gate.innerHTML = '<div class="bagira-gate-wait">ثانية واحدة…</div>';
+        return;
+      }
+      gate.innerHTML =
+        '<div class="bagira-gate-icon">' + iconSvg() + "</div>" +
+        '<p class="bagira-gate-title">عشان تكلم BAGIRA، سجّل دخول الأول</p>' +
+        '<p class="bagira-gate-sub">الحساب مجاني وبالإيميل. أول ما تسجّل، الشات بيفتح لوحده.</p>' +
+        '<button type="button" class="bagira-gate-btn">سجّل دخول / اعمل حساب</button>';
+      var btn = gate.querySelector(".bagira-gate-btn");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          pendingOpen = true;
+          try {
+            if (window.PerfumeAccount && window.PerfumeAccount.open) window.PerfumeAccount.open();
+          } catch (e) {}
+        });
+      }
+    }
+
+    /* الحساب بيبلّغنا أول ما يحدد حالته (داخل أو خارج) */
+    try {
+      if (window.PerfumeAccount && window.PerfumeAccount.onChange) {
+        window.PerfumeAccount.onChange(function () {
+          setAuth(true, signedIn() ? "in" : "out");
+        });
+      }
+    } catch (e) {}
+
+    setAuth(signedIn(), signedIn() ? "in" : "unknown");
+
+    /* لو لسه بيحمّل: بنسيبها «ثانية واحدة» لحد ما يحسم، وبعد 8 ثواني نحسم احتياطي */
+    if (authState === "unknown") {
+      var poll = setInterval(function () {
+        if (signedIn()) {
+          clearInterval(poll);
+          setAuth(true, "in");
+        }
+      }, 400);
+      setTimeout(function () {
+        clearInterval(poll);
+        if (authState === "unknown") setAuth(true, signedIn() ? "in" : "out");
+      }, 8000);
+    }
+
+    fab.addEventListener("click", function () {
+      if (signedIn()) {
+        setAuth(true, "in");
+        openChat();
+        return;
+      }
+      panel.hidden = false;
+      fab.hidden = true;
+      pendingOpen = true;
+      renderGate();
     });
 
     document.addEventListener("keydown", function (e) {

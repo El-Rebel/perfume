@@ -503,16 +503,25 @@
   /* ------------------------------------------------------------------ *
    * عطر اليوم
    * ------------------------------------------------------------------ */
+  /* عطر اليوم بيتغير مرتين في اليوم بس: ٦ الصبح و٦ بالليل (بتوقيت الزائر) */
+  var DAILY_MORNING_HOUR = 6;
+  var DAILY_EVENING_HOUR = 18;
+
+  function dailySlot(d) {
+    var h = d.getHours();
+    return (h >= DAILY_MORNING_HOUR && h < DAILY_EVENING_HOUR) ? 0 : 1;
+  }
+
   function dailyPick() {
     var all = list();
     if (!all.length) return null;
     var now = new Date();
-    var days = Math.floor(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) / 86400000);
+    var days = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
     var pool = all.filter(function (p) {
       return p.price > 0 && p.image;
     });
     if (!pool.length) pool = all;
-    return pool[days % pool.length];
+    return pool[(days * 2 + dailySlot(now)) % pool.length];
   }
 
   function dailyLine(p) {
@@ -532,6 +541,7 @@
     var sec = document.createElement("section");
     sec.id = "psDaily";
     sec.className = "ps-daily";
+    sec.setAttribute("data-slot", String(dailySlot(new Date())));
     sec.innerHTML =
       '<div class="ps-daily-head"><strong>عطر اليوم</strong><span>' +
       new Date().toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" }) +
@@ -560,6 +570,18 @@
         openDaily(ev);
       }
     });
+
+    /* لو الصفحة فاضلة مفتوحة وعدّى ٦ الصبح أو ٦ بالليل، بنبدّل الكارت لوحده */
+    if (!window.__psDailyTimer) {
+      window.__psDailyTimer = setInterval(function () {
+        var old = document.getElementById("psDaily");
+        if (!old) return;
+        if (old.getAttribute("data-slot") !== String(dailySlot(new Date()))) {
+          old.parentNode.removeChild(old);
+          injectDaily();
+        }
+      }, 300000);
+    }
   }
 
   /* ------------------------------------------------------------------ *
