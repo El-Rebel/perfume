@@ -538,6 +538,254 @@ document.getElementById("send").addEventListener("click", function () {
 });
 </script></html>`;
 
+
+/* ------------------------------------------------------------------ *
+ * إشعار لكل المشتركين: صفحة خاصة بصاحب الموقع بس.
+ * الدخول: الموقع بيبعت توكن Firebase بتاعه، السيرفر يتأكد إنه إيميله هو،
+ * ويرجّع لينك بيفتح الصفحة مرة واحدة ويحط كوكي على الدومين ده.
+ * ------------------------------------------------------------------ */
+
+const BROADCAST_COOKIE = "qb";
+const SESSION_DAYS = 180;
+const BROADCAST_COOLDOWN_MS = 60 * 1000;
+const MAX_TITLE = 80;
+const MAX_BODY = 300;
+
+function cookieValue(req, name) {
+  const raw = req.headers.get("cookie") || "";
+  const parts = raw.split(";");
+  for (const part of parts) {
+    const i = part.indexOf("=");
+    if (i === -1) continue;
+    if (part.slice(0, i).trim() === name) return part.slice(i + 1).trim();
+  }
+  return null;
+}
+
+async function verifyFirebaseToken(idToken, env) {
+  const key = env.FIREBASE_KEY;
+  if (!key || !idToken) return null;
+  const res = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + encodeURIComponent(key), {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ idToken })
+  });
+  if (!res.ok) return null;
+  const data = await res.json().catch(function () { return null; });
+  const user = data && data.users && data.users[0];
+  if (!user) return null;
+  return { email: String(user.email || "").toLowerCase(), verified: !!user.emailVerified, uid: user.localId };
+}
+
+async function handleBroadcastLogin(req, env, origin) {
+  let body;
+  try { body = await req.json(); } catch (e) { return json({ ok: false, error: "bad_json" }, 400, origin); }
+  const admin = String(env.ADMIN_EMAIL || "").toLowerCase();
+  if (!admin) return json({ ok: false, error: "not_configured" }, 500, origin);
+  const user = await verifyFirebaseToken(body && body.idToken, env);
+  if (!user || user.email !== admin) return json({ ok: false, error: "forbidden" }, 403, origin);
+
+  const token = bytesToB64u(crypto.getRandomValues(new Uint8Array(24)));
+  await env.WATCH_KV.put("sess:" + token, JSON.stringify({ at: Date.now(), email: user.email }), {
+    expirationTtl: SESSION_DAYS * 86400
+  });
+  return json({ ok: true, url: new URL(req.url).origin + "/broadcast?k=" + token }, 200, origin);
+}
+
+async function sessionOk(req, env) {
+  const token = cookieValue(req, BROADCAST_COOKIE);
+  if (!token) return false;
+  const raw = await env.WATCH_KV.get("sess:" + token);
+  return !!raw;
+}
+
+async function broadcastStats(env) {
+  let cursor = undefined, devices = 0;
+  for (let page = 0; page < 40; page++) {
+    const res = await env.WATCH_KV.list({ prefix: "s:", cursor });
+    devices += res.keys.length;
+    if (res.list_complete) break;
+    cursor = res.cursor;
+  }
+  let last = null;
+  try { last = await env.WATCH_KV.get("meta:broadcast"); } catch (e) { /* skip */ }
+  return { devices, last: last ? JSON.parse(last) : null };
+}
+
+async function handleBroadcastStats(req, env, origin) {
+  if (!(await sessionOk(req, env))) return json({ ok: false, error: "forbidden" }, 403, origin);
+  const stats = await broadcastStats(env);
+  return json({ ok: true, devices: stats.devices, last: stats.last }, 200, origin);
+}
+
+async function handleBroadcastSend(req, env, origin) {
+  if (!(await sessionOk(req, env))) return json({ ok: false, error: "forbidden" }, 403, origin);
+  let body;
+  try { body = await req.json(); } catch (e) { return json({ ok: false, error: "bad_json" }, 400, origin); }
+  const title = String((body && body.title) || "").trim().slice(0, MAX_TITLE);
+  const text = String((body && body.body) || "").trim().slice(0, MAX_BODY);
+  const nonce = String((body && body.nonce) || "").slice(0, 60);
+  if (!title || !text) return json({ ok: false, error: "empty" }, 400, origin);
+  if (!nonce) return json({ ok: false, error: "no_nonce" }, 400, origin);
+
+  const prevRaw = await env.WATCH_KV.get("meta:broadcast");
+  const prev = prevRaw ? JSON.parse(prevRaw) : null;
+  if (prev && prev.nonce === nonce) {
+    return json({ ok: false, error: "already_sent", sent: prev.sent, at: prev.at }, 409, origin);
+  }
+  if (prev && Date.now() - prev.at < BROADCAST_COOLDOWN_MS) {
+    return json({ ok: false, error: "too_soon", at: prev.at }, 429, origin);
+  }
+
+  const started = Date.now();
+  const report = { at: started, nonce, title, body: text, devices: 0, sent: 0, failed: 0, gone: 0 };
+  const payload = { title, body: text, url: SITE_URL, tag: "qaroura-broadcast-" + started };
+
+  let cursor = undefined;
+  for (let page = 0; page < 40; page++) {
+    const res = await env.WATCH_KV.list({ prefix: "s:", cursor });
+    for (const k of res.keys) {
+      let rec = null;
+      try { rec = JSON.parse(await env.WATCH_KV.get(k.name)); } catch (e) { continue; }
+      if (!rec || !rec.endpoint) continue;
+      report.devices++;
+      const out = await sendPush(rec, payload, env, 86400);
+      if (out.ok) report.sent++;
+      else if (out.gone) {
+        report.gone++;
+        try { await env.WATCH_KV.delete(k.name); } catch (e) { /* skip */ }
+      } else {
+        report.failed++;
+      }
+    }
+    if (res.list_complete) break;
+    cursor = res.cursor;
+  }
+
+  if (report.devices === 0) {
+    return json({ ok: false, error: "no_devices", devices: 0 }, 400, origin);
+  }
+  report.ms = Date.now() - started;
+  await env.WATCH_KV.put("meta:broadcast", JSON.stringify(report));
+  return json({ ok: true, sent: report.sent, failed: report.failed, gone: report.gone, devices: report.devices, ms: report.ms }, 200, origin);
+}
+
+const BROADCAST_HTML = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إشعارات المشتركين — قارورة</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px 40px;background:#fdf8ec;color:#241914;font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,sans-serif;line-height:1.8}
+h1{font-size:19px;margin:0 0 4px;font-weight:700}
+.sub{font-size:12.5px;color:#8a7a6b;margin-bottom:18px}
+.card{background:#fff;border:1px solid #e6ddcf;border-radius:16px;padding:16px;max-width:520px;margin:0 auto}
+label{display:block;font-size:12.5px;color:#6b5b4d;margin:14px 0 6px;font-weight:600}
+input,textarea{width:100%;font:inherit;font-size:14px;padding:11px 13px;border:1px solid #d8cdbb;border-radius:12px;background:#fdfbf6;color:#241914}
+textarea{min-height:96px;resize:vertical}
+button{font:inherit;font-weight:700;font-size:14px;width:100%;margin-top:18px;padding:13px;border-radius:999px;border:0;background:#241914;color:#fdf8ec;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+.count{font-size:13px;background:#f6efdf;border:1px solid #e8dcc4;border-radius:12px;padding:10px 12px;color:#5b4a3a}
+.count b{color:#241914}
+.note{font-size:12px;color:#8a7a6b;margin-top:14px}
+.out{margin-top:14px;font-size:13.5px;padding:12px;border-radius:12px;display:none}
+.out.ok{display:block;background:#eaf5ea;border:1px solid #cbe3cb;color:#245c24}
+.out.bad{display:block;background:#fdecec;border:1px solid #f0c9c9;color:#8a2020}
+</style>
+<h1>إشعارات المشتركين</h1>
+<div class="sub">بصفتك صاحب الموقع — بيوصل لكل جهاز مسجّل إشعارات الأسعار.</div>
+<div class="card">
+  <div class="count" id="count">بنعدّ المشتركين…</div>
+  <label for="t">العنوان</label>
+  <input id="t" maxlength="80" placeholder="مثال: عروض الشتاء وصلت">
+  <label for="b">النص</label>
+  <textarea id="b" maxlength="300" placeholder="اكتب اللي عايز تقوله في سطرين"></textarea>
+  <button id="send">ابعت للكل</button>
+  <div class="out" id="out"></div>
+  <div class="note">الإشعار بيتبعت مرة واحدة لكل جهاز. لو دُست تاني بسرعة، السيرفر بيرفض التكرار.</div>
+</div>
+<script>
+var nonce = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2));
+var out = document.getElementById("out");
+var btn = document.getElementById("send");
+function show(kind, text) { out.className = "out " + kind; out.textContent = text; }
+function loadCount() {
+  fetch("/broadcast/stats", { credentials: "same-origin" })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j.ok) { document.getElementById("count").textContent = "الصفحة دي محتاجة تسجيل دخول من الموقع."; return; }
+      var t = "هيوصل لـ " + j.devices + " جهاز";
+      if (j.last) {
+        var d = new Date(j.last.at);
+        t += " · آخر إشعار: " + d.toLocaleString("ar-EG", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+      }
+      document.getElementById("count").textContent = t;
+    })
+    .catch(function () { document.getElementById("count").textContent = "مش قادر أجيب العدد دلوقتي."; });
+}
+loadCount();
+btn.addEventListener("click", function () {
+  var title = document.getElementById("t").value.trim();
+  var body = document.getElementById("b").value.trim();
+  if (!title || !body) { show("bad", "اكتب العنوان والنص الأول."); return; }
+  btn.disabled = true;
+  btn.textContent = "بيبعت…";
+  fetch("/broadcast/send", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ title: title, body: body, nonce: nonce })
+  })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (j.ok) {
+        show("ok", "اتبعت لـ " + j.sent + " من " + j.devices + " جهاز" + (j.gone ? " (شيلنا " + j.gone + " جهاز مش شغال)" : "") + ".");
+        document.getElementById("b").value = "";
+        nonce = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2));
+        btn.textContent = "ابعت للكل";
+        loadCount();
+        return;
+      }
+      if (j.error === "already_sent") show("ok", "الإشعار ده اتبعت خلاص قبل كده.");
+      else if (j.error === "too_soon") show("bad", "استنى شوية قبل ما تبعت تاني.");
+      else if (j.error === "no_devices") show("bad", "مفيش أجهزة مسجّلة لسه.");
+      else if (j.error === "forbidden") show("bad", "الصفحة دي محتاجة تسجيل دخول من الموقع.");
+      else show("bad", "مش اتبعت. جرّب تاني.");
+      btn.disabled = false;
+      btn.textContent = "ابعت للكل";
+    })
+    .catch(function () { show("bad", "مشكلة في النت، جرّب تاني."); btn.disabled = false; btn.textContent = "ابعت للكل"; });
+});
+</script></html>`;
+
+const LOCKED_HTML = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>قارورة</title>
+<body style="margin:0;padding:40px 20px;background:#fdf8ec;color:#241914;font-family:system-ui,sans-serif;text-align:center;line-height:1.9">
+<div style="font-size:20px;font-weight:700">الصفحة دي خاصة</div>
+<div style="font-size:13.5px;color:#8a7a6b;margin-top:8px">افتحها من زر «إشعارات» في الموقع بعد ما تسجّل دخول.</div>
+</body></html>`;
+
+async function handleBroadcastPage(req, env, url) {
+  const key = url.searchParams.get("k");
+  if (key) {
+    const raw = await env.WATCH_KV.get("sess:" + key);
+    if (raw) {
+      return new Response(null, {
+        status: 302,
+        headers: {
+          location: "/broadcast",
+          "set-cookie": BROADCAST_COOKIE + "=" + key + "; Path=/; Max-Age=" + SESSION_DAYS * 86400 + "; HttpOnly; Secure; SameSite=Lax"
+        }
+      });
+    }
+  }
+  if (!(await sessionOk(req, env))) {
+    return new Response(LOCKED_HTML, { status: 401, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+  }
+  return new Response(BROADCAST_HTML, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+}
+
 /* ------------------------------------------------------------------ *
  * الدخول
  * ------------------------------------------------------------------ */
@@ -551,6 +799,11 @@ async function handleRequest(req, env) {
   }
 
   if (url.pathname === "/health" && req.method === "GET") return handleHealth(env, origin);
+
+  if (url.pathname === "/broadcast/login" && req.method === "POST") return handleBroadcastLogin(req, env, origin);
+  if (url.pathname === "/broadcast/stats" && req.method === "GET") return handleBroadcastStats(req, env, origin);
+  if (url.pathname === "/broadcast/send" && req.method === "POST") return handleBroadcastSend(req, env, origin);
+  if (url.pathname === "/broadcast" && req.method === "GET") return handleBroadcastPage(req, env, url);
 
   if (url.pathname === "/probe" && req.method === "GET") {
     return new Response(PROBE_HTML, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
