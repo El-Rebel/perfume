@@ -35331,7 +35331,7 @@ window.PERFUMES = [
   "category": "unisex",
   "familyLine": "",
   "family": "حمضيات ومسك",
-  "concentration": "EDP",
+  "concentration": "EDT",
   "image": "assets/ana-abiyedh-white.jpg",
   "price": null,
   "sizeMl": 60,
@@ -35378,6 +35378,40 @@ window.PERFUMES = [
   ],
   "officialUrl": "https://lattafa.com/ar/product/%D8%A3%D9%86%D8%A7-%D8%A3%D8%A8%D9%8A%D8%B6/",
   "description": "أنا أبيض من لطافة (٦٠ مل EDP) — يفتح بالبرتقال والبرغموت، قلبه كمثرى وفانيلا، وقاعدته مسك وعنبر جاف. النوتات من صفحة البراند نفسها."
+ },
+ {
+  "id": "labedos-pour-homme",
+  "name": "Labedos Pour Homme",
+  "brand": "لابيدوس",
+  "brandEn": "Labedos",
+  "category": "men",
+  "familyLine": "ميرور لـ Ted Lapidus Pour Homme",
+  "family": "",
+  "concentration": "EDP",
+  "image": "assets/labedos-pour-homme.jpg",
+  "price": null,
+  "sizeMl": null,
+  "priceVerified": false,
+  "inEgypt": true,
+  "isEgyptian": true,
+  "year": null,
+  "seasons": [],
+  "notes": [],
+  "pyramid": {
+   "top": [],
+   "heart": [],
+   "base": []
+  },
+  "notesStatus": "not-published",
+  "longevity": null,
+  "projection": null,
+  "perfumer": "",
+  "aliases": [
+   "لابيدوس",
+   "لابيدوس بور هوم",
+   "Labedos"
+  ],
+  "description": "لابيدوس بور هوم — أو دو بارفان، صورة من قزازة أحمد نفسه. البراند مش ناشر نوتات، فالنوتات مش معروفة لحد ما نلاقي مصدر. الأقرب ليه في الكتالوج Ted Lapidus Pour Homme (ميرور)."
  }
 ];
 
