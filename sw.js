@@ -1,7 +1,7 @@
 /* كتالوج العطور — Service Worker
    بيخلي الموقع يفتح بسرعة من الشاشة الرئيسية ويشتغل لو النت قطع.
    لما الكود يتحدث، غيّر رقم VERSION عشان المتصفح ينزّل النسخة الجديدة. */
-var VERSION = "2027-01-01-71";
+var VERSION = "2027-01-01-72";
 
 
 
@@ -40,8 +40,14 @@ var PRECACHE = [
   "push-config.js",
   "push-admin.js",
   "manifest.json",
+  "icons/icon-16.png",
+  "icons/icon-32.png",
+  "icons/icon-48.png",
+  "icons/icon-180.png",
   "icons/icon-192.png",
-  "icons/icon-512.png"
+  "icons/icon-512.png",
+  "icons/apple-touch-icon.png",
+  "icons/icon-maskable-512.png"
 ];
 
 self.addEventListener("install", function (event) {

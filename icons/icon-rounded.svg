@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="قارورة Qaroura">
+  <rect width="512" height="512" rx="115" ry="115" fill="#241914"/>
+  <g fill="#b89448"><path d="M256 97C224 166 165.4 224 165.4 272.1a90.6 90.6 0 1 0 181.2 0C346.6 224 288 166 256 97Z"/></g>
+  <path d="M226 279c-15-29-14-64 3-95" fill="none" stroke="#241914" stroke-width="15" stroke-linecap="round"/>
+</svg>
