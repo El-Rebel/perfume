@@ -24,24 +24,33 @@
 
   function ensureButton() {
     if (btn) return btn;
-    var footer = document.querySelector(".catalog-footer");
-    if (!footer) return null;
+    var actions = document.querySelector(".topbar-actions");
+    if (!actions) return null;
+    var sep = document.createElement("span");
+    sep.className = "topbar-sep";
+    sep.setAttribute("aria-hidden", "true");
+    sep.textContent = "•";
+    sep.id = "qarouraBroadcastSep";
+    sep.style.display = "none";
     btn = document.createElement("button");
     btn.type = "button";
     btn.id = "qarouraBroadcastBtn";
-    btn.textContent = "إشعارات المشتركين";
-    btn.style.cssText =
-      "display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:7px 14px;border-radius:999px;" +
-      "border:1px solid var(--border);background:#fff;color:var(--espresso);font-family:inherit;font-size:11.5px;cursor:pointer";
+    btn.className = "topbar-link";
+    btn.textContent = "إشعار عام";
+    btn.title = "إشعار لكل المشتركين";
+    btn.style.display = "none";
     btn.addEventListener("click", open);
-    footer.appendChild(btn);
+    actions.insertBefore(sep, actions.firstChild);
+    actions.insertBefore(btn, actions.firstChild);
     return btn;
   }
 
   function show(on) {
     var el = on ? ensureButton() : btn;
     if (!el) return;
-    el.style.display = on ? "inline-flex" : "none";
+    el.style.display = on ? "" : "none";
+    var sep = document.getElementById("qarouraBroadcastSep");
+    if (sep) sep.style.display = on ? "" : "none";
   }
 
   function note(text) {
@@ -49,10 +58,17 @@
     if (!el) {
       el = document.createElement("div");
       el.id = "qarouraBroadcastNote";
-      el.style.cssText = "font-size:11px;color:var(--muted-light);margin-top:6px";
-      (btn && btn.parentNode ? btn.parentNode : document.body).appendChild(el);
+      el.style.cssText =
+        "position:fixed;left:10px;right:10px;bottom:14px;z-index:9999;background:#241914;color:#fdf8ec;" +
+        "border-radius:12px;padding:11px 14px;font-family:inherit;font-size:12px;line-height:1.7;text-align:center";
+      document.body.appendChild(el);
     }
     el.textContent = text;
+    if (text) {
+      setTimeout(function () {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 6000);
+    }
   }
 
   function open() {
@@ -94,7 +110,7 @@
       })
       .then(function () {
         busy = false;
-        if (btn) btn.textContent = "إشعارات المشتركين";
+        if (btn) btn.textContent = "إشعار عام";
       });
   }
 
