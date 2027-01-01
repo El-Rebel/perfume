@@ -30,7 +30,8 @@
     budgetMin: null,
     budgetMax: null,
     favorites: loadFavorites(),
-    compareIds: []
+    compareIds: [],
+    recNotes: new Set()
   };
 
   // DOM refs
@@ -79,6 +80,14 @@
     recBudget: document.getElementById("recBudget"),
     recBudgetLabel: document.getElementById("recBudgetLabel"),
     recommenderResults: document.getElementById("recommenderResults"),
+    recNotesToggle: document.getElementById("recNotesToggle"),
+    recNotesToggleText: document.getElementById("recNotesToggleText"),
+    recNotesBadge: document.getElementById("recNotesBadge"),
+    recNotesPanel: document.getElementById("recNotesPanel"),
+    recNotesSearch: document.getElementById("recNotesSearch"),
+    recNotesChips: document.getElementById("recNotesChips"),
+    recNotesClear: document.getElementById("recNotesClear"),
+    recNotesEmpty: document.getElementById("recNotesEmpty"),
     aboutDialog: document.getElementById("aboutDialog"),
     toast: document.getElementById("toast")
   };
@@ -939,15 +948,161 @@
     if (!el.compareDialog.open) el.compareDialog.showModal();
   }
 
+  // ---------- Recommender: notes multi-select ----------
+  // نفس النوتة مكتوبة بأكتر من شكل في الكتالوج (فانيلا/فانيليا، تشكيل، تطويل…)
+  // المفاتيح هنا مكتوبة بالشكل المطبَّع (الهمزات ألف عادية، من غير تشكيل).
+  const REC_NOTE_ALIASES = {
+    "فانيليا": "فانيلا",
+    "فانيليا مدغشقر": "فانيلا مدغشقر",
+    "فلفل سيشوان": "فلفل سيتشوان",
+    "بيتيجرين": "بيتيغرين",
+    "بيتيتجرين": "بيتيغرين",
+    "خشب الجاياك": "خشب الغاياك",
+    "خشب الجواياك": "خشب الغاياك",
+    "انجيليكا": "انجليكا",
+    "جاردينيا": "غاردينيا",
+    "طحالب": "طحلب",
+    "نوتات فواكهية": "نوتات فاكهية",
+    "ليكيور الكرز": "ليكور الكرز",
+    "دافان": "دافانا",
+    "اوزوني": "اوزونية",
+    "سيبرول": "سيبريول",
+    "بانا كوتا": "باناكوتا",
+    "ماهونيال": "ماهونيا",
+    "عسلة": "عسل",
+    "مسكي": "مسك",
+    "امبرت": "امبريت",
+    "برتقان": "برتقال",
+    "شاي بالياسمين": "شاي الياسمين"
+  };
+
+  const recNoteIndex = { chips: [], byPerfume: new Map(), labels: new Map(), nodes: new Map() };
+
+  function recNoteKey(raw) {
+    return String(raw == null ? "" : raw)
+      .replace(/[\u0610-\u061A\u064B-\u0652\u0640\u0670\u06D6-\u06ED]/g, "")
+      .replace(/[أإآٱ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  }
+
+  function recNoteCanon(raw) {
+    const k = recNoteKey(raw);
+    return REC_NOTE_ALIASES[k] || k;
+  }
+
+  /* فهرس النوتات بيتبني من الكتالوج نفسه: كل نوتة في notes أو في الهرم،
+     بأكتر شكل اتكتب بيه، ومرتبة بالشيوع. */
+  function buildRecNoteIndex() {
+    const spellings = new Map();
+    PERFUMES.forEach((p) => {
+      const keys = new Set();
+      getAllNotes(p).forEach((n) => {
+        const k = recNoteCanon(n);
+        if (!k) return;
+        keys.add(k);
+        if (!spellings.has(k)) spellings.set(k, new Map());
+        const m = spellings.get(k);
+        m.set(n, (m.get(n) || 0) + 1);
+      });
+      recNoteIndex.byPerfume.set(p.id, keys);
+    });
+    const chips = [];
+    spellings.forEach((labels, key) => {
+      let label = key;
+      let best = -1;
+      let count = 0;
+      labels.forEach((c, spelled) => {
+        count += c;
+        if (c > best) {
+          best = c;
+          label = spelled;
+        }
+      });
+      chips.push({ key, label, count });
+    });
+    chips.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "ar"));
+    recNoteIndex.chips = chips;
+    recNoteIndex.labels.clear();
+    chips.forEach((c) => recNoteIndex.labels.set(c.key, c.label));
+  }
+
+  function buildRecNoteChips() {
+    const frag = document.createDocumentFragment();
+    recNoteIndex.nodes.clear();
+    recNoteIndex.chips.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "rec-note-chip";
+      btn.dataset.noteKey = c.key;
+      btn.textContent = c.label;
+      btn.setAttribute("aria-pressed", state.recNotes.has(c.key) ? "true" : "false");
+      recNoteIndex.nodes.set(c.key, btn);
+      frag.appendChild(btn);
+    });
+    el.recNotesChips.textContent = "";
+    el.recNotesChips.appendChild(frag);
+  }
+
+  function filterRecNoteChips() {
+    const q = recNoteKey(el.recNotesSearch.value);
+    let shown = 0;
+    recNoteIndex.chips.forEach((c) => {
+      const node = recNoteIndex.nodes.get(c.key);
+      if (!node) return;
+      const hit = !q || c.key.indexOf(q) !== -1;
+      node.hidden = !hit;
+      if (hit) shown++;
+    });
+    el.recNotesEmpty.hidden = shown > 0;
+  }
+
+  function syncRecNotesUi() {
+    const n = state.recNotes.size;
+    el.recNotesBadge.hidden = n === 0;
+    el.recNotesBadge.textContent = String(n);
+    el.recNotesClear.hidden = n === 0;
+    el.recNotesToggleText.textContent = el.recNotesPanel.hidden
+      ? (n ? "النوتات المختارة" : "افتح النوتات")
+      : "اقفل النوتات";
+  }
+
+  function toggleRecNote(key) {
+    if (!key) return;
+    if (state.recNotes.has(key)) state.recNotes.delete(key);
+    else state.recNotes.add(key);
+    const btn = recNoteIndex.nodes.get(key);
+    if (btn) btn.setAttribute("aria-pressed", state.recNotes.has(key) ? "true" : "false");
+    syncRecNotesUi();
+    if (!el.recommenderResults.hidden) runRecommender();
+  }
+
+  function clearRecNotes() {
+    state.recNotes.clear();
+    recNoteIndex.nodes.forEach((btn) => btn.setAttribute("aria-pressed", "false"));
+    syncRecNotesUi();
+    if (!el.recommenderResults.hidden) runRecommender();
+  }
+
   function runRecommender(e) {
-    e.preventDefault();
+    if (e && e.preventDefault) e.preventDefault();
     const form = new FormData(el.recommenderForm);
     const cat = form.get("recCat");
     const season = form.get("recSeason");
     const vibe = form.get("recVibe");
     const maxBudget = Number(el.recBudget.value);
+    const picked = [...state.recNotes];
 
     const scored = PERFUMES.map((p) => {
+      let matched = [];
+      if (picked.length) {
+        const keys = recNoteIndex.byPerfume.get(p.id);
+        if (keys) matched = picked.filter((k) => keys.has(k));
+        if (!matched.length) return null;
+      }
       let score = 50;
       if (cat === "all" || p.category === cat) score += 18;
       else score -= 35;
@@ -965,23 +1120,45 @@
       else score -= Math.min(40, Math.round((p.price - maxBudget) / 400));
 
       if (p.inEgypt) score += 4;
-      return { p, pct: Math.max(25, Math.min(99, score)) };
+      if (picked.length) score += Math.min(36, matched.length * 12);
+      return { p, pct: Math.max(25, Math.min(99, score)), raw: score, matched };
     })
-      .sort((a, b) => b.pct - a.pct)
+      .filter(Boolean)
+      .sort((a, b) => {
+        if (picked.length) {
+          // جوه الميزانية الأول، وبعدها اللي فيه نوتات أكتر
+          const ain = a.p.price != null && a.p.price <= maxBudget ? 1 : 0;
+          const bin = b.p.price != null && b.p.price <= maxBudget ? 1 : 0;
+          if (ain !== bin) return bin - ain;
+          if (b.matched.length !== a.matched.length) return b.matched.length - a.matched.length;
+        }
+        return b.raw - a.raw;
+      })
       .slice(0, 4);
+
+    const heading = picked.length
+      ? `أقرب ${scored.length} عطور فيها ${picked.length === 1 ? "النوتة اللي اخترتها" : "النوتات اللي اخترتها"}:`
+      : `أقرب ${scored.length} ترشيحات ليك:`;
 
     el.recommenderResults.hidden = false;
     el.recommenderResults.innerHTML =
-      `<strong style="font-size:14.5px">أقرب ${scored.length} ترشيحات ليك:</strong>` +
+      `<strong style="font-size:14.5px">${heading}</strong>` +
       scored
         .map(
-          ({ p, pct }) => `
+          ({ p, pct, matched }) => `
             <div class="rec-item" data-rec-open="${escapeHtml(p.id)}">
               <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />
               <div>
                 <div style="font-size:12.5px;color:var(--muted)">${escapeHtml(p.brand)} · ${CATEGORY_META[p.category].label}</div>
                 <strong style="font-family:var(--font-en);font-size:16px">${escapeHtml(p.name)}</strong>
                 <div style="font-size:12.5px;color:var(--muted)">${p.price == null ? "السعر مش معروف" : `${formatEGP(p.price)} ج.م`} · ${(p.notes || []).slice(0, 3).join(" · ")}</div>
+                ${
+                  picked.length
+                    ? `<div class="rec-item-match">فيه ${matched.length} من ${picked.length}: ${matched
+                        .map((k) => escapeHtml(recNoteIndex.labels.get(k) || k))
+                        .join(" · ")}</div>`
+                    : ""
+                }
               </div>
               <span class="rec-score">توافق ${pct}%</span>
             </div>
@@ -1195,6 +1372,31 @@
     });
     el.recommenderForm.addEventListener("submit", runRecommender);
 
+    // النوتات في الرشّحلي
+    el.recNotesToggle.addEventListener("click", () => {
+      const willOpen = el.recNotesPanel.hidden;
+      el.recNotesPanel.hidden = !willOpen;
+      el.recNotesToggle.setAttribute("aria-expanded", String(willOpen));
+      el.recNotesToggle.classList.toggle("is-open", willOpen);
+      if (willOpen) filterRecNoteChips();
+      syncRecNotesUi();
+    });
+    el.recNotesChips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".rec-note-chip");
+      if (btn) toggleRecNote(btn.dataset.noteKey);
+    });
+    el.recNotesSearch.addEventListener("input", filterRecNoteChips);
+    el.recNotesSearch.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      const first = recNoteIndex.chips.find((c) => {
+        const node = recNoteIndex.nodes.get(c.key);
+        return node && !node.hidden;
+      });
+      if (first) toggleRecNote(first.key);
+    });
+    el.recNotesClear.addEventListener("click", clearRecNotes);
+
     // Close dialogs
     document.querySelectorAll("[data-close-dialog]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1217,6 +1419,9 @@
   }
 
   populateBrands();
+  buildRecNoteIndex();
+  buildRecNoteChips();
+  syncRecNotesUi();
   bindEvents();
   if (applyHashFilter()) {
     render();

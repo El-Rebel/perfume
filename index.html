@@ -295,6 +295,24 @@
             <label><input type="radio" name="recVibe" value="زهور وأنثوي" /><span>زهور ناعمة</span></label>
           </div>
         </div>
+        <div class="rec-group">
+          <div class="rec-notes-head">
+            <span class="rec-label">النوتات</span>
+            <button type="button" class="rec-notes-toggle" id="recNotesToggle" aria-expanded="false" aria-controls="recNotesPanel">
+              <span id="recNotesToggleText">افتح النوتات</span>
+              <span class="rec-notes-badge" id="recNotesBadge" hidden>0</span>
+              <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+          </div>
+          <div class="rec-notes-panel" id="recNotesPanel" hidden>
+            <div class="rec-notes-tools">
+              <input type="search" id="recNotesSearch" class="rec-notes-search" placeholder="دوّر على نوتة…" aria-label="دوّر على نوتة" autocomplete="off" />
+              <button type="button" class="rec-notes-clear" id="recNotesClear" hidden>مسح</button>
+            </div>
+            <div class="rec-notes-chips" id="recNotesChips" role="group" aria-label="اختار النوتات"></div>
+            <p class="rec-notes-empty" id="recNotesEmpty" hidden>مفيش نوتة بالاسم ده.</p>
+          </div>
+        </div>
         <label class="rec-budget">
           <span class="rec-label">أقصى ميزانية تقريبية: <strong id="recBudgetLabel">10,000 ج.م</strong></span>
           <input type="range" id="recBudget" min="1000" max="25000" step="500" value="10000" />
