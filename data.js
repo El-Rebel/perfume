@@ -35389,7 +35389,7 @@ window.PERFUMES = [
   "familyLine": "ميرور لـ Ted Lapidus Pour Homme",
   "family": "",
   "concentration": "EDP",
-  "image": "assets/labedos-pour-homme.jpg",
+  "image": "assets/labedos-pour-homme-bottle.jpg",
   "price": null,
   "sizeMl": null,
   "priceVerified": false,
