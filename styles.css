@@ -1410,6 +1410,7 @@ code {
     grid-template-columns: auto 1fr;
     padding: 0 16px;
     height: 76px;
+    gap: 8px;
   }
 
   .category-section {
