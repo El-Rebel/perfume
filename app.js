@@ -911,7 +911,8 @@
             ${row("الثبات / الفوحان", (p) =>
               p.longevity == null && p.projection == null
                 ? "غير معروف"
-                : `ثبات ${p.longevity == null ? "غير معروف" : p.longevity + "%"} · فوحان ${p.projection == null ? "غير معروف" : p.projection + "%"}`
+                : `<div class="mini-meter"><span>ثبات ${p.longevity == null ? "غير معروف" : p.longevity + "%"}</span><div class="meter-track"><div class="meter-fill" style="width:${p.longevity || 0}%"></div></div></div>
+                   <div class="mini-meter"><span>فوحان ${p.projection == null ? "غير معروف" : p.projection + "%"}</span><div class="meter-track"><div class="meter-fill" style="width:${p.projection || 0}%"></div></div></div>`
             )}
             ${row("النوتات (الذهبي مشترك)", (p) =>
               getAllNotes(p)

@@ -13,6 +13,7 @@
 
   /* ---------- قوس الهيرو ---------- */
   var ARC_COUNT = 7;
+  var arcSection = null;
 
   function arcLayout(sec) {
     var inner = sec.querySelector(".hero-arc-inner");
@@ -33,6 +34,7 @@
       it.style.height = ih + "px";
       it.style.left = "calc(50% + " + x + "px - " + Math.round(iw / 2) + "px)";
       it.style.bottom = (up + 8) + "px";
+      it.setAttribute("data-rot", String(Math.round(t * 12)));
       it.style.transform = "rotate(" + Math.round(t * 12) + "deg)";
     }
     sec.style.height = (ih + rise + 16) + "px";
@@ -77,6 +79,7 @@
     sec.appendChild(inner);
     hero.insertBefore(sec, hero.firstChild);
     arcLayout(sec);
+    arcSection = sec;
 
     var rt = null;
     window.addEventListener("resize", function () {
@@ -98,6 +101,337 @@
       if (scrolled === lastState) return;
       lastState = scrolled;
       document.body.classList.toggle("is-scrolled", scrolled);
+    });
+  }
+
+  /* ---------- تفاعل الماوس: القوس والكروت بتتحرك مع المؤشر ---------- */
+  var hoverCapable = false;
+  try {
+    hoverCapable = !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  } catch (e) {}
+
+  var arcHover = null;
+  var cardHover = null;
+  var rafId = 0;
+
+  function kick() {
+    if (!rafId) rafId = requestAnimationFrame(tickPointer);
+  }
+
+  function initArcHover(sec) {
+    var els = sec.querySelectorAll(".hero-arc-item");
+    var items = [];
+    for (var i = 0; i < els.length; i++) {
+      var t = els.length > 1 ? (i / (els.length - 1)) * 2 - 1 : 0;
+      items.push({
+        el: els[i],
+        rot: parseFloat(els[i].getAttribute("data-rot") || "0"),
+        depth: 1 - Math.abs(t) * 0.55,
+        x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0
+      });
+    }
+    arcHover = { items: items, tx: 0, ty: 0 };
+    var hero = sec.parentNode;
+    if (!hero) return;
+    hero.addEventListener("pointermove", function (e) {
+      if (!arcHover) return;
+      var r = hero.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      arcHover.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+      arcHover.ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+      kick();
+    }, { passive: true });
+    hero.addEventListener("pointerleave", function () {
+      if (!arcHover) return;
+      arcHover.tx = 0;
+      arcHover.ty = 0;
+      kick();
+    }, { passive: true });
+  }
+
+  function finishCard() {
+    if (!cardHover) return;
+    var el = cardHover.el;
+    if (el) {
+      el.classList.remove("is-tilting");
+      el.style.removeProperty("--card-x");
+      el.style.removeProperty("--card-y");
+      el.style.removeProperty("--card-rx");
+      el.style.removeProperty("--card-ry");
+      el.style.removeProperty("--mx");
+      el.style.removeProperty("--my");
+    }
+    cardHover = null;
+  }
+
+  function resetCard() {
+    if (!cardHover) return;
+    cardHover.tx = 0;
+    cardHover.ty = 0;
+    cardHover.trx = 0;
+    cardHover.try_ = 0;
+    cardHover.leaving = true;
+    kick();
+  }
+
+  function initCardHover() {
+    var root = document.getElementById("catalogRoot");
+    if (!root) return;
+    root.addEventListener("pointerover", function (e) {
+      var t = e.target;
+      var card = t && t.closest ? t.closest(".perfume-card") : null;
+      if (!card) return;
+      if (cardHover && cardHover.el === card) return;
+      if (cardHover) finishCard();
+      cardHover = {
+        el: card, rect: card.getBoundingClientRect(),
+        x: 0, y: 0, rx: 0, ry: 0, vx: 0, vy: 0, vrx: 0, vry: 0,
+        tx: 0, ty: 0, trx: 0, try_: 0, mx: 50, my: 50, leaving: false
+      };
+      card.classList.add("is-tilting");
+      kick();
+    }, { passive: true });
+    root.addEventListener("pointermove", function (e) {
+      if (!cardHover) return;
+      var r = cardHover.rect;
+      if (!r.width || !r.height) return;
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      if (px < -0.08 || px > 1.08 || py < -0.08 || py > 1.08) { resetCard(); return; }
+      px = Math.max(0, Math.min(1, px));
+      py = Math.max(0, Math.min(1, py));
+      cardHover.tx = (px - 0.5) * 10;
+      cardHover.ty = (py - 0.5) * 7;
+      cardHover.trx = (0.5 - py) * 8;
+      cardHover.try_ = (px - 0.5) * 8;
+      cardHover.mx = px * 100;
+      cardHover.my = py * 100;
+      cardHover.leaving = false;
+      kick();
+    }, { passive: true });
+    root.addEventListener("pointerout", function (e) {
+      if (cardHover && !cardHover.el.contains(e.relatedTarget)) resetCard();
+    }, { passive: true });
+  }
+
+  function tickPointer() {
+    rafId = 0;
+    var busy = false;
+    if (arcHover) {
+      var its = arcHover.items;
+      for (var i = 0; i < its.length; i++) {
+        var it = its[i];
+        var tx = arcHover.tx * 16 * it.depth;
+        var ty = arcHover.ty * 9 * it.depth;
+        var tr = arcHover.tx * 3 * it.depth;
+        it.vx = it.vx * 0.74 + (tx - it.x) * 0.16;
+        it.x += it.vx;
+        it.vy = it.vy * 0.74 + (ty - it.y) * 0.16;
+        it.y += it.vy;
+        it.vr = it.vr * 0.74 + (tr - it.r) * 0.16;
+        it.r += it.vr;
+        if (Math.abs(it.x - tx) > 0.03 || Math.abs(it.y - ty) > 0.03 || Math.abs(it.r - tr) > 0.03) busy = true;
+        it.el.style.transform =
+          "translate3d(" + it.x.toFixed(2) + "px," + it.y.toFixed(2) + "px,0) rotate(" +
+          (it.rot + it.r).toFixed(2) + "deg)";
+      }
+    }
+    if (cardHover) {
+      var c = cardHover;
+      if (!c.el.isConnected) { cardHover = null; return; }
+      c.vx = c.vx * 0.72 + (c.tx - c.x) * 0.2;
+      c.x += c.vx;
+      c.vy = c.vy * 0.72 + (c.ty - c.y) * 0.2;
+      c.y += c.vy;
+      c.vrx = c.vrx * 0.72 + (c.trx - c.rx) * 0.2;
+      c.rx += c.vrx;
+      c.vry = c.vry * 0.72 + (c.try_ - c.ry) * 0.2;
+      c.ry += c.vry;
+      c.el.style.setProperty("--card-x", c.x.toFixed(2) + "px");
+      c.el.style.setProperty("--card-y", c.y.toFixed(2) + "px");
+      c.el.style.setProperty("--card-rx", c.rx.toFixed(2) + "deg");
+      c.el.style.setProperty("--card-ry", c.ry.toFixed(2) + "deg");
+      c.el.style.setProperty("--mx", c.mx.toFixed(1) + "%");
+      c.el.style.setProperty("--my", c.my.toFixed(1) + "%");
+      var settled =
+        Math.abs(c.tx - c.x) < 0.06 && Math.abs(c.ty - c.y) < 0.06 &&
+        Math.abs(c.trx - c.rx) < 0.03 && Math.abs(c.try_ - c.ry) < 0.03;
+      if (!settled) busy = true;
+      else if (c.leaving) finishCard();
+    }
+    if (busy) kick();
+  }
+
+  /* ---------- كشف الكروت واحد ورا التاني ---------- */
+  var cardIO = null;
+
+  function observeCards() {
+    if (!("IntersectionObserver" in window)) return;
+    if (!cardIO) {
+      cardIO = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          var en = entries[i];
+          if (!en.isIntersecting) continue;
+          var el = en.target;
+          cardIO.unobserve(el);
+          if (el.classList.contains("card-in")) continue;
+          el.classList.add("card-in");
+          (function (node) {
+            setTimeout(function () {
+              node.classList.remove("card-in");
+            }, 700);
+          })(el);
+        }
+      }, { rootMargin: "0px 0px 260px 0px", threshold: 0 });
+    }
+    var cards = document.querySelectorAll(".catalog-root .perfume-card:not(.card-in)");
+    for (var k = 0; k < cards.length; k++) {
+      cards[k].style.setProperty("--i", String(k % 4));
+      cardIO.observe(cards[k]);
+    }
+  }
+
+  /* ---------- نافذة التفاصيل: ميل القزازة + النوتات ورا بعض ---------- */
+  var detailBound = false;
+
+  function bindDetailTilt() {
+    var dlg = document.getElementById("detailDialog");
+    if (!dlg || detailBound) return;
+    detailBound = true;
+    dlg.addEventListener("pointermove", function (e) {
+      var photo = dlg.querySelector(".detail-photo");
+      if (!photo) return;
+      var r = photo.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      if (px < -0.35 || px > 1.35 || py < -0.35 || py > 1.35) {
+        photo.style.setProperty("--ph-rx", "0deg");
+        photo.style.setProperty("--ph-ry", "0deg");
+        return;
+      }
+      px = Math.max(0, Math.min(1, px));
+      py = Math.max(0, Math.min(1, py));
+      photo.style.setProperty("--ph-ry", ((px - 0.5) * 16).toFixed(2) + "deg");
+      photo.style.setProperty("--ph-rx", ((0.5 - py) * 12).toFixed(2) + "deg");
+    }, { passive: true });
+    dlg.addEventListener("pointerleave", function () {
+      var photo = dlg.querySelector(".detail-photo");
+      if (!photo) return;
+      photo.style.setProperty("--ph-rx", "0deg");
+      photo.style.setProperty("--ph-ry", "0deg");
+    }, { passive: true });
+  }
+
+  function cascadeNotes(root) {
+    if (!root) return;
+    var rows = root.querySelectorAll(".pyramid-box .pyramid-row");
+    var d = 60;
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var tags = row.querySelectorAll(".tag-btn");
+      row.classList.add("note-row-in");
+      row.style.animationDelay = d + "ms";
+      for (var k = 0; k < tags.length; k++) {
+        tags[k].classList.add("note-in");
+        tags[k].style.animationDelay = (d + 40 + k * 45) + "ms";
+      }
+      d += 40 + tags.length * 45 + 110;
+      if (d > 1100) d = 1100;
+    }
+    var fills = root.querySelectorAll(".meter-fill");
+    for (var m = 0; m < fills.length; m++) {
+      fills[m].classList.add("meter-anim");
+      fills[m].style.animationDelay = (200 + m * 90) + "ms";
+    }
+  }
+
+  function cascadeRows(root) {
+    if (!root) return;
+    var rows = root.querySelectorAll(".compare-table tbody tr");
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].classList.add("row-in");
+      rows[i].style.animationDelay = 40 + i * 40 + "ms";
+    }
+    var fills = root.querySelectorAll(".meter-fill");
+    for (var m = 0; m < fills.length; m++) {
+      fills[m].classList.add("meter-anim");
+      fills[m].style.animationDelay = 180 + m * 60 + "ms";
+    }
+  }
+
+  function watchDialogs() {
+    if (!("MutationObserver" in window)) return;
+    var dc = document.getElementById("detailContent");
+    var cc = document.getElementById("compareContent");
+    if (dc) {
+      new MutationObserver(function () { cascadeNotes(dc); }).observe(dc, { childList: true });
+    }
+    if (cc) {
+      new MutationObserver(function () { cascadeRows(cc); }).observe(cc, { childList: true });
+    }
+  }
+
+  /* ---------- مقدمة أول تحميل، مرة واحدة في الجلسة ---------- */
+  function runIntro() {
+    if (reduce) return;
+    try {
+      if (sessionStorage.getItem("qarouraIntro") === "1") return;
+      sessionStorage.setItem("qarouraIntro", "1");
+    } catch (e) {}
+    document.body.classList.add("intro-run");
+    setTimeout(function () {
+      document.body.classList.remove("intro-run");
+    }, 1700);
+  }
+
+  /* ---------- عطر عشوائي ---------- */
+  function openPerfume(id) {
+    var sel = '.catalog-root .perfume-card[data-id="' + String(id).replace(/"/g, "") + '"]';
+    var card = document.querySelector(sel);
+    if (!card) {
+      var reset = document.getElementById("resetAllBtn");
+      if (reset) reset.click();
+      card = document.querySelector(sel);
+    }
+    if (card) card.click();
+  }
+
+  function initRandom() {
+    var btn = document.getElementById("randomPerfumeBtn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var all = window.PERFUMES || [];
+      if (!all.length) return;
+      var pick = all[Math.floor(Math.random() * all.length)];
+      if (reduce) { openPerfume(pick.id); return; }
+      var stage = document.createElement("div");
+      stage.className = "flip-stage";
+      stage.setAttribute("aria-hidden", "true");
+      var card = document.createElement("div");
+      card.className = "flip-card";
+      var img = document.createElement("img");
+      img.alt = "";
+      card.appendChild(img);
+      stage.appendChild(card);
+      document.body.appendChild(stage);
+      var i = 0;
+      var timer = setInterval(function () {
+        var r = all[Math.floor(Math.random() * all.length)];
+        img.src = r.image || "";
+        card.classList.remove("flipping");
+        void card.offsetWidth;
+        card.classList.add("flipping");
+        i++;
+        if (i >= 6) {
+          clearInterval(timer);
+          img.src = pick.image || "";
+          setTimeout(function () {
+            if (stage.parentNode) stage.parentNode.removeChild(stage);
+            openPerfume(pick.id);
+          }, 240);
+        }
+      }, 90);
     });
   }
 
@@ -133,6 +467,15 @@
 
   function start() {
     buildArc();
+    runIntro();
+    if (hoverCapable && !reduce) {
+      if (arcSection) initArcHover(arcSection);
+      initCardHover();
+      bindDetailTilt();
+    }
+    watchDialogs();
+    initRandom();
+    if (!reduce) observeCards();
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("scroll", revealInView, { passive: true });
@@ -144,7 +487,10 @@
       var t = null;
       new MutationObserver(function () {
         clearTimeout(t);
-        t = setTimeout(observeSections, 200);
+        t = setTimeout(function () {
+          observeSections();
+          if (!reduce) observeCards();
+        }, 200);
       }).observe(root, { childList: true });
     }
   }
