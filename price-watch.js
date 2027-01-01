@@ -113,7 +113,14 @@
 
   function registration() {
     if (!("serviceWorker" in navigator)) return Promise.resolve(null);
-    return navigator.serviceWorker.getRegistration().then(function (reg) {
+    /* بنستنى الـ service worker يبقى شغّال فعلاً: لو داس بسرعة بعد فتح الصفحة
+       وهو لسه بيتثبّت، الاشتراك بيفشل من غير سبب واضح. */
+    var wait = new Promise(function (resolve) {
+      setTimeout(function () {
+        resolve(null);
+      }, 8000);
+    });
+    return Promise.race([navigator.serviceWorker.ready, wait]).then(function (reg) {
       if (reg) return reg;
       return navigator.serviceWorker.register("sw.js").catch(function () {
         return null;
@@ -164,7 +171,10 @@
 
   function subscribeOnServer(p, askPermission) {
     return ensureSubscription(askPermission).then(function (sub) {
-      if (!sub) return { ok: false, reason: "no_permission" };
+      if (!sub) {
+        var granted = "Notification" in window && Notification.permission === "granted";
+        return { ok: false, reason: granted ? "subscribe_failed" : "no_permission" };
+      }
       return api("/subscribe", {
         subscription: sub.toJSON(),
         perfume: { id: p.id, name: p.name, price: p.price || 0 }
@@ -292,8 +302,8 @@
           busy = false;
           if (turningOn && res && res.reason === "no_permission") {
             transient[p.id] = "الإشعارات مقفولة من إعدادات المتصفح. المتابعة شغالة على الجهاز ده بس.";
-          } else if (turningOn && res && res.reason === "server") {
-            transient[p.id] = "السيرفر مش راضي دلوقتي، هنحاول تاني لما تفتح الصفحة.";
+          } else if (turningOn && res && (res.reason === "server" || res.reason === "subscribe_failed")) {
+            transient[p.id] = "مش قادر أشغّل الإشعارات دلوقتي، هنحاول تاني لما تفتح الصفحة.";
           }
           refresh(block, p);
           if (turningOn && res && res.ok) {
