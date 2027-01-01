@@ -6,6 +6,8 @@
 (function () {
   var KEY = "qaroura.priceWatch.v1";
   var SERVER_KEY = "qaroura.priceWatch.server.v1";
+  var OFF_KEY = "qaroura.priceWatch.off.v1";
+  var OFF_TTL = 10 * 60 * 1000;
   var MONTHS = [
     "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
     "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
@@ -53,6 +55,41 @@
     } catch (e) {
       /* ignore */
     }
+  }
+
+  function readOff() {
+    try {
+      return JSON.parse(localStorage.getItem(OFF_KEY) || "{}") || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function markOff(id, on) {
+    var all = readOff();
+    if (on) all[id] = Date.now();
+    else delete all[id];
+    try {
+      localStorage.setItem(OFF_KEY, JSON.stringify(all));
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function isOff(id) {
+    var all = readOff();
+    var at = all[id];
+    if (!at) return false;
+    if (Date.now() - at > OFF_TTL) {
+      delete all[id];
+      try {
+        localStorage.setItem(OFF_KEY, JSON.stringify(all));
+      } catch (e) {
+        /* ignore */
+      }
+      return false;
+    }
+    return true;
   }
 
   function markServer(id, on) {
@@ -300,7 +337,10 @@
         var all = read();
         var turningOn = !all[p.id];
         delete transient[p.id];
-        if (turningOn) all[p.id] = { price: p.price || 0, at: Date.now(), name: p.name };
+        if (turningOn) {
+          all[p.id] = { price: p.price || 0, at: Date.now(), name: p.name };
+          markOff(p.id, false);
+        }
         else delete all[p.id];
         write(all);
         if (!pushConfigured()) {
@@ -431,6 +471,7 @@
       var all = read();
       var changed = false;
       server.forEach(function (w) {
+        if (isOff(w.id)) return;
         markServer(w.id, true);
         if (!all[w.id]) {
           all[w.id] = { price: w.price || 0, at: Date.now(), name: w.name };
@@ -460,6 +501,7 @@
 
     if (server) {
       server.forEach(function (w) {
+        if (isOff(w.id)) return;
         serverIds[w.id] = 1;
         seen[w.id] = 1;
         rows.push({ id: w.id, name: w.name || w.id, serverPrice: w.price, onServer: true });
@@ -523,6 +565,7 @@
         var all = read();
         delete all[id];
         write(all);
+        markOff(id, true);
         var p = perfumeById(id) || { id: id };
         unsubscribeOnServer(p).then(function () {
           if (row && row.parentNode) row.parentNode.removeChild(row);
