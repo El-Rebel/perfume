@@ -1040,6 +1040,13 @@ code {
   color: var(--muted);
 }
 
+.detail-brand a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(0, 0, 0, 0.25);
+}
+
 .detail-price-box {
   padding: 14px 16px;
   border-radius: var(--radius-md);
