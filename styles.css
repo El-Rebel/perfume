@@ -823,6 +823,13 @@ code {
   color: var(--muted-light);
 }
 
+.card-my-rating {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
 /* ---------- Empty State ---------- */
 .empty-state {
   text-align: center;

@@ -119,25 +119,69 @@
     return [...set];
   }
 
-  function getUserTasteNotes() {
-    if (state.favorites.size === 0) return DEFAULT_TASTE_NOTES;
-    const freq = new Map();
-    PERFUMES.filter((p) => state.favorites.has(p.id)).forEach((p) => {
-      getAllNotes(p).forEach((n) => {
-        freq.set(n, (freq.get(n) || 0) + 1);
-      });
+  /* ذوقه من حسابـه: المفضلة + اللي قيّمه ٤ أو ٥ نجوم، ناقص اللي قيّمه نجمتين أو أقل */
+  function accountTaste() {
+    const a = window.PerfumeAccount;
+    if (!a || !a.ready || !a.ready() || !a.profile) return { liked: new Set(), disliked: new Set(), rated: new Map() };
+    const prof = a.profile() || {};
+    const liked = new Set();
+    const disliked = new Set();
+    const rated = new Map();
+    (prof.notes || []).forEach((n) => {
+      if (!n || !n.rating) return;
+      const p = PERFUMES.find((x) => x.id === n.id);
+      if (!p) return;
+      rated.set(p.id, n.rating);
+      if (n.rating >= 4) getAllNotes(p).forEach((x) => liked.add(x));
+      else if (n.rating <= 2) getAllNotes(p).forEach((x) => disliked.add(x));
     });
-    const sorted = [...freq.entries()].sort((a, b) => b[1] - a[1]).map(([n]) => n);
-    return sorted.length ? sorted.slice(0, 8) : DEFAULT_TASTE_NOTES;
+    return { liked, disliked, rated };
+  }
+
+  function getUserTasteNotes() {
+    const taste = accountTaste();
+    const liked = new Set(taste.liked);
+    const disliked = new Set(taste.disliked);
+    PERFUMES.filter((p) => state.favorites.has(p.id)).forEach((p) => {
+      getAllNotes(p).forEach((n) => liked.add(n));
+    });
+    const freq = new Map();
+    liked.forEach((n) => {
+      if (disliked.has(n)) return;
+      freq.set(n, (freq.get(n) || 0) + 1);
+    });
+    if (!freq.size) {
+      return state.favorites.size === 0 && !taste.rated.size ? DEFAULT_TASTE_NOTES : [];
+    }
+    return [...freq.keys()].slice(0, 8);
   }
 
   function getTasteMatchScore(p, tasteNotes) {
     const notes = getAllNotes(p);
+    const disliked = accountTaste().disliked;
     let score = 0;
     tasteNotes.forEach((tn) => {
       if (notes.some((n) => n.includes(tn) || tn.includes(n))) score += 1;
     });
+    notes.forEach((n) => {
+      if (disliked.has(n)) score -= 0.6;
+    });
     return score;
+  }
+
+  function myRating(id) {
+    const a = window.PerfumeAccount;
+    if (!a || !a.ready || !a.ready() || !a.getNote) return 0;
+    const note = a.getNote(id);
+    return note && note.rating ? note.rating : 0;
+  }
+
+  function myStarsHtml(id) {
+    const r = myRating(id);
+    if (!r) return "";
+    let stars = "";
+    for (let i = 1; i <= 5; i++) stars += i <= r ? "★" : "☆";
+    return `<span class="card-my-rating" title="تقييمك: ${r} من 5">${stars}</span>`;
   }
 
   function showToast(msg) {
@@ -443,7 +487,7 @@
           <p class="card-per-ml">${ppm ? `${Math.round(ppm)} ج.م/مل` : "مش معروف"}</p>
           <div class="card-footer">
             <span>${catLabel}${seasonExtra}</span>
-            ${p.year ? `<span class="card-year">${p.year}</span>` : ""}
+            ${myStarsHtml(p.id) || (p.year ? `<span class="card-year">${p.year}</span>` : "")}
           </div>
         </div>
       </article>
@@ -906,6 +950,14 @@
   }
 
   // Event Wiring
+  function watchAccount() {
+    const a = window.PerfumeAccount;
+    if (!a || !a.onChange) return;
+    a.onChange(() => {
+      render();
+    });
+  }
+
   function bindEvents() {
     el.searchInput.addEventListener("input", (e) => {
       state.search = e.target.value;
@@ -1099,4 +1151,5 @@
   populateBrands();
   bindEvents();
   render();
+  watchAccount();
 })();
