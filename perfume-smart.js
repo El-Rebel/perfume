@@ -284,9 +284,7 @@
     ".ps-daily-name{margin:0;font-family:var(--font-serif);font-size:22px;font-weight:700;color:var(--espresso);line-height:1.2}",
     ".ps-daily-brand{margin:4px 0 0;font-size:12.5px;color:var(--muted)}",
     ".ps-daily-line{margin:6px 0 10px;font-size:12.5px;color:var(--muted);line-height:1.7}",
-    ".ps-duo{display:grid;grid-template-columns:1fr;gap:18px;margin:0 0 30px;align-items:start}",
-    ".ps-duo>.ps-daily,.ps-duo>.wx-card{margin:0;min-width:0}",
-    "@media (min-width:980px){.ps-duo{grid-template-columns:1fr 1fr}}",
+    "@media (min-width:900px){.ps-daily-head{width:fit-content;margin-inline:auto}.ps-daily-body{width:fit-content;max-width:640px;margin-inline:auto}}",
     ".ps-pill{position:fixed;left:14px;bottom:14px;z-index:45;display:none;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--espresso);background:var(--espresso);color:#fff;font-family:inherit;font-size:13px;box-shadow:var(--shadow-md);cursor:pointer}",
     ".ps-pill.is-on{display:inline-flex}",
     ".ps-cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}",
@@ -561,7 +559,6 @@
       "</span>" +
       "</div>";
     hero.parentNode.insertBefore(sec, hero.nextSibling);
-    watchDuo();
     sec.setAttribute("role", "button");
     sec.setAttribute("tabindex", "0");
     sec.setAttribute("aria-label", "شوف تفاصيل " + p.name);
@@ -589,31 +586,6 @@
         }
       }, 300000);
     }
-  }
-
-  /* عطر اليوم وجو النهاردة جنب بعض على الشاشات الكبيرة، تحت بعض على الموبايل */
-  function layoutDuo() {
-    var d = document.getElementById("psDaily");
-    var w = document.getElementById("wxCard");
-    if (!d || !w) return false;
-    var wrap = document.querySelector(".ps-duo");
-    if (wrap && wrap.contains(d) && wrap.contains(w)) return true;
-    if (!wrap) {
-      wrap = document.createElement("div");
-      wrap.className = "ps-duo";
-      d.parentNode.insertBefore(wrap, d);
-    }
-    wrap.appendChild(d);
-    wrap.appendChild(w);
-    return true;
-  }
-
-  function watchDuo() {
-    if (layoutDuo()) return;
-    var n = 0;
-    var t = setInterval(function () {
-      if (layoutDuo() || ++n > 25) clearInterval(t);
-    }, 400);
   }
 
   /* ------------------------------------------------------------------ *
