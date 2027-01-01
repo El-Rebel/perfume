@@ -19,6 +19,8 @@
     favoritesOnly: false,
     likeMine: false,
     ratedOnly: false,
+    haveOnly: false,
+    wantOnly: false,
     egyptianBrandsOnly: false,
     season: null,
     noteFilter: null,
@@ -43,6 +45,8 @@
     toggleFavBtn: document.getElementById("toggleFavBtn"),
     toggleLikeMineBtn: document.getElementById("toggleLikeMineBtn"),
     toggleRatedBtn: document.getElementById("toggleRatedBtn"),
+    toggleHaveBtn: document.getElementById("toggleHaveBtn"),
+    toggleWantBtn: document.getElementById("toggleWantBtn"),
     toggleEgyptianBtn: document.getElementById("toggleEgyptianBtn"),
     toggleAdvFiltersBtn: document.getElementById("toggleAdvFiltersBtn"),
     advFiltersPanel: document.getElementById("advFiltersPanel"),
@@ -169,6 +173,16 @@
       if (disliked.has(n)) score -= 0.6;
     });
     return score;
+  }
+
+  function shelfIds(key) {
+    const a = window.PerfumeAccount;
+    if (!a || !a.ready || !a.ready() || !a.profile) return [];
+    const prof = a.profile() || {};
+    const shelves = prof.shelves || {};
+    const ids = Array.isArray(shelves[key]) ? shelves[key] : [];
+    /* بنعدّ اللي موجود في الكتالوج بس، عشان الرقم على الزرار يطابق اللي بيتعرض */
+    return ids.filter((id) => PERFUMES.some((p) => p.id === id));
   }
 
   function myRating(id) {
@@ -340,6 +354,8 @@
       }
 
       if (state.ratedOnly && !myRating(p.id)) return false;
+      if (state.haveOnly && !shelfIds("have").includes(p.id)) return false;
+      if (state.wantOnly && !shelfIds("want").includes(p.id)) return false;
 
       if (q) {
         const haystack = [
@@ -587,6 +603,18 @@
       el.toggleRatedBtn.setAttribute("aria-pressed", String(state.ratedOnly));
       el.toggleRatedBtn.textContent = ratedCount ? `جربته (${ratedCount})` : "جربته";
       el.toggleRatedBtn.hidden = !ratedCount;
+    }
+    if (el.toggleHaveBtn) {
+      const haveCount = shelfIds("have").length;
+      el.toggleHaveBtn.setAttribute("aria-pressed", String(state.haveOnly));
+      el.toggleHaveBtn.textContent = `عندي (${haveCount})`;
+      el.toggleHaveBtn.hidden = !haveCount;
+    }
+    if (el.toggleWantBtn) {
+      const wantCount = shelfIds("want").length;
+      el.toggleWantBtn.setAttribute("aria-pressed", String(state.wantOnly));
+      el.toggleWantBtn.textContent = `عايزه (${wantCount})`;
+      el.toggleWantBtn.hidden = !wantCount;
     }
     el.toggleEgyptianBtn.setAttribute("aria-pressed", String(state.egyptianBrandsOnly));
     el.clearSearchBtn.hidden = !state.search.trim();
@@ -1027,6 +1055,20 @@
     if (el.toggleRatedBtn) {
       el.toggleRatedBtn.addEventListener("click", () => {
         state.ratedOnly = !state.ratedOnly;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+    if (el.toggleHaveBtn) {
+      el.toggleHaveBtn.addEventListener("click", () => {
+        state.haveOnly = !state.haveOnly;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+    if (el.toggleWantBtn) {
+      el.toggleWantBtn.addEventListener("click", () => {
+        state.wantOnly = !state.wantOnly;
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
