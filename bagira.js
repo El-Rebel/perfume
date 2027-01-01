@@ -185,7 +185,7 @@
 
     /* ترحيب */
     if (/^(هاي|هلا|سلام|السلام|ازيك|إزيك|صباح|مساء|hello|hi)\b/i.test(text) || text.length <= 3) {
-      return { text: "أهلًا 👋 أنا **باجيرا**، مساعد العطور في قارورة. اسألني مثلًا:\n• «بكام Sauvage Eau de Parfum؟»\n• «عطور دخانية تحت ١٠٠٠»\n• «بديل أرخص لـ Le Male»" };
+      return { text: "أهلًا، أنا **باجيرا**، مساعد العطور في قارورة. اسألني مثلًا:\n• «بكام Sauvage Eau de Parfum؟»\n• «عطور دخانية تحت ١٠٠٠»\n• «بديل أرخص لـ Le Male»" };
     }
 
     var clean = cleanQuery(text);
@@ -287,7 +287,7 @@
       ".bagira-card b{display:block;font-size:12.5px;color:var(--espresso,#3b2d26)}",
       ".bagira-card span{display:block;font-size:11.5px;color:var(--muted,#8b7d73);margin-top:2px}",
       ".bagira-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px 0}",
-      ".bagira-chip{border:1px solid var(--border,#e7ded6);background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:11.5px;color:var(--espresso,#3b2d26);cursor:pointer}",
+      ".bagira-chip{border:1px solid var(--border,#e7ded6);background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:11.5px;color:var(--espresso,#3b2d26);cursor:pointer;max-width:100%;white-space:normal;text-align:right;line-height:1.5}",
       ".bagira-chip:hover{border-color:var(--gold,#b08d57)}",
       ".bagira-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--border,#e7ded6);background:#fff}",
       ".bagira-in{flex:1;height:40px;border-radius:12px;border:1px solid var(--border,#e7ded6);padding:0 12px;font:inherit;font-size:13px}",
@@ -340,14 +340,22 @@
       d.className = "bagira-msg " + who;
       d.innerHTML = html;
       log.appendChild(d);
-      log.scrollTop = log.scrollHeight;
+      if (who === "me") log.scrollTop = log.scrollHeight;
       return d;
+    }
+
+    /* بنوّدي أول الرسالة نفسها مش آخرها، عشان يقرا الرد من أوله */
+    function showFrom(node) {
+      if (!node) return;
+      var top = node.offsetTop - log.offsetTop - 6;
+      log.scrollTop = Math.max(0, top);
     }
 
     function cardBlock(list) {
       if (!list || !list.length) return;
       var wrap = document.createElement("div");
       wrap.className = "bagira-cards";
+      wrap.setAttribute("data-bagira-cards", "1");
       list.forEach(function (c) {
         var b = document.createElement("button");
         b.type = "button";
@@ -364,17 +372,17 @@
         wrap.appendChild(b);
       });
       log.appendChild(wrap);
-      log.scrollTop = log.scrollHeight;
     }
 
     function say(raw) {
       bubble(md(raw), "me");
       var r = reply(raw);
-      bubble(md(r.text), "bot");
+      var b = bubble(md(r.text), "bot");
       if (r.cards) cardBlock(r.cards);
+      showFrom(b);
     }
 
-    ["بكام Sauvage Eau de Parfum؟", "عطور دخانية تحت ١٠٠٠", "بديل أرخص لـ Le Male"].forEach(function (q) {
+    ["بكام Sauvage Eau de Parfum؟", "عطور دخانية تحت 1000", "بديل أرخص لـ Le Male"].forEach(function (q) {
       var c = document.createElement("button");
       c.type = "button";
       c.className = "bagira-chip";
@@ -401,7 +409,8 @@
       panel.hidden = false;
       fab.hidden = true;
       if (!log.childNodes.length) {
-        bubble(md("أهلًا 👋 أنا **باجيرا**. بعرف كل عطور كتالوج قارورة: الأسعار، النوتات، الموسم، والبدائل. اسألني."), "bot");
+        bubble(md("أهلًا، أنا **باجيرا**. بعرف كل عطور كتالوج قارورة: الأسعار، النوتات، الموسم، والبدائل. اسألني."), "bot");
+        log.scrollTop = 0;
       }
       input.focus();
     });
