@@ -26,21 +26,14 @@
     if (btn) return btn;
     var actions = document.querySelector(".topbar-actions");
     if (!actions) return null;
-    var sep = document.createElement("span");
-    sep.className = "topbar-sep";
-    sep.setAttribute("aria-hidden", "true");
-    sep.textContent = "•";
-    sep.id = "qarouraBroadcastSep";
-    sep.style.display = "none";
     btn = document.createElement("button");
     btn.type = "button";
     btn.id = "qarouraBroadcastBtn";
     btn.className = "topbar-link";
-    btn.textContent = "إشعار عام";
+    btn.textContent = "إشعار";
     btn.title = "إشعار لكل المشتركين";
     btn.style.display = "none";
     btn.addEventListener("click", open);
-    actions.insertBefore(sep, actions.firstChild);
     actions.insertBefore(btn, actions.firstChild);
     return btn;
   }
@@ -49,8 +42,6 @@
     var el = on ? ensureButton() : btn;
     if (!el) return;
     el.style.display = on ? "" : "none";
-    var sep = document.getElementById("qarouraBroadcastSep");
-    if (sep) sep.style.display = on ? "" : "none";
     document.dispatchEvent(new CustomEvent("qaroura-owner", { detail: { on: on } }));
   }
 
@@ -111,7 +102,7 @@
       })
       .then(function () {
         busy = false;
-        if (btn) btn.textContent = "إشعار عام";
+        if (btn) btn.textContent = "إشعار";
       });
   }
 
