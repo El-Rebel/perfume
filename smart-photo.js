@@ -309,6 +309,10 @@
   }
 
   function showBottle(raw, matches) {
+    var S = smart();
+    if (S && S.rankMatches && matches && matches.length) {
+      matches = S.rankMatches(matches);
+    }
     var best = matches.length ? matches[0].p : null;
     var html = '<div class="ss-read">قرأت: ' + esc(String(raw || "").slice(0, 120) || "—") + "</div>";
 

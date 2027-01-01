@@ -58,6 +58,8 @@
       else out += " ";
     }
     return out
+      .replace(/\b(ml|مل|لتر|l|liter|grams?|جم|جرام|oz)\b/g, " ")
+      .replace(/\b\d{1,4}\b/g, " ")
       .replace(/[aeiouwy]/g, "")
       .replace(/(.)\1+/g, "$1")
       .replace(/\s+/g, " ")
@@ -81,8 +83,20 @@
     return prev[n];
   }
 
+  /* توحيد الحروف اللي بتتكتب بأكتر من شكل: v/f و g/j و p/b و q/k */
+  function fold(s) {
+    return String(s || "")
+      .replace(/v/g, "f")
+      .replace(/g/g, "j")
+      .replace(/p/g, "b")
+      .replace(/q/g, "k")
+      .replace(/c(?!h)/g, "k");
+  }
+
   function similar(a, b) {
     if (!a || !b) return 0;
+    a = fold(a);
+    b = fold(b);
     if (a === b) return 1;
     if (a.length >= 3 && b.length >= 3 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)) return 0.92;
     var d = lev(a, b);
@@ -189,47 +203,164 @@
     return window.PERFUMES || [];
   }
 
+  function isMirrorEntry(p) {
+    var fl = String(p.familyLine || "");
+    return /ميرور|mirror|تقل[يى]د|clone/i.test(fl);
+  }
+
   function nameKeys(p) {
     var keys = [];
     if (p.name) keys.push(String(p.name));
     if (p.brandEn) keys.push(String(p.brandEn));
     if (p.brand) keys.push(String(p.brand));
-    if (p.familyLine) keys.push(String(p.familyLine));
+    if (p.familyLine && !isMirrorEntry(p)) keys.push(String(p.familyLine));
     return keys;
+  }
+
+  /* مطابقة بالكلمات: كل كلمة في اللي كتبه لازم تكون موجودة في اسم العطر
+     أو البراند، والدرجة بتقل لو فيه كلمات من غير مقابل. */
+  function scoresOf(words, key) {
+    var kt = key.split(" ").filter(Boolean);
+    var out = [];
+    for (var i = 0; i < words.length; i++) {
+      var best = 0;
+      for (var j = 0; j < kt.length; j++) {
+        var s = similar(words[i], kt[j]);
+        if (s > best) best = s;
+      }
+      out.push(best);
+    }
+    return out;
+  }
+
+  function tokenScore(words, key) {
+    var kt = key.split(" ").filter(Boolean);
+    if (!kt.length || !words.length) return 0;
+    var sum = 0, covered = 0;
+    for (var i = 0; i < words.length; i++) {
+      var best = 0;
+      for (var j = 0; j < kt.length; j++) {
+        var s = similar(words[i], kt[j]);
+        if (s > best) best = s;
+      }
+      sum += best;
+      if (best >= 0.6) covered++;
+    }
+    var avg = sum / words.length;
+    var coverage = covered / words.length;
+    return avg * (0.6 + 0.4 * coverage);
   }
 
   function scorePerfume(p, words) {
     var keys = nameKeys(p).map(skeleton).filter(Boolean);
     var best = 0;
-    for (var i = 0; i < words.length; i++) {
-      var w = words[i];
-      if (!w) continue;
-      for (var k = 0; k < keys.length; k++) {
-        var key = keys[k];
-        var s = similar(w, key);
-        if (s < 0.62) {
-          var parts = key.split(" ");
-          for (var j = 0; j < parts.length; j++) {
-            var s2 = similar(w, parts[j]);
-            if (s2 > s) s = s2;
-          }
-        }
-        if (s > best) best = s;
-      }
+    for (var k = 0; k < keys.length; k++) {
+      var s = tokenScore(words, keys[k]);
+      if (s > best) best = s;
     }
     return best;
   }
 
+  /* الميرور: عطر اسمه بالعربي وبيطابق اسم عطر عالمي مكتوب باللاتيني.
+     بنحسبها مرة واحدة ونحتفظ بالخريطة. */
+  var mirrorIds = null;
+
+  function buildMirrors() {
+    if (mirrorIds) return mirrorIds;
+    mirrorIds = {};
+    var all = catalogue();
+    var latin = [];
+    for (var i = 0; i < all.length; i++) {
+      var nm = String(all[i].name || "");
+      if (/[A-Za-z]/.test(nm) && !/[\u0600-\u06FF]/.test(nm)) {
+        latin.push({ p: all[i], sk: skeleton(nm) });
+      }
+    }
+    for (var j = 0; j < all.length; j++) {
+      var p = all[j];
+      if (isMirrorEntry(p)) { mirrorIds[String(p.id)] = "familyLine"; continue; }
+      var nmAr = String(p.name || "");
+      if (!/[\u0600-\u06FF]/.test(nmAr)) continue;
+      var skAr = skeleton(nmAr);
+      if (!skAr) continue;
+      var arWords = skAr.split(" ").filter(Boolean);
+      for (var k = 0; k < latin.length; k++) {
+        var L = latin[k];
+        if (!L.sk) continue;
+        var lw = L.sk.split(" ").filter(Boolean);
+        var sc = lw.length ? similar(arWords[0], lw[0]) : 0;
+        if (sc >= 0.72) {
+          mirrorIds[String(p.id)] = String(L.p.id);
+          break;
+        }
+      }
+    }
+    return mirrorIds;
+  }
+
+  function originalBonus(p) {
+    var b = 0;
+    var brandEn = String(p.brandEn || "");
+    if (/[A-Za-z]/.test(brandEn)) b += 0.3;
+    if (p.familyLine && !isMirrorEntry(p)) b += 0.04;
+    var mirrors = buildMirrors();
+    if (mirrors[String(p.id)] || isMirrorEntry(p)) b -= 0.6;
+    if (p.isEgyptian && !/[A-Za-z]/.test(brandEn)) b -= 0.05;
+    return b;
+  }
+
+  function latinBrand(p) {
+    return /[A-Za-z]/.test(String(p.brandEn || "")) ? 1 : 0;
+  }
+
+  function rank(hits) {
+    hits.forEach(function (h) { h.base = h.score; });
+    var bestOriginal = 0;
+    hits.forEach(function (h) {
+      if (!isMirrorEntry(h.p) && h.score > bestOriginal) bestOriginal = h.score;
+    });
+    if (bestOriginal >= 0.55) {
+      hits.forEach(function (h) {
+        if (isMirrorEntry(h.p) && h.score > bestOriginal - 0.01) h.score = bestOriginal - 0.01;
+      });
+    }
+    hits.sort(function (a, b) {
+      if (Math.abs(b.score - a.score) > 0.02) return b.score - a.score;
+      var am = isMirrorEntry(a.p) ? 1 : 0, bm = isMirrorEntry(b.p) ? 1 : 0;
+      if (am !== bm) return am - bm;                      // الأصل قبل الميرور
+      if (latinBrand(a.p) !== latinBrand(b.p)) return latinBrand(b.p) - latinBrand(a.p);
+      var ap = a.p.price ? 1 : 0, bp = b.p.price ? 1 : 0;
+      if (ap !== bp) return bp - ap;                       // اللي ليه سعر متحقق الأول
+      return String(a.p.name).length - String(b.p.name).length;
+    });
+    return hits;
+  }
+
   function matchPerfumes(text, limit) {
-    var words = skeleton(text).split(" ").filter(function (w) { return w.length >= 2; });
+    var words = skeleton(text).split(" ").filter(Boolean);
     if (!words.length) return [];
+    if (!words.some(function (w) { return w.length >= 2; })) return [];
+    words = words.slice(0, 6);
     var out = [];
     catalogue().forEach(function (p) {
       var s = scorePerfume(p, words);
-      if (s >= 0.62) out.push({ p: p, score: s });
+      if (s >= 0.55) out.push({ p: p, score: s });
     });
-    out.sort(function (a, b) { return b.score - a.score; });
-    return out.slice(0, limit || 5);
+    rank(out);
+    return out.filter(function (h) { return h.score >= 0.62; }).slice(0, limit || 5);
+  }
+
+  function rankMatches(list) {
+    var hits = (list || []).map(function (m) { return { p: m.p, score: Number(m.score) || 0 }; });
+    return rank(hits);
+  }
+
+  function isAmbiguous(hits) {
+    if (!hits || hits.length < 2) return false;
+    var a = hits[0], b = hits[1];
+    if (a.p.brand === b.p.brand) return false;
+    if (isMirrorEntry(a.p) !== isMirrorEntry(b.p)) return false;
+    return Math.abs(a.score - b.score) <= 0.02;
   }
 
   /* ------------------------------------------------------------------ *
@@ -410,15 +541,52 @@
     return added;
   }
 
+  function askWhich(info) {
+    var bar = understoodBar([], null);
+    if (!bar) return;
+    bar.hidden = false;
+    bar.innerHTML = "";
+    var label = document.createElement("span");
+    label.className = "smart-chips-label";
+    label.textContent = "أي «" + info.part + "»؟";
+    bar.appendChild(label);
+    info.hits.forEach(function (h) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "smart-chip";
+      b.style.cursor = "pointer";
+      b.textContent = h.p.name + " — " + h.p.brand + (h.p.price ? " · " + h.p.price + " ج.م" : "");
+      b.addEventListener("click", function () {
+        var next = info.parts.slice();
+        next[info.index] = h.p.name;
+        var input = document.getElementById("searchInput");
+        if (input) input.value = "قارن " + next.join(" مع ");
+        understoodBar([], null);
+        setTimeout(function () { tryCompare("قارن " + next.join(" مع ")); }, 60);
+      });
+      bar.appendChild(b);
+    });
+    var cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "smart-chips-clear";
+    cancel.textContent = "بلاش";
+    cancel.addEventListener("click", function () { clearSmart(); });
+    bar.appendChild(cancel);
+  }
+
   function tryCompare(text) {
     if (!/^(قارن|قارني|قارنلي|مقارنه|اعمل مقارنه)/.test(normAr(text))) return false;
     var parts = splitCompare(text);
     if (parts.length < 2) return false;
     var picked = [];
+    var ask = null;
     for (var i = 0; i < parts.length && picked.length < 2; i++) {
-      var hits = matchPerfumes(parts[i], 1);
-      if (hits.length && hits[0].score >= 0.62) picked.push(hits[0].p.id);
+      var hits = matchPerfumes(parts[i], 3);
+      if (!hits.length) continue;
+      if (isAmbiguous(hits)) { ask = { part: parts[i], hits: hits.slice(0, 3), parts: parts, index: i }; break; }
+      picked.push(hits[0].p.id);
     }
+    if (ask) { askWhich(ask); return true; }
     if (picked.length < 2) return false;
     var input = document.getElementById("searchInput");
     if (input) {
@@ -506,6 +674,8 @@
   window.QAROURA_SMART = {
     parse: parse,
     matchPerfumes: matchPerfumes,
+    rankMatches: rankMatches,
+    isAmbiguous: isAmbiguous,
     priceFromText: function (text) { return findPrice(text); },
     skeleton: skeleton,
     similar: similar,
