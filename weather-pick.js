@@ -37,6 +37,15 @@
     ".wx-name{font-size:13px;color:var(--espresso);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".wx-meta{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".wx-why{font-size:10.5px;color:var(--slate-ink)}",
+    ".wx-loc-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;overflow:hidden;transition:max-height var(--dur) var(--ease),opacity var(--dur) var(--ease),margin var(--dur) var(--ease);max-height:90px;opacity:1}",
+    ".wx-loc-row.is-going{max-height:0;opacity:0;margin-top:0}",
+    ".wx-loc{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--brand-accent);background:#fff;color:var(--brand-accent-deep);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}",
+    ".wx-loc:hover{background:var(--brand-accent);color:var(--brand-ink)}",
+    ".wx-loc:focus-visible{outline:2px solid var(--gold);outline-offset:3px}",
+    ".wx-loc[disabled]{opacity:.6;cursor:default}",
+    ".wx-loc svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;flex-shrink:0}",
+    ".wx-loc-note{margin:0;font-size:11.5px;line-height:1.6;color:#a9482f;flex:1 1 100%}",
+    "@media (prefers-reduced-motion: reduce){.wx-loc-row,.wx-loc{transition:none!important}}",
     "@media (prefers-reduced-motion: reduce){.wx-item,.wx-item:hover,.wx-item:focus-visible,.wx-item img{transform:none!important;transition:none!important}}"
   ].join("\n");
 
@@ -158,48 +167,124 @@
     return out;
   }
 
-  function render(data, place, credit) {
-    if (document.getElementById("wxCard")) return;
-    var hero = document.querySelector(".catalog-container .hero");
-    if (!hero) return;
+  function chipHtml() {
+    return (
+      '<div class="wx-loc-row" id="wxLocRow">' +
+      '<button type="button" class="wx-loc" id="wxLocBtn">' +
+      '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>' +
+      "شغّل الجو على موقعك</button>" +
+      '<p class="wx-loc-note" id="wxLocNote" hidden></p>' +
+      "</div>"
+    );
+  }
+
+  function wireChip() {
+    var btn = document.getElementById("wxLocBtn");
+    if (!btn || btn._wx) return;
+    btn._wx = 1;
+    btn.addEventListener("click", onChipTap);
+  }
+
+  function dropChip() {
+    var row = document.getElementById("wxLocRow");
+    if (!row) return;
+    row.classList.add("is-going");
+    setTimeout(function () {
+      if (row.parentNode) row.parentNode.removeChild(row);
+    }, 240);
+  }
+
+  function onChipTap() {
+    var btn = document.getElementById("wxLocBtn");
+    var note = document.getElementById("wxLocNote");
+    if (note) {
+      note.hidden = true;
+      note.textContent = "";
+    }
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "بنجيب موقعك…";
+    }
+    askPosition(function (pos) {
+      if (!pos) {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML =
+            '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>' +
+            "شغّل الجو على موقعك";
+        }
+        if (note) {
+          note.textContent = "المتصفح مانع الموقع — اسمح بيه من إعداداته.";
+          note.hidden = false;
+        }
+        return;
+      }
+      saveGeo({ ok: true, lat: pos.lat, lon: pos.lon });
+      startWithPlace(pos, true);
+    });
+  }
+
+  function paint(sec, data, place, credit, fallback) {
     var t = Math.round(data.temperature);
     var rule = RULES[bucket(t)];
     var picks = pickFor(rule, t, data.humidity);
     if (!picks.length) return;
 
-    var sec = document.createElement("section");
+    sec.querySelector(".wx-head").innerHTML =
+      "<strong>جو النهاردة في " + esc(place || CITY) + "</strong><span>" + esc(credit || "من Open-Meteo") + "</span>";
+    sec.querySelector(".wx-now").innerHTML =
+      '<span class="wx-temp">' + fmt(t) + "°</span><span>" + esc(weatherText(data.code)) +
+      " · رطوبة " + fmt(data.humidity) + "% · جو " + esc(rule.label) + " — العطور دي تناسبه:</span>";
+    sec.querySelector(".wx-list").innerHTML = picks
+      .map(function (s) {
+        var p = s.p;
+        return (
+          '<button type="button" class="wx-item" data-wx-open="' + esc(p.id) + '">' +
+          '<img src="' + esc(p.image || "") + '" alt="" loading="lazy" />' +
+          '<span class="wx-body">' +
+          '<span class="wx-name">' + esc(p.name) + "</span>" +
+          '<span class="wx-meta">' + esc(p.brand) + (p.price ? " · " + fmt(p.price) + " ج.م" : "") + "</span>" +
+          '<span class="wx-why">' + esc(s.why) + "</span>" +
+          "</span></button>"
+        );
+      })
+      .join("");
+
+    /* الخانة بتظهر بس لما الكارت واقع على المنصورة، وبتنطبق بنفس ارتفاعها عشان مفيش قفزة */
+    var row = document.getElementById("wxLocRow");
+    if (fallback && !row) {
+      sec.insertAdjacentHTML("beforeend", chipHtml());
+      wireChip();
+    } else if (!fallback && row) {
+      dropChip();
+    }
+  }
+
+  function render(data, place, credit, fallback) {
+    var sec = document.getElementById("wxCard");
+    if (sec) {
+      paint(sec, data, place, credit, fallback);
+      return;
+    }
+    var hero = document.querySelector(".catalog-container .hero");
+    if (!hero) return;
+    sec = document.createElement("section");
     sec.id = "wxCard";
     sec.className = "wx-card";
     sec.innerHTML =
-      '<div class="wx-head"><strong>جو النهاردة في ' + esc(place || CITY) + "</strong><span>" + esc(credit || "من Open-Meteo") + "</span></div>" +
-      '<p class="wx-now"><span class="wx-temp">' + fmt(t) + "°</span><span>" + esc(weatherText(data.code)) +
-      " · رطوبة " + fmt(data.humidity) + "% · جو " + esc(rule.label) + " — العطور دي تناسبه:</span></p>" +
-      '<div class="wx-list">' +
-      picks
-        .map(function (s) {
-          var p = s.p;
-          return (
-            '<button type="button" class="wx-item" data-wx-open="' + esc(p.id) + '">' +
-            '<img src="' + esc(p.image || "") + '" alt="" loading="lazy" />' +
-            '<span class="wx-body">' +
-            '<span class="wx-name">' + esc(p.name) + "</span>" +
-            '<span class="wx-meta">' + esc(p.brand) + (p.price ? " · " + fmt(p.price) + " ج.م" : "") + "</span>" +
-            '<span class="wx-why">' + esc(s.why) + "</span>" +
-            "</span></button>"
-          );
-        })
-        .join("") +
-      "</div>";
-
+      '<div class="wx-head"></div><p class="wx-now"></p><div class="wx-list"></div>';
     var daily = document.getElementById("psDaily");
     var anchor = daily || hero;
     anchor.parentNode.insertBefore(sec, anchor.nextSibling);
-
-    sec.querySelectorAll("[data-wx-open]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        document.dispatchEvent(new CustomEvent("perfume-open", { detail: { id: btn.getAttribute("data-wx-open") } }));
-      });
+    /* مستمع واحد على القايمة بدل ما نربط كل صف لوحده مع كل تحديث */
+    sec.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("[data-wx-open]") : null;
+      if (!btn) return;
+      document.dispatchEvent(new CustomEvent("perfume-open", { detail: { id: btn.getAttribute("data-wx-open") } }));
     });
+    paint(sec, data, place, credit, fallback);
   }
 
   function fromCache(loc) {
@@ -274,9 +359,10 @@
   }
 
   function fetchWeather(lat, lon, loc, place, credit) {
+    var fallback = loc === "mansoura";
     var cached = fromCache(loc);
     if (cached) {
-      render(cached, place, credit);
+      render(cached, place, credit, fallback);
       return;
     }
     var url =
@@ -296,7 +382,7 @@
           loc: loc
         };
         saveCache(data);
-        render(data, place, credit);
+        render(data, place, credit, fallback);
       })
       .catch(function () {
         /* من غير نت؟ مفيش كارت. مش هنخترع جو. */
