@@ -153,14 +153,14 @@
   function similarFor(p) {
     if (!idx) buildIndex();
     var me = entryOf(p.id);
-    var out = [];
+    var mirrors = [];
     var seen = {};
     seen[p.id] = 1;
 
-    function add(other, tag, note) {
+    function addMirror(other, tag, note) {
       if (!other || seen[other.id]) return;
       seen[other.id] = 1;
-      out.push({ p: other, tag: tag, note: note || "" });
+      mirrors.push({ p: other, tag: tag, note: note || "" });
     }
 
     var target = mirrorTargetName(p);
@@ -168,14 +168,14 @@
 
     if (target) {
       original = findOriginal(target, p.id);
-      if (original) add(original, "النسخة الأصلية", "الأصل اللي بيتقال عليه");
+      if (original) addMirror(original, "النسخة الأصلية", "الأصل اللي بيتقال عليه");
       for (var i = 0; i < list().length; i++) {
         var other = list()[i];
         if (other.id === p.id) continue;
         var ot = mirrorTargetName(other);
         if (!ot) continue;
         var matches = original ? findOriginal(ot, other.id) === original : tokens(ot).join(" ") === tokens(target).join(" ");
-        if (matches) add(other, "ميرور", "نسخة تانية من نفس الأصل");
+        if (matches) addMirror(other, "ميرور", "نسخة تانية من نفس الأصل");
       }
     } else {
       for (var j = 0; j < idx.length; j++) {
@@ -184,39 +184,50 @@
         var ct = mirrorTargetName(cand.p);
         if (!ct) continue;
         var o = findOriginal(ct, cand.p.id);
-        if (o && o.id === p.id) add(cand.p, "ميرور", "نسخة أرخص من العطر ده");
+        if (o && o.id === p.id) addMirror(cand.p, "ميرور", "نسخة أرخص من العطر ده");
       }
     }
 
-    /* قريب في النوتات */
+    /* «قريب في النوتات»: الترتيب من النوتات المشتركة نفسها.
+       لو النوتات المشتركة قليلة، بنوسّع الشرط شوية بدل ما نرجّع فاضي. */
     var sims = [];
     for (var k = 0; k < idx.length; k++) {
       var e = idx[k];
       if (e.p.id === p.id || seen[e.p.id]) continue;
       if (e.p.category !== p.category) continue;
+      var shared = sharedNotes(me.n, e.n);
+      if (!shared.length) continue;
       var j2 = jac(me.n, e.n);
-      if (j2 < 0.35) continue;
-      var score = j2 + (e.p.family === p.family ? 0.25 : 0);
-      if (p.price && e.p.price && e.p.price < p.price) score += 0.05;
-      sims.push({ p: e.p, score: score, shared: sharedNotes(me.n, e.n) });
+      var sameFamily = e.p.family === p.family;
+      var score = j2 + (sameFamily ? 0.25 : 0) + shared.length * 0.04;
+      if (p.price && e.p.price && e.p.price < p.price) score += 0.03;
+      sims.push({ p: e.p, score: score, shared: shared, sameFamily: sameFamily });
     }
     sims.sort(function (a, b) {
-      return b.score - a.score;
-    });
-    sims.slice(0, 3).forEach(function (s) {
-      add(s.p, s.shared.length ? "نوتات قريبة" : "نفس العائلة", s.shared.slice(0, 3).join(" · "));
+      if (b.score !== a.score) return b.score - a.score;
+      return b.shared.length - a.shared.length;
     });
 
-    /* نفس العائلة لو لسه مفيش بدائل */
-    if (out.length < 2) {
-      for (var m = 0; m < list().length && out.length < 3; m++) {
+    var similar = sims.filter(function (x) { return x.shared.length >= 2; }).slice(0, 5);
+    if (similar.length < 3) {
+      var more = sims.filter(function (x) {
+        return x.shared.length === 1 && similar.indexOf(x) === -1;
+      });
+      similar = similar.concat(more.slice(0, 3 - similar.length));
+    }
+    if (!similar.length) {
+      for (var m = 0; m < list().length && similar.length < 3; m++) {
         var f = list()[m];
-        if (f.family === p.family && f.category === p.category) add(f, "نفس العائلة", f.family);
+        if (f.family === p.family && f.category === p.category && f.id !== p.id && !seen[f.id]) {
+          similar.push({ p: f, score: 0, shared: [], sameFamily: true });
+        }
       }
     }
 
     return {
-      items: out.slice(0, 4),
+      mirrors: mirrors.slice(0, 2),
+      mirrorCount: mirrors.length,
+      similar: similar,
       originalName: target && !original ? target : "",
       hasOriginal: !!original
     };
@@ -243,8 +254,10 @@
     ".ps-item:hover{border-color:var(--border-strong);background:var(--surface)}",
     ".ps-item img{width:44px;height:56px;object-fit:cover;border-radius:8px;background:var(--surface);flex-shrink:0}",
     ".ps-item-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:right;overflow:hidden}",
-    ".ps-item-name{display:block;min-width:0;max-width:100%;margin:0;font-size:13px;color:var(--espresso);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-    ".ps-item-meta{display:-webkit-box;min-width:0;max-width:100%;margin:0;font-size:11.5px;line-height:1.5;color:var(--muted);overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow-wrap:anywhere}",
+    ".ps-item-name{display:-webkit-box;min-width:0;max-width:100%;margin:0;font-size:13px;color:var(--espresso);font-weight:500;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow-wrap:anywhere}",
+    ".ps-item-meta{display:flex;flex-wrap:wrap;gap:2px 6px;min-width:0;max-width:100%;margin:0;font-size:11.5px;line-height:1.5;color:var(--muted)}",
+    ".ps-meta-part{white-space:nowrap;overflow-wrap:anywhere}",
+    ".ps-item-shared{display:block;font-size:11px;color:var(--gold-ink);line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".ps-tag{flex-shrink:0;font-size:10.5px;padding:3px 9px;border-radius:999px;background:var(--gold-bg);color:var(--gold-ink);border:1px solid #efe2c4;white-space:nowrap}",
     ".ps-tag.is-orig{background:var(--sage-bg);color:var(--sage-ink);border-color:#d7e6da}",
     ".ps-empty{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}",
@@ -320,35 +333,64 @@
     var sim = similarFor(p);
     var html = '<div class="ps-block" data-ps-block="1">';
 
-    html += '<div><p class="ps-title"><strong>الشبيه والبدائل</strong><span>من بيانات الكتالوج: ميرور، أو نوتات قريبة</span></p>';
-    if (sim.items.length) {
+    html += '<div><p class="ps-title"><strong>عطور شبهه</strong><span>بدائل قريبة منه، محسوبة من النوتات</span></p>';
+    if (sim.similar.length) {
       html += '<div class="ps-list">';
-      sim.items.forEach(function (it) {
+      sim.similar.forEach(function (it) {
         var o = it.p;
         var meta = [];
         if (o.brand) meta.push(o.brand);
         if (o.price) meta.push(fmt(o.price) + " ج.م");
         var pn = priceNote(p, o);
         if (pn) meta.push(pn);
-        if (it.note) meta.push(it.note);
+        var metaHtml = meta.map(function (x) { return '<span class="ps-meta-part">' + esc(x) + "</span>"; }).join("");
+        var sharedTxt = it.shared.length
+          ? "نوتات مشتركة: " + it.shared.slice(0, 3).join(" · ")
+          : (it.sameFamily ? "نفس العائلة: " + (o.family || "") : "");
         html +=
           '<button type="button" class="ps-item" data-ps-open="' + esc(o.id) + '">' +
           '<img src="' + esc(o.image || "") + '" alt="" loading="lazy" />' +
           '<span class="ps-item-body">' +
           '<span class="ps-item-name">' + esc(o.name) + "</span>" +
-          '<span class="ps-item-meta">' + esc(meta.join(" · ")) + "</span>" +
+          '<span class="ps-item-meta">' + metaHtml + "</span>" +
+          (sharedTxt ? '<span class="ps-item-shared">' + esc(sharedTxt) + "</span>" : "") +
           "</span>" +
-          '<span class="ps-tag' + (it.tag === "النسخة الأصلية" ? " is-orig" : "") + '">' + esc(it.tag) + "</span>" +
+          (it.shared.length ? '<span class="ps-tag">' + esc(it.shared.length) + " نوتة</span>" : "") +
           "</button>";
       });
       html += "</div>";
     } else {
-      html += '<p class="ps-empty">مفيش بديل قريب من العطر ده في الكتالوج لحد الآن — مبنخترعش بدائل. جرّب تشوف نفس العائلة العطرية: <strong>' + esc(p.family || "") + "</strong>.</p>";
+      html += '<p class="ps-empty">مفيش عطر قريب منه في النوتات لحد الآن — مبنخترعش بدائل. جرّب تشوف نفس العائلة العطرية: <strong>' + esc(p.family || "") + "</strong>.</p>";
+    }
+    html += "</div>";
+
+    if (sim.mirrors.length) {
+      html += '<div><p class="ps-title"><strong>نسخ وبدائل</strong><span>' +
+        (sim.mirrorCount > sim.mirrors.length ? "أقرب " + sim.mirrors.length + " من " + sim.mirrorCount : "من بيانات الكتالوج") +
+        "</span></p>";
+      html += '<div class="ps-list">';
+      sim.mirrors.forEach(function (it) {
+        var o = it.p;
+        var meta = [];
+        if (o.brand) meta.push(o.brand);
+        if (o.price) meta.push(fmt(o.price) + " ج.م");
+        var pn = priceNote(p, o);
+        if (pn) meta.push(pn);
+        html +=
+          '<button type="button" class="ps-item" data-ps-open="' + esc(o.id) + '">' +
+          '<img src="' + esc(o.image || "") + '" alt="" loading="lazy" />' +
+          '<span class="ps-item-body">' +
+          '<span class="ps-item-name">' + esc(o.name) + "</span>" +
+          '<span class="ps-item-meta">' + meta.map(function (x) { return '<span class="ps-meta-part">' + esc(x) + "</span>"; }).join("") + "</span>" +
+          "</span>" +
+          '<span class="ps-tag' + (it.tag === "النسخة الأصلية" ? " is-orig" : "") + '">' + esc(it.tag) + "</span>" +
+          "</button>";
+      });
+      html += "</div></div>";
     }
     if (sim.originalName) {
       html += '<p class="ps-empty">ده ميرور لـ <strong>' + esc(sim.originalName) + "</strong> — الأصل لسه مش موجود في الكتالوج.</p>";
     }
-    html += "</div>";
 
     if (signedIn()) {
       var tg = acct().getTarget(id);
