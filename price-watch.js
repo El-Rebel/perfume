@@ -259,11 +259,28 @@
     }
   }
 
+  function waitActive(reg) {
+    if (!reg || reg.active) return Promise.resolve(reg);
+    var worker = reg.installing || reg.waiting;
+    if (!worker) return Promise.resolve(reg);
+    return new Promise(function (resolve) {
+      var timer = setTimeout(function () {
+        resolve(reg);
+      }, 6000);
+      worker.addEventListener("statechange", function () {
+        if (worker.state === "activated") {
+          clearTimeout(timer);
+          resolve(reg);
+        }
+      });
+    });
+  }
+
   function doEnsureSubscription(askPermission, allowCreate) {
     if (allowCreate === false && !(Notification && Notification.permission === "granted")) {
       /* مسار تأكيد بس: مش بنعمل اشتراك جديد */
     }
-    return registration().then(function (reg) {
+    return registration().then(waitActive).then(function (reg) {
       if (!reg) return null;
       return reg.pushManager.getSubscription().then(function (sub) {
         if (sub) return sub;
