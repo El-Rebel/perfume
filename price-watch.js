@@ -206,7 +206,23 @@
     ".pw-note{font-size:11px;line-height:1.6;color:var(--muted-light)}",
     ".pw-banner{position:fixed;top:10px;left:10px;right:10px;z-index:9999;background:var(--espresso);color:#fdf8ec;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:12.5px;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.28);display:flex;gap:10px;align-items:flex-start}",
     ".pw-banner b{font-weight:700}",
-    ".pw-banner button{margin-inline-start:auto;background:none;border:0;color:#fdf8ec;font-size:18px;line-height:1;cursor:pointer;padding:0 2px}"
+    ".pw-banner button{margin-inline-start:auto;background:none;border:0;color:#fdf8ec;font-size:18px;line-height:1;cursor:pointer;padding:0 2px}",
+    ".pw-mine{width:min(560px,94vw);max-height:86vh;padding:0;border:1px solid var(--border);border-radius:18px;background:var(--cream,#fdf8ec);color:var(--espresso);overflow:hidden}",
+    ".pw-mine::backdrop{background:rgba(36,25,20,.45)}",
+    ".pw-mine-head{display:flex;align-items:center;gap:10px;padding:16px 18px 6px}",
+    ".pw-mine-head h3{margin:0;font-size:16px;font-weight:700}",
+    ".pw-mine-close{margin-inline-start:auto;background:none;border:0;font-size:22px;line-height:1;color:var(--muted-light);cursor:pointer;padding:0 4px}",
+    ".pw-mine-sub{padding:0 18px 10px;font-size:12px;color:var(--muted-light);line-height:1.7}",
+    ".pw-mine-list{padding:0 12px 16px;overflow:auto;max-height:calc(86vh - 110px)}",
+    ".pw-mine-row{display:flex;align-items:center;gap:12px;padding:11px 8px;border-bottom:1px solid var(--border)}",
+    ".pw-mine-row:last-child{border-bottom:0}",
+    ".pw-mine-img{width:44px;height:56px;border-radius:8px;object-fit:cover;background:#efe7da;flex:0 0 auto}",
+    ".pw-mine-txt{min-width:0;flex:1}",
+    ".pw-mine-name{font-size:13.5px;font-weight:600;line-height:1.5;cursor:pointer}",
+    ".pw-mine-meta{font-size:11.5px;color:var(--muted-light);line-height:1.6}",
+    ".pw-mine-off{border:1px solid var(--border);background:#fff;color:#8a2020;font-family:inherit;font-size:11px;height:30px;padding:0 11px;border-radius:999px;cursor:pointer;flex:0 0 auto}",
+    ".pw-mine-empty{padding:22px 12px;text-align:center;font-size:12.5px;color:var(--muted-light);line-height:1.9}",
+    ".pw-mine-note{margin:0 8px 10px;padding:9px 11px;border-radius:10px;background:#f6efdf;border:1px solid #e8dcc4;font-size:11.5px;color:#5b4a3a;line-height:1.7}"
   ].join("\n");
 
   function injectCss() {
@@ -308,6 +324,7 @@
             transient[p.id] = "مش قادر أشغّل الإشعارات دلوقتي، هنحاول تاني لما تفتح الصفحة.";
           }
           refresh(p);
+          syncTopLink();
           if (turningOn && res && res.ok) {
             banner("<div><b>تمام، متابع السعر</b></div><div>أول ما سعر " + esc(p.name) + " يتغير هيجيلك إشعار على الموبايل.</div>");
           }
@@ -338,6 +355,185 @@
         });
       });
     }
+  }
+
+  /* ------------------------------------------------------------------ *
+   * «متابعاتي»: كل عطر متابع + إلغاء المتابعة. المصدر هو السيرفر،
+   * ومعه اللي على الجهاز لو الإشعارات مش متفعّلة.
+   * ------------------------------------------------------------------ */
+
+  var mineBtn = null;
+
+  function watchCount() {
+    return Object.keys(read()).length;
+  }
+
+  function syncTopLink() {
+    var actions = document.querySelector(".topbar-actions");
+    if (!actions) return;
+    if (!mineBtn) {
+      mineBtn = document.createElement("button");
+      mineBtn.type = "button";
+      mineBtn.id = "pwMineBtn";
+      mineBtn.className = "topbar-link";
+      mineBtn.textContent = "متابعاتي";
+      mineBtn.addEventListener("click", openMine);
+      actions.insertBefore(mineBtn, actions.firstChild);
+    }
+    mineBtn.hidden = watchCount() === 0 && !mineBtn.getAttribute("data-server");
+  }
+
+  function ensureDialog() {
+    var dlg = document.getElementById("pwMineDialog");
+    if (dlg) return dlg;
+    dlg = document.createElement("dialog");
+    dlg.id = "pwMineDialog";
+    dlg.className = "pw-mine";
+    dlg.innerHTML =
+      '<div class="pw-mine-head"><h3>متابعاتي</h3>' +
+      '<button type="button" class="pw-mine-close" aria-label="إغلاق">×</button></div>' +
+      '<div class="pw-mine-sub">الأسعار اللي متابعها. أول ما سعر أي عطر فيهم يتغير هيجيلك إشعار على الموبايل.</div>' +
+      '<div class="pw-mine-list" id="pwMineList"></div>';
+    document.body.appendChild(dlg);
+    dlg.querySelector(".pw-mine-close").addEventListener("click", function () {
+      dlg.close();
+    });
+    dlg.addEventListener("click", function (e) {
+      if (e.target === dlg) dlg.close();
+    });
+    return dlg;
+  }
+
+  function serverWatches() {
+    if (!pushConfigured()) return Promise.resolve(null);
+    return ensureSubscription(false).then(function (sub) {
+      if (!sub) return null;
+      return fetch(PUSH.endpoint + "/list?endpoint=" + encodeURIComponent(sub.endpoint))
+        .then(function (r) {
+          return r.json();
+        })
+        .then(function (j) {
+          return j && j.ok ? j.watches : null;
+        })
+        .catch(function () {
+          return null;
+        });
+    });
+  }
+
+  /* بننزّل المتابعات اللي على السيرفر للجهاز ده، عشان الصفحة تعكس الحقيقة
+     حتى لو المستخدم مسح بيانات المتصفح. */
+  function syncFromServer() {
+    if (!pushConfigured()) return;
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    serverWatches().then(function (server) {
+      if (!server || !server.length) return;
+      var all = read();
+      var changed = false;
+      server.forEach(function (w) {
+        markServer(w.id, true);
+        if (!all[w.id]) {
+          all[w.id] = { price: w.price || 0, at: Date.now(), name: w.name };
+          changed = true;
+        }
+      });
+      if (changed) write(all);
+      syncTopLink();
+    });
+  }
+
+  function openMine() {
+    var dlg = ensureDialog();
+    var list = dlg.querySelector("#pwMineList");
+    list.innerHTML = '<div class="pw-mine-empty">بنجيب المتابعات…</div>';
+    if (!dlg.open) dlg.showModal();
+    serverWatches().then(function (server) {
+      renderMine(list, server);
+    });
+  }
+
+  function renderMine(list, server) {
+    var local = read();
+    var rows = [];
+    var seen = {};
+    var serverIds = {};
+
+    if (server) {
+      server.forEach(function (w) {
+        serverIds[w.id] = 1;
+        seen[w.id] = 1;
+        rows.push({ id: w.id, name: w.name || w.id, serverPrice: w.price, onServer: true });
+      });
+    }
+    Object.keys(local).forEach(function (id) {
+      if (seen[id]) return;
+      seen[id] = 1;
+      rows.push({ id: id, name: local[id].name || id, onServer: !!serverIds[id] });
+    });
+
+    mineBtn.setAttribute("data-server", server && server.length ? "1" : "");
+    mineBtn.hidden = rows.length === 0;
+
+    if (!rows.length) {
+      list.innerHTML =
+        '<div class="pw-mine-empty">مفيش عطور متابعة لسه.<br>افتح أي عطر ودوس «بلّغني لو السعر اتغير».</div>';
+      return;
+    }
+
+    var html = "";
+    if (!server) {
+      html +=
+        '<div class="pw-mine-note">الإشعارات مش متفعّلة على الجهاز ده، فالمتابعة شغالة هنا بس: بنقارن السعر كل مرة تفتح الصفحة.</div>';
+    }
+    rows.forEach(function (r) {
+      var p = perfumeById(r.id);
+      var name = p ? p.name : r.name;
+      var brand = p ? p.brand || p.brandEn || "" : "";
+      var price = p && p.price ? p.price : r.serverPrice || 0;
+      var img = p && p.image ? p.image : "";
+      var meta = brand ? esc(brand) + " · " : "";
+      meta += price ? "السعر الحالي " + fmtPrice(price) + " ج.م" : "السعر مش معروف";
+      html +=
+        '<div class="pw-mine-row" data-id="' + esc(r.id) + '">' +
+        (img ? '<img class="pw-mine-img" src="' + esc(img) + '" alt="" loading="lazy">' : '<span class="pw-mine-img"></span>') +
+        '<div class="pw-mine-txt">' +
+        '<div class="pw-mine-name" data-pw-open="' + esc(r.id) + '">' + esc(name) + "</div>" +
+        '<div class="pw-mine-meta">' + meta + "</div>" +
+        "</div>" +
+        '<button type="button" class="pw-mine-off" data-pw-off="' + esc(r.id) + '">إلغاء المتابعة</button>' +
+        "</div>";
+    });
+    list.innerHTML = html;
+
+    Array.prototype.forEach.call(list.querySelectorAll("[data-pw-open]"), function (el) {
+      el.addEventListener("click", function () {
+        var id = el.getAttribute("data-pw-open");
+        var dlg = document.getElementById("pwMineDialog");
+        if (dlg) dlg.close();
+        document.dispatchEvent(new CustomEvent("perfume-open", { detail: { id: id } }));
+      });
+    });
+
+    Array.prototype.forEach.call(list.querySelectorAll("[data-pw-off]"), function (el) {
+      el.addEventListener("click", function () {
+        var id = el.getAttribute("data-pw-off");
+        var row = el.closest(".pw-mine-row");
+        el.disabled = true;
+        el.textContent = "بنشيل…";
+        var all = read();
+        delete all[id];
+        write(all);
+        var p = perfumeById(id) || { id: id };
+        unsubscribeOnServer(p).then(function () {
+          if (row && row.parentNode) row.parentNode.removeChild(row);
+          transient[id] = "";
+          syncTopLink();
+          if (!list.querySelector(".pw-mine-row")) {
+            list.innerHTML = '<div class="pw-mine-empty">مفيش عطور متابعة لسه.</div>';
+          }
+        });
+      });
+    });
   }
 
   function banner(html) {
@@ -421,6 +617,8 @@
 
   function start() {
     injectCss();
+    syncTopLink();
+    syncFromServer();
     watch();
     checkChanges();
     syncPending();
