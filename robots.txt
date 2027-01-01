@@ -1,0 +1,5 @@
+# قارورة Qaroura
+User-agent: *
+Allow: /
+
+Sitemap: https://el-rebel.github.io/perfume/sitemap.xml
