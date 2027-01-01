@@ -20,7 +20,7 @@
     var items = inner.children;
     if (!items.length) return;
     var w = sec.clientWidth || 360;
-    var narrow = w < 700;
+    var narrow = window.innerWidth < 700;
     var iw = Math.round(narrow ? Math.max(44, Math.min(60, w / 6.6)) : Math.max(72, Math.min(96, w / 6.2)));
     var ih = Math.round(iw * 4 / 3);
     var rise = narrow ? 46 : 62;
@@ -36,6 +36,8 @@
       it.style.bottom = (up + 8) + "px";
       it.setAttribute("data-rot", String(Math.round(t * 12)));
       it.style.transform = "rotate(" + Math.round(t * 12) + "deg)";
+      it._cx = x;
+      it._cy = -(up + 8) - ih / 2;
     }
     sec.style.height = (ih + rise + 16) + "px";
   }
@@ -126,25 +128,23 @@
       items.push({
         el: els[i],
         rot: parseFloat(els[i].getAttribute("data-rot") || "0"),
-        depth: 1 - Math.abs(t) * 0.55,
+        depth: 1 - Math.abs(t) * 0.35,
         x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0
       });
     }
-    arcHover = { items: items, tx: 0, ty: 0 };
+    arcHover = { items: items, sec: sec, px: 0, py: 0, inside: false };
     var hero = sec.parentNode;
     if (!hero) return;
     hero.addEventListener("pointermove", function (e) {
       if (!arcHover) return;
-      var r = hero.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      arcHover.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
-      arcHover.ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+      arcHover.px = e.clientX;
+      arcHover.py = e.clientY;
+      arcHover.inside = true;
       kick();
     }, { passive: true });
     hero.addEventListener("pointerleave", function () {
       if (!arcHover) return;
-      arcHover.tx = 0;
-      arcHover.ty = 0;
+      arcHover.inside = false;
       kick();
     }, { passive: true });
   }
@@ -219,18 +219,33 @@
     var busy = false;
     if (arcHover) {
       var its = arcHover.items;
+      var box = arcHover.sec.getBoundingClientRect();
+      var radius = box.width < 700 ? 132 : 168;
       for (var i = 0; i < its.length; i++) {
         var it = its[i];
-        var tx = arcHover.tx * 16 * it.depth;
-        var ty = arcHover.ty * 9 * it.depth;
-        var tr = arcHover.tx * 3 * it.depth;
-        it.vx = it.vx * 0.74 + (tx - it.x) * 0.16;
+        var tx = 0, ty = 0, tr = 0;
+        if (arcHover.inside && box.width) {
+          var cx = box.left + box.width / 2 + (it.el._cx || 0);
+          var cy = box.top + box.height + (it.el._cy || 0);
+          var dx = arcHover.px - cx;
+          var dy = arcHover.py - cy;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < radius) {
+            var f = 1 - dist / radius;
+            f = f * f * (3 - 2 * f);
+            f *= it.depth;
+            ty = -9 * f;
+            tx = (dx / radius) * 6 * f;
+            tr = (dx / radius) * 5 * f;
+          }
+        }
+        it.vx = it.vx * 0.72 + (tx - it.x) * 0.2;
         it.x += it.vx;
-        it.vy = it.vy * 0.74 + (ty - it.y) * 0.16;
+        it.vy = it.vy * 0.72 + (ty - it.y) * 0.2;
         it.y += it.vy;
-        it.vr = it.vr * 0.74 + (tr - it.r) * 0.16;
+        it.vr = it.vr * 0.72 + (tr - it.r) * 0.2;
         it.r += it.vr;
-        if (Math.abs(it.x - tx) > 0.03 || Math.abs(it.y - ty) > 0.03 || Math.abs(it.r - tr) > 0.03) busy = true;
+        if (Math.abs(it.x - tx) > 0.04 || Math.abs(it.y - ty) > 0.04 || Math.abs(it.r - tr) > 0.04) busy = true;
         it.el.style.transform =
           "translate3d(" + it.x.toFixed(2) + "px," + it.y.toFixed(2) + "px,0) rotate(" +
           (it.rot + it.r).toFixed(2) + "deg)";
