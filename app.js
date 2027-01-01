@@ -18,6 +18,7 @@
     inEgyptOnly: false,
     favoritesOnly: false,
     likeMine: false,
+    ratedOnly: false,
     egyptianBrandsOnly: false,
     season: null,
     noteFilter: null,
@@ -41,6 +42,7 @@
     toggleEgyptBtn: document.getElementById("toggleEgyptBtn"),
     toggleFavBtn: document.getElementById("toggleFavBtn"),
     toggleLikeMineBtn: document.getElementById("toggleLikeMineBtn"),
+    toggleRatedBtn: document.getElementById("toggleRatedBtn"),
     toggleEgyptianBtn: document.getElementById("toggleEgyptianBtn"),
     toggleAdvFiltersBtn: document.getElementById("toggleAdvFiltersBtn"),
     advFiltersPanel: document.getElementById("advFiltersPanel"),
@@ -337,6 +339,8 @@
         if (getTasteMatchScore(p, tasteNotes) < 1) return false;
       }
 
+      if (state.ratedOnly && !myRating(p.id)) return false;
+
       if (q) {
         const haystack = [
           p.name,
@@ -578,6 +582,12 @@
     el.toggleEgyptBtn.setAttribute("aria-pressed", String(state.inEgyptOnly));
     el.toggleFavBtn.setAttribute("aria-pressed", String(state.favoritesOnly));
     el.toggleLikeMineBtn.setAttribute("aria-pressed", String(state.likeMine));
+    if (el.toggleRatedBtn) {
+      const ratedCount = accountTaste().rated.size;
+      el.toggleRatedBtn.setAttribute("aria-pressed", String(state.ratedOnly));
+      el.toggleRatedBtn.textContent = ratedCount ? `جربته (${ratedCount})` : "جربته";
+      el.toggleRatedBtn.hidden = !ratedCount;
+    }
     el.toggleEgyptianBtn.setAttribute("aria-pressed", String(state.egyptianBrandsOnly));
     el.clearSearchBtn.hidden = !state.search.trim();
   }
@@ -1002,6 +1012,14 @@
       state.favoritesOnly = !state.favoritesOnly;
       render();
     });
+
+    if (el.toggleRatedBtn) {
+      el.toggleRatedBtn.addEventListener("click", () => {
+        state.ratedOnly = !state.ratedOnly;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
 
     el.toggleLikeMineBtn.addEventListener("click", () => {
       state.likeMine = !state.likeMine;
