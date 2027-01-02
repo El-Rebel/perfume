@@ -87,6 +87,21 @@ function main() {
     const slug = slugOf(note);
     const share = list.length / PERFUMES.length;
 
+    // الفئة ومتوسط الثبات ومدى الأسعار — كلها محسوبة من العطور اللي فيها النوتة
+    const gender = { men: 0, unisex: 0, women: 0 };
+    const longs = [];
+    const prices = [];
+    list.forEach((p) => {
+      if (gender[p.category] !== undefined) gender[p.category]++;
+      if (typeof p.longevity === "number") longs.push(p.longevity);
+      if (typeof p.price === "number" && p.price > 0) prices.push(p.price);
+    });
+    const avg = (a) => (a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null);
+    const longevityAvg = avg(longs);
+    const priceAvg = avg(prices);
+    const priceMin = prices.length ? Math.min(...prices) : null;
+    const priceMax = prices.length ? Math.max(...prices) : null;
+
     data[note] = {
       slug,
       count: list.length,
@@ -94,10 +109,26 @@ function main() {
       pos,
       pairs,
       seasons: seasonCount,
+      gender,
+      longevityAvg,
+      priceAvg,
+      priceMin,
+      priceMax,
       ids: list.slice(0, 60).map((p) => p.id)
     };
 
-    const top3 = list.slice(0, 24);
+    const top3 = list.slice(0, 40);
+    const GENDER_LABEL = { men: "رجالي", unisex: "للجنسين", women: "حريمي" };
+    const genderLine = ["men", "unisex", "women"]
+      .filter((k) => gender[k])
+      .map((k) => GENDER_LABEL[k] + " " + fmt(gender[k]))
+      .join(" · ");
+    const longLine = longevityAvg != null ? "متوسط الثبات التقديري فيهم: " + fmt(longevityAvg) + "%" : "";
+    const priceLine =
+      priceMin != null
+        ? "أسعارهم في الكتالوج من " + fmt(priceMin) + " لـ " + fmt(priceMax) + " ج.م" +
+          (priceAvg != null ? " (متوسط " + fmt(priceAvg) + " ج.م)" : "")
+        : "";
     const posLine = [
       pos.top ? "في المقدمة: " + fmt(pos.top) : "",
       pos.heart ? "في القلب: " + fmt(pos.heart) : "",
@@ -143,13 +174,16 @@ function main() {
   <p class="brand">${fmt(list.length)} عطر في الكتالوج فيهم النوتة دي — ${(share * 100).toFixed(0)}% من ${fmt(PERFUMES.length)} عطر.</p>
   <p class="desc">${esc(posLine)}</p>
   ${seasonLine ? '<p class="desc">المواسم: ' + esc(seasonLine) + "</p>" : ""}
+  ${genderLine ? '<p class="desc">الفئة: ' + esc(genderLine) + "</p>" : ""}
+  ${longLine ? '<p class="desc">' + esc(longLine) + "</p>" : ""}
+  ${priceLine ? '<p class="desc">' + esc(priceLine) + " — السعر النهائي عند المتجر.</p>" : ""}
   ${pairs.length ? '<h2>بتيجي معاها</h2><ul class="tags">' + pairs.map(([n, c]) => "<li>" + esc(n) + " · " + fmt(c) + "</li>").join("") + "</ul>" : ""}
   <h2>عطور فيها ${esc(note)}</h2>
   <ul class="links">
     ${top3.map((p) => '<li><a href="/perfume/p/' + encodeURIComponent(p.id) + '.html">' + esc(p.name) + "<span>" + esc(p.brand || "") + "</span></a></li>").join("")}
   </ul>
   <a class="cta" href="/perfume/#note=${encodeURIComponent(note)}">افتح الكتالوج مفلتر على النوتة دي</a>
-  <footer>قارورة — الأرقام هنا محسوبة من كتالوج الموقع نفسه، مش تقديرات.</footer>
+  <footer>قارورة — كل الأرقام هنا محسوبة من كتالوج الموقع نفسه. الثبات والفوحان تقديريين من بيانات الكتالوج، والأسعار بتتأكد من المتجر.</footer>
 </div>
 </body>
 </html>

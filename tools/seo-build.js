@@ -29,6 +29,20 @@ try {
 } catch (e) {
   /* الملف مش موجود؟ بنكمل من غير أسعار المتاجر */
 }
+try {
+  require(path.join(ROOT, "notes-data.js"));
+} catch (e) {
+  /* لسه مفيش صفحات نوتات؟ بنكمل باللينك المفلتر */
+}
+const NOTE_INDEX = global.window.QAROURA_NOTES || {};
+
+/* لينك النوتة: صفحة النوتة لو موجودة، وإلا الكتالوج مفلتر عليها */
+function noteHref(note) {
+  const rec = NOTE_INDEX[note];
+  if (rec && rec.slug) return "/perfume/n/" + rec.slug + ".html";
+  return "/perfume/#note=" + encodeURIComponent(note);
+}
+
 const STORE_PRICES = global.window.QAROURA_STORE_PRICES || {};
 const STORE_META = global.window.QAROURA_STORE_META || { stores: {} };
 
@@ -151,6 +165,10 @@ h2{font-size:16px;margin:26px 0 8px}
 p.desc{font-size:14.5px;color:var(--espresso)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .tags li{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px 11px;font-size:12.5px;color:var(--muted)}
+.tags li a{color:inherit;text-decoration:none}
+.tags li:hover{border-color:var(--ink,#3b2d26)}
+.note-link{color:inherit;text-decoration:underline;text-decoration-color:rgba(59,45,38,.3);text-underline-offset:3px}
+.note-link:hover{text-decoration-color:currentColor}
 .cta{display:inline-block;margin-top:22px;background:var(--espresso);color:#fff;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:700;font-size:14px}
 .links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .links a{display:flex;justify-content:space-between;gap:10px;text-decoration:none;border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:13.5px}
@@ -184,7 +202,10 @@ function pageHtml(p) {
       const arr = pyramid[k] || [];
       if (!arr.length) return "";
       const label = k === "top" ? "الافتتاحية" : k === "heart" ? "القلب" : "القاعدة";
-      return "<p class=\"desc\"><strong>" + label + ":</strong> " + esc(arr.join(" · ")) + "</p>";
+      const linked = arr
+        .map((n) => '<a class="note-link" href="' + esc(noteHref(n)) + '">' + esc(n) + "</a>")
+        .join(" · ");
+      return "<p class=\"desc\"><strong>" + label + ":</strong> " + linked + "</p>";
     })
     .join("");
 
@@ -237,7 +258,7 @@ function pageHtml(p) {
   <p class="desc">${esc(p.description || "")}</p>
   ${pyHtml}
   <h2>المكونات</h2>
-  <ul class="tags">${notes.map((n) => "<li>" + esc(n) + "</li>").join("")}</ul>
+  <ul class="tags">${notes.map((n) => '<li><a href="' + esc(noteHref(n)) + '">' + esc(n) + "</a></li>").join("")}</ul>
   <h2>التفاصيل</h2>
   <p class="desc">${esc(p.family || "")}${p.concentration ? " · " + esc(p.concentration) : ""}${p.sizeMl ? " · " + fmt(p.sizeMl) + " مل" : ""}${(p.seasons || []).length ? " · " + esc((p.seasons || []).join(" · ")) : ""}</p>
   <a class="cta" href="/perfume/#p=${encodeURIComponent(p.id)}">افتح العطر في الكتالوج — المقارنة والأسعار والمتابعة</a>

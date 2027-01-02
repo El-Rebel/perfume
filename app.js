@@ -989,6 +989,13 @@
       .toLowerCase();
   }
 
+  /* صفحة النوتة لو موجودة، وإلا الكتالوج مفلتر عليها */
+  function recNoteHref(note) {
+    const idx = window.QAROURA_NOTES || {};
+    const info = idx[note];
+    return info && info.slug ? "/perfume/n/" + info.slug + ".html" : "/perfume/#note=" + encodeURIComponent(note);
+  }
+
   function recNoteCanon(raw) {
     const k = recNoteKey(raw);
     return REC_NOTE_ALIASES[k] || k;
@@ -1034,12 +1041,21 @@
     const frag = document.createDocumentFragment();
     recNoteIndex.nodes.clear();
     recNoteIndex.chips.forEach((c) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
+      const btn = document.createElement("div");
       btn.className = "rec-note-chip";
+      btn.setAttribute("role", "button");
+      btn.tabIndex = 0;
       btn.dataset.noteKey = c.key;
-      btn.textContent = c.label;
       btn.setAttribute("aria-pressed", state.recNotes.has(c.key) ? "true" : "false");
+      const label = document.createElement("span");
+      label.textContent = c.label;
+      btn.appendChild(label);
+      const link = document.createElement("a");
+      link.className = "rec-note-page";
+      link.href = recNoteHref(c.label);
+      link.setAttribute("aria-label", "صفحة نوتة " + c.label);
+      link.textContent = "↗";
+      btn.appendChild(link);
       recNoteIndex.nodes.set(c.key, btn);
       frag.appendChild(btn);
     });
@@ -1382,8 +1398,16 @@
       syncRecNotesUi();
     });
     el.recNotesChips.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return; // لينك صفحة النوتة بيفتح الصفحة مش بيختار
       const btn = e.target.closest(".rec-note-chip");
       if (btn) toggleRecNote(btn.dataset.noteKey);
+    });
+    el.recNotesChips.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const btn = e.target.closest(".rec-note-chip");
+      if (!btn) return;
+      e.preventDefault();
+      toggleRecNote(btn.dataset.noteKey);
     });
     el.recNotesSearch.addEventListener("input", filterRecNoteChips);
     el.recNotesSearch.addEventListener("keydown", (e) => {
