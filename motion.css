@@ -325,3 +325,60 @@ body.intro-run .hero-arc-item:nth-child(7) { animation-delay: 540ms; }
     transition: none !important;
   }
 }
+
+/* ---------- هالة الماوس: ورا المحتوى، للماوس الحقيقي بس ---------- */
+#cursorHalo {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 460px;
+  height: 460px;
+  margin: -230px 0 0 -230px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(184, 148, 72, 0.14), rgba(184, 148, 72, 0) 68%);
+  transform: translate3d(-999px, -999px, 0);
+  transition: opacity 320ms var(--ease);
+  will-change: transform;
+}
+body.has-halo #cursorHalo { opacity: 1; }
+main.catalog-container, .site-topbar, .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- الضغط على الكارت ---------- */
+.perfume-card:active {
+  --card-lift: 1px;
+}
+
+/* ---------- دخول الصفحة والخروج منها ---------- */
+html.page-enter main.catalog-container {
+  animation: page-in 220ms var(--ease) both;
+}
+body.is-leaving {
+  opacity: 0;
+  transition: opacity 150ms linear;
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- خانات النوتات بتدخل واحدة ورا التانية ---------- */
+.rec-notes-chips.chips-in .rec-note-chip {
+  animation: chip-in 260ms var(--ease) both;
+}
+@keyframes chip-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cursorHalo { display: none; }
+  html.page-enter main.catalog-container { animation: none; }
+  body.is-leaving { opacity: 1; transition: none; }
+  .rec-notes-chips.chips-in .rec-note-chip { animation: none; }
+}

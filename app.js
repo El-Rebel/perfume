@@ -1076,6 +1076,22 @@
     el.recNotesEmpty.hidden = shown > 0;
   }
 
+  /* الخانات بتدخل واحدة ورا التانية — أول 24 ظاهرة بس، الباقي بيظهر فورًا */
+  function staggerRecNoteChips() {
+    const chips = [...el.recNotesChips.querySelectorAll(".rec-note-chip")].filter((c) => !c.hidden);
+    el.recNotesChips.classList.remove("chips-in");
+    chips.forEach((c, i) => {
+      c.style.animationDelay = i < 24 ? i * 18 + "ms" : "0ms";
+    });
+    // إعادة تشغيل الأنيميشن
+    void el.recNotesChips.offsetWidth;
+    el.recNotesChips.classList.add("chips-in");
+    setTimeout(() => {
+      el.recNotesChips.classList.remove("chips-in");
+      chips.forEach((c) => (c.style.animationDelay = ""));
+    }, 900);
+  }
+
   function syncRecNotesUi() {
     const n = state.recNotes.size;
     el.recNotesBadge.hidden = n === 0;
@@ -1394,7 +1410,10 @@
       el.recNotesPanel.hidden = !willOpen;
       el.recNotesToggle.setAttribute("aria-expanded", String(willOpen));
       el.recNotesToggle.classList.toggle("is-open", willOpen);
-      if (willOpen) filterRecNoteChips();
+      if (willOpen) {
+        filterRecNoteChips();
+        staggerRecNoteChips();
+      }
       syncRecNotesUi();
     });
     el.recNotesChips.addEventListener("click", (e) => {

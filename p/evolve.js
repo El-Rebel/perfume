@@ -27,6 +27,43 @@
       if (now) now.textContent = "الساعة " + (t % 1 === 0 ? t : t.toFixed(1));
     }
     range.addEventListener("input", paint, { passive: true });
+
+    // بيتشغّل لوحده مرة واحدة أول ما القسم يبان، وأول لمسة بتسلّمه للمستخدم
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var taken = false;
+    function handOver() { taken = true; }
+    range.addEventListener("pointerdown", handOver, { passive: true });
+    range.addEventListener("touchstart", handOver, { passive: true });
+    range.addEventListener("keydown", handOver);
+    function autoplay() {
+      if (reduce || taken) return;
+      var t0 = 0, dur = 2400;
+      function step(now) {
+        if (taken) return;
+        if (!t0) t0 = now;
+        var k = Math.min(1, (now - t0) / dur);
+        var eased = 1 - Math.pow(1 - k, 2.2);
+        range.value = (hours * eased).toFixed(1);
+        paint();
+        if (k < 1) requestAnimationFrame(step);
+        else { range.value = hours; paint(); }
+      }
+      requestAnimationFrame(step);
+    }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            io.disconnect();
+            autoplay();
+          }
+        }
+      }, { threshold: 0.5 });
+      io.observe(box);
+    } else {
+      autoplay();
+    }
+
     paint();
   }
   function init() { [].slice.call(document.querySelectorAll(".evolve")).forEach(run); }

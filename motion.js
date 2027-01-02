@@ -461,6 +461,69 @@
 
   /* ---------- ظهور الأقسام مرة واحدة ---------- */
   var io = null;
+
+  /* ---------- هالة الماوس: عنصر واحد بيتحرك بـ transform ورا المحتوى ---------- */
+  function initCursorHalo() {
+    if (!window.matchMedia) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var halo = document.createElement("div");
+    halo.id = "cursorHalo";
+    halo.setAttribute("aria-hidden", "true");
+    document.body.appendChild(halo);
+    document.body.classList.add("has-halo");
+    var x = -999, y = -999, tx = -999, ty = -999, raf = 0, seen = false;
+    function tick() {
+      x += (tx - x) * 0.14;
+      y += (ty - y) * 0.14;
+      halo.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+      raf = Math.abs(tx - x) > 0.4 || Math.abs(ty - y) > 0.4 ? requestAnimationFrame(tick) : 0;
+    }
+    document.addEventListener(
+      "pointermove",
+      function (e) {
+        if (e.pointerType && e.pointerType !== "mouse") return;
+        tx = e.clientX;
+        ty = e.clientY;
+        if (!seen) {
+          seen = true;
+          x = tx;
+          y = ty;
+        }
+        if (!raf) raf = requestAnimationFrame(tick);
+      },
+      { passive: true }
+    );
+  }
+
+  /* ---------- نطة بين الصفحات: تلاشي بسيط بدل القطع ---------- */
+  function initPageFade() {
+    if (!window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.documentElement.classList.add("page-enter");
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      if (a.target && a.target !== "_self") return;
+      if (a.hasAttribute("download")) return;
+      var href = a.getAttribute("href") || "";
+      if (!href || href.charAt(0) === "#") return;
+      var url;
+      try {
+        url = new URL(a.href, location.href);
+      } catch (err) {
+        return;
+      }
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname && url.hash) return;
+      e.preventDefault();
+      document.body.classList.add("is-leaving");
+      setTimeout(function () {
+        location.href = a.href;
+      }, 150);
+    });
+  }
+
   function observeSections() {
     if (reduce) return;
     if (!("IntersectionObserver" in window)) return;
@@ -504,6 +567,9 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("scroll", revealInView, { passive: true });
     revealInView();
+
+    initCursorHalo();
+    initPageFade();
 
     observeSections();
     var root = document.getElementById("catalogRoot");
