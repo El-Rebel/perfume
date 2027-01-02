@@ -169,12 +169,143 @@ p.desc{font-size:14.5px;color:var(--espresso)}
 .tags li:hover{border-color:var(--ink,#3b2d26)}
 .note-link{color:inherit;text-decoration:underline;text-decoration-color:rgba(59,45,38,.3);text-underline-offset:3px}
 .note-link:hover{text-decoration-color:currentColor}
+.split{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.split-row{display:grid;grid-template-columns:64px 1fr 46px;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.split-bar{display:block;height:8px;border-radius:999px;background:var(--surface);overflow:hidden}
+.split-bar i{display:block;height:100%;background:var(--gold);border-radius:999px}
+.split-val{text-align:left;font-variant-numeric:tabular-nums}
+.occ{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.occ li{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:13px}
+.evolve{border:1px solid var(--border);border-radius:14px;padding:14px;background:#fff;margin:10px 0 6px}
+.evolve-track{display:flex;flex-direction:column;gap:10px}
+.evolve-phase{transition:opacity .18s linear}
+.evolve-label{display:block;font-size:12.5px;font-weight:600;margin-bottom:2px}
+.evolve-notes{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.evolve-notes a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(59,45,38,.2)}
+.evolve-bar{height:6px;border-radius:999px;background:var(--surface);overflow:hidden}
+.evolve-bar i{display:block;height:100%;width:100%;background:var(--gold);border-radius:999px}
+.evolve-range{width:100%;margin:14px 0 6px;accent-color:var(--gold)}
+.evolve-clock{display:flex;justify-content:space-between;font-size:12px;color:var(--muted-light)}
 .cta{display:inline-block;margin-top:22px;background:var(--espresso);color:#fff;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:700;font-size:14px}
 .links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .links a{display:flex;justify-content:space-between;gap:10px;text-decoration:none;border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:13.5px}
 .links span{color:var(--muted-light);font-size:12px}
 footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted-light)}
 `;
+
+
+/* ---------- توزيع المواسم والنهار/الليل — تقديري من بيانات الكتالوج ---------- */
+const SEASON_KEYS = ["شتوي", "خريفي", "صيفي", "ربيعي", "طول السنة"];
+
+const NOTE_SEASON = (() => {
+  const map = new Map();
+  PERFUMES.forEach((p) => {
+    const py = p.pyramid || {};
+    const set = new Set([].concat(p.notes || [], py.top || [], py.heart || [], py.base || []));
+    set.forEach((n) => {
+      if (!map.has(n)) map.set(n, { "شتوي": 0, "خريفي": 0, "صيفي": 0, "ربيعي": 0, "طول السنة": 0, n: 0 });
+      const rec = map.get(n);
+      rec.n++;
+      (p.seasons || []).forEach((s) => {
+        if (rec[s] !== undefined) rec[s]++;
+      });
+    });
+  });
+  return map;
+})();
+
+function seasonSplit(p) {
+  const py = p.pyramid || {};
+  const set = new Set([].concat(p.notes || [], py.top || [], py.heart || [], py.base || []));
+  const acc = { "شتوي": 0, "خريفي": 0, "صيفي": 0, "ربيعي": 0, "طول السنة": 0 };
+  let used = 0;
+  set.forEach((n) => {
+    const rec = NOTE_SEASON.get(n);
+    if (!rec || !rec.n) return;
+    used++;
+    SEASON_KEYS.forEach((s) => (acc[s] += rec[s] / rec.n));
+  });
+  const total = SEASON_KEYS.reduce((a, s) => a + acc[s], 0);
+  if (!used || !total) return null;
+  const pct = {};
+  SEASON_KEYS.forEach((s) => (pct[s] = Math.round((acc[s] / total) * 100)));
+  // نظبط المجموع على 100 بعد التقريب
+  let diff = 100 - SEASON_KEYS.reduce((a, s) => a + pct[s], 0);
+  const big = SEASON_KEYS.slice().sort((a, b) => pct[b] - pct[a])[0];
+  pct[big] += diff;
+  return pct;
+}
+
+function dayNight(pct) {
+  const day = pct["صيفي"] + pct["ربيعي"] + pct["طول السنة"] / 2;
+  const night = pct["شتوي"] + pct["خريفي"] + pct["طول السنة"] / 2;
+  const total = day + night || 1;
+  return { day: Math.round((day / total) * 100), night: 100 - Math.round((day / total) * 100) };
+}
+
+/* الرشات تقديرية من قوة الفوحان المسجّلة في الكتالوج: فوحان أعلى = رشات أقل */
+function spraysOf(p) {
+  const pr = typeof p.projection === "number" ? p.projection : null;
+  if (pr == null) return { work: "٢", out: "٢-٣", night: "٣" };
+  if (pr >= 85) return { work: "١-٢", out: "٢", night: "٢-٣" };
+  if (pr >= 70) return { work: "٢", out: "٢-٣", night: "٣" };
+  return { work: "٢-٣", out: "٣", night: "٣-٤" };
+}
+
+function splitBlock(p) {
+  const pct = seasonSplit(p);
+  if (!pct) return "";
+  const dn = dayNight(pct);
+  const sp = spraysOf(p);
+  const rows = SEASON_KEYS.filter((s) => pct[s] > 0)
+    .map(
+      (s) =>
+        '<div class="split-row"><span class="split-name">' + s + '</span><span class="split-bar"><i style="width:' + pct[s] + '%"></i></span><span class="split-val">' + pct[s] + "%</span></div>"
+    )
+    .join("");
+  return (
+    "<h2>إمتى يتحطّ</h2>" +
+    '<div class="split">' + rows + "</div>" +
+    '<p class="desc">نهار ' + dn.day + "% · ليل " + dn.night + "%</p>" +
+    '<ul class="occ">' +
+    "<li><span>العمل</span><span>" + sp.work + " رشات</span></li>" +
+    "<li><span>الخروج</span><span>" + sp.out + " رشات</span></li>" +
+    "<li><span>سهرة</span><span>" + sp.night + " رشات</span></li>" +
+    "</ul>" +
+    '<p class="note">النسب والرشات تقديرية: النسب محسوبة من مواسم العطور اللي فيها نفس النوتات، والرشات من قوة الفوحان المسجّلة في الكتالوج' +
+    (typeof p.projection === "number" ? " (" + p.projection + "%)" : "") +
+    " — مش قياس.</p>"
+  );
+}
+
+/* ---------- شريط التبخّر: الساعات بتتغيّر والفازات بتنوّر وتخفت ---------- */
+function evolveBlock(p) {
+  const py = p.pyramid || {};
+  const top = py.top || [], heart = py.heart || [], base = py.base || [];
+  if (!top.length && !heart.length && !base.length) return "";
+  const hours = Math.max(4, Math.min(12, Math.round((typeof p.longevity === "number" ? p.longevity : 70) / 10)));
+  const phase = (k, label, arr) =>
+    arr.length
+      ? '<div class="evolve-phase" data-phase="' + k + '"><span class="evolve-label">' + label +
+        '</span><div class="evolve-notes">' +
+        arr.map((n) => '<a href="' + esc(noteHref(n)) + '">' + esc(n) + "</a>").join(" · ") +
+        '</div><div class="evolve-bar"><i></i></div></div>'
+      : "";
+  return (
+    "<h2>الرحلة على مدار اليوم</h2>" +
+    '<div class="evolve" data-hours="' + hours + '">' +
+    '<div class="evolve-track">' +
+    phase("top", "الافتتاحية", top) + phase("heart", "القلب", heart) + phase("base", "القاعدة", base) +
+    "</div>" +
+    '<input type="range" class="evolve-range" min="0" max="' + hours + '" step="0.5" value="0" aria-label="اسحب على الساعات" />' +
+    '<div class="evolve-clock"><span class="evolve-now">الساعة ٠</span><span class="evolve-total">لحد ' + hours + " ساعات</span></div>" +
+    "</div>" +
+    '<p class="note">تقديري — الحركة مبنية على الثبات المسجّل في الكتالوج' +
+    (typeof p.longevity === "number" ? " (" + p.longevity + "%)" : "") +
+    " وعلى تقسيم النوتات في الصفحة، مش على قياس معملي.</p>" +
+    '<script src="/perfume/p/evolve.js" defer></script>'
+  );
+}
 
 function pageHtml(p) {
   const offer = offerBlock(p);
@@ -259,8 +390,10 @@ function pageHtml(p) {
   ${pyHtml}
   <h2>المكونات</h2>
   <ul class="tags">${notes.map((n) => '<li><a href="' + esc(noteHref(n)) + '">' + esc(n) + "</a></li>").join("")}</ul>
+  ${splitBlock(p)}
   <h2>التفاصيل</h2>
   <p class="desc">${esc(p.family || "")}${p.concentration ? " · " + esc(p.concentration) : ""}${p.sizeMl ? " · " + fmt(p.sizeMl) + " مل" : ""}${(p.seasons || []).length ? " · " + esc((p.seasons || []).join(" · ")) : ""}</p>
+  ${evolveBlock(p)}
   <a class="cta" href="/perfume/#p=${encodeURIComponent(p.id)}">افتح العطر في الكتالوج — المقارنة والأسعار والمتابعة</a>
   ${sim ? '<h2>عطور شبهه</h2><ul class="links">' + sim + "</ul>" : ""}
   <footer>قارورة — كتالوج عطور عربي. الصفحة دي نسخة ثابتة من صفحة العطر جوه الكتالوج التفاعلي.</footer>
@@ -558,6 +691,8 @@ function writeHomeJsonLd() {
   console.log("home json-ld: written");
 }
 
+const evolve_js = fs.readFileSync(path.join(__dirname, "evolve-src.js"), "utf8");
+
 function main() {
   const dir = path.join(ROOT, "p");
   fs.mkdirSync(dir, { recursive: true });
@@ -568,6 +703,7 @@ function main() {
     count++;
   });
   fs.writeFileSync(path.join(dir, "seo.css"), CSS.trim() + "\n", "utf8");
+  fs.writeFileSync(path.join(dir, "evolve.js"), evolve_js, "utf8");
   fs.writeFileSync(path.join(ROOT, "all.html"), allHtml(), "utf8");
   const sm = writeSitemaps();
   fs.writeFileSync(path.join(ROOT, "robots.txt"), robots, "utf8");
