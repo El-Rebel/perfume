@@ -3,7 +3,7 @@
    s: المتجر، p: السعر بالجنيه، m: الحجم بالمل (null لو مش معروف)،
    c: b = بعلبة، w = بدون علبة/تستر، u: لينك المنتج، t: اسم المنتج عند المتجر. */
 window.QAROURA_STORE_META = {
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "stores": {
   "jmaloo.com": {
    "name": "جمالو",
@@ -71,7 +71,7 @@ window.QAROURA_STORE_PRICES = {
  "sauvage-edp": [
   {
    "s": "mazalle.com",
-   "p": 8275,
+   "p": 5950,
    "m": 100,
    "c": "b",
    "u": "https://mazalle.com/product/dior-sauvage-eau-de-parfum-100ml/",
@@ -982,20 +982,20 @@ window.QAROURA_STORE_PRICES = {
  ],
  "donnaintensa": [
   {
+   "s": "mazalle.com",
+   "p": 5500,
+   "m": 100,
+   "c": "b",
+   "u": "https://mazalle.com/product/valentino-donna-born-in-roma-intense-100ml/",
+   "t": "Valentino Donna Born in Roma Intense – 100ML"
+  },
+  {
    "s": "kingstoreeg.com",
    "p": 6600,
    "m": 100,
    "c": "b",
    "u": "https://kingstoreeg.com/product/valentino-donna-born-in-roma-intense-100ml/",
    "t": "Valentino Donna Born in Roma Intense Eau de Parfum -100ml"
-  },
-  {
-   "s": "mazalle.com",
-   "p": 7275,
-   "m": 100,
-   "c": "b",
-   "u": "https://mazalle.com/product/valentino-donna-born-in-roma-intense-100ml/",
-   "t": "Valentino Donna Born in Roma Intense – 100ML"
   }
  ],
  "36679": [
@@ -1293,7 +1293,7 @@ window.QAROURA_STORE_PRICES = {
  "uomointenso": [
   {
    "s": "mazalle.com",
-   "p": 7015,
+   "p": 5200,
    "m": 100,
    "c": "b",
    "u": "https://mazalle.com/product/valentino-uomo-born-in-roma-intense-100ml/",
@@ -1303,7 +1303,7 @@ window.QAROURA_STORE_PRICES = {
  "le-male-elixir": [
   {
    "s": "mazalle.com",
-   "p": 8280,
+   "p": 5600,
    "m": 125,
    "c": "b",
    "u": "https://mazalle.com/product/jean-paul-gaultier-le-male-elixir-125ml/",
