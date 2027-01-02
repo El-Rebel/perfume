@@ -15,6 +15,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { execSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://el-rebel.github.io/perfume";
@@ -369,6 +370,55 @@ function sitemapUrls() {
   ).concat(noteUrls()).concat(collectionUrls()).concat(brandUrls());
 }
 
+/* lastmod حقيقي: تاريخ آخر كوميت لمس الملف نفسه.
+   الصفحة اللي اتغيرت النهاردة (لسه متكومتش) بتاخد تاريخ النهاردة،
+   والباقي بياخد تاريخ آخر تغيير حقيقي ليه. */
+function gitLastModMap() {
+  const map = new Map();
+  try {
+    const out = execSync("git log --no-merges --format=@%cs --name-only", {
+      cwd: ROOT,
+      encoding: "utf8",
+      maxBuffer: 128 * 1024 * 1024
+    });
+    let cur = null;
+    out.split("\n").forEach((line) => {
+      const t = line.trim();
+      if (!t) return;
+      if (t.charAt(0) === "@") {
+        cur = t.slice(1);
+        return;
+      }
+      if (cur && !map.has(t)) map.set(t, cur);
+    });
+  } catch (e) {
+    console.error("git log failed, lastmod falls back to today:", e.message);
+  }
+  return map;
+}
+
+/* الملفات اللي في الشغل دلوقتي (متعدلة أو جديدة) — دول اللي هيتكومتوا النهاردة */
+function dirtyPaths() {
+  const set = new Set();
+  try {
+    const out = execSync("git status --porcelain", { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+    out.split("\n").forEach((line) => {
+      if (!line.trim()) return;
+      let p = line.slice(3).trim();
+      if (p.indexOf(" -> ") !== -1) p = p.split(" -> ")[1].trim();
+      if (p) set.add(p);
+    });
+  } catch (e) {
+    console.error("git status failed, lastmod falls back to today:", e.message);
+  }
+  return set;
+}
+
+function fileOf(loc) {
+  if (loc === SITE + "/") return "index.html";
+  return loc.slice(SITE.length + 1);
+}
+
 function urlsetXml(urls) {
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
@@ -376,7 +426,7 @@ function urlsetXml(urls) {
     urls
       .map(
         (u) =>
-          "  <url><loc>" + esc(u.loc) + "</loc><lastmod>" + TODAY + "</lastmod><priority>" + u.priority + "</priority></url>"
+          "  <url><loc>" + esc(u.loc) + "</loc><lastmod>" + u.lastmod + "</lastmod><priority>" + u.priority + "</priority></url>"
       )
       .join("\n") +
     "\n</urlset>\n"
@@ -384,7 +434,14 @@ function urlsetXml(urls) {
 }
 
 function writeSitemaps() {
-  const urls = sitemapUrls();
+  const gitMod = gitLastModMap();
+  const dirty = dirtyPaths();
+  const urls = sitemapUrls().map((u) => {
+    const f = fileOf(u.loc);
+    const lastmod = dirty.has(f) ? TODAY : gitMod.get(f) || TODAY;
+    return { loc: u.loc, priority: u.priority, lastmod };
+  });
+
   const chunks = [];
   for (let i = 0; i < urls.length; i += SITEMAP_CHUNK) chunks.push(urls.slice(i, i + SITEMAP_CHUNK));
 
@@ -398,7 +455,8 @@ function writeSitemaps() {
   chunks.forEach((chunk, i) => {
     const name = "sitemap-" + (i + 1) + ".xml";
     fs.writeFileSync(path.join(ROOT, name), urlsetXml(chunk), "utf8");
-    entries.push("  <sitemap><loc>" + SITE + "/" + name + "</loc><lastmod>" + TODAY + "</lastmod></sitemap>");
+    const newest = chunk.reduce((a, u) => (u.lastmod > a ? u.lastmod : a), chunk[0].lastmod);
+    entries.push("  <sitemap><loc>" + SITE + "/" + name + "</loc><lastmod>" + newest + "</lastmod></sitemap>");
   });
 
   fs.writeFileSync(
@@ -410,7 +468,9 @@ function writeSitemaps() {
     "utf8"
   );
 
-  return { urls: urls.length, sizes: chunks.map((c) => c.length) };
+  const dates = {};
+  urls.forEach((u) => (dates[u.lastmod] = (dates[u.lastmod] || 0) + 1));
+  return { urls: urls.length, sizes: chunks.map((c) => c.length), dates };
 }
 
 const robots = `# قارورة Qaroura
@@ -492,6 +552,7 @@ function main() {
   fs.writeFileSync(path.join(ROOT, "robots.txt"), robots, "utf8");
   writeHomeJsonLd();
   console.log("pages:", count, "sitemap urls:", sm.urls, "files:", sm.sizes.join("+"), "date:", TODAY);
+  console.log("lastmod spread:", JSON.stringify(sm.dates));
 }
 
 main();
