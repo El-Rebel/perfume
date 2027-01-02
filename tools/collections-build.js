@@ -77,6 +77,45 @@ const LISTS = [
     limit: 60
   },
   {
+    slug: "cheap-good",
+    title: "أرخص عطور كويسة",
+    basis: "السعر في الكتالوج ٢٥٠٠ ج.م أو أقل، والثبات التقديري ٧٥% أو أعلى — مرتّبة من الأرخص للأغلى. السعر تقديري والسعر النهائي عند المتجر.",
+    pick: () =>
+      P.filter((p) => priceOf(p) && priceOf(p) <= 2500 && (p.longevity || 0) >= 75)
+        .sort((a, b) => priceOf(a) - priceOf(b)),
+    line: (p) => fmt(priceOf(p)) + " ج.م · ثبات تقديري " + (p.longevity || "?") + "%",
+    limit: 40
+  },
+  {
+    slug: "popular-notes",
+    title: "عطور بنوتات مشهورة",
+    basis: "العطور اللي فيها أكتر من غيرها من النوتات العشرة الأكتر انتشاراً في الكتالوج، مرتّبة بعدد النوتات المشهورة اللي فيها.",
+    pick: () => {
+      const freq = new Map();
+      P.forEach((p) => {
+        const set = new Set([].concat(p.notes || [], (p.pyramid && p.pyramid.top) || [], (p.pyramid && p.pyramid.heart) || [], (p.pyramid && p.pyramid.base) || []));
+        set.forEach((n) => freq.set(n, (freq.get(n) || 0) + 1));
+      });
+      const top = [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map((x) => x[0]);
+      const countOf = (p) => {
+        const set = new Set([].concat(p.notes || [], (p.pyramid && p.pyramid.top) || [], (p.pyramid && p.pyramid.heart) || [], (p.pyramid && p.pyramid.base) || []));
+        return top.filter((n) => set.has(n)).length;
+      };
+      return P.filter((p) => countOf(p) >= 5).sort((a, b) => countOf(b) - countOf(a));
+    },
+    line: (p) => {
+      const freq = new Map();
+      P.forEach((q) => {
+        const set = new Set([].concat(q.notes || [], (q.pyramid && q.pyramid.top) || [], (q.pyramid && q.pyramid.heart) || [], (q.pyramid && q.pyramid.base) || []));
+        set.forEach((n) => freq.set(n, (freq.get(n) || 0) + 1));
+      });
+      const top = [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map((x) => x[0]);
+      const set = new Set([].concat(p.notes || [], (p.pyramid && p.pyramid.top) || [], (p.pyramid && p.pyramid.heart) || [], (p.pyramid && p.pyramid.base) || []));
+      return top.filter((n) => set.has(n)).slice(0, 3).join(" · ");
+    },
+    limit: 40
+  },
+  {
     slug: "under-2000",
     title: "عطور بأقل من ٢٠٠٠ ج.م",
     basis: "مرتّبة على السعر في الكتالوج. السعر تقديري، والسعر الحقيقي هو اللي المتجر بيقوله.",
